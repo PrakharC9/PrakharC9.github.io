@@ -1,0 +1,236 @@
+---
+// Designed visuals for projects without footage. Purely illustrative: no data.
+interface Props {
+  kind: 'voice' | 'decay' | 'notes';
+}
+const { kind } = Astro.props;
+const bars = Array.from({ length: 28 }, (_, i) => i);
+---
+
+{kind === 'voice' ? (
+  <div class="art voice" role="img" aria-label="Illustration: a phone showing Tandem listening, with a live voice waveform.">
+    <div class="phone">
+      <div class="notch"></div>
+      <p class="time">9:41</p>
+      <p class="say">“Add the ingredients for butter chicken to my cart.”</p>
+      <div class="wave">
+        {bars.map((i) => <span style={`--i:${i}`}></span>)}
+      </div>
+      <p class="status"><span class="live"></span>Listening</p>
+    </div>
+  </div>
+) : kind === 'notes' ? (
+  <div class="art notes" role="img" aria-label="Illustration: a drafted session note waiting for the clinician's approval.">
+    <div class="sheet">
+      <p class="tag">Session 4 · draft</p>
+      <p class="h">Summary</p>
+      <span class="ln w90"></span><span class="ln w75"></span><span class="ln w82"></span>
+      <p class="h">Since last session</p>
+      <span class="ln w68"></span><span class="ln w88"></span>
+      <div class="acts"><span class="btn ghost">Edit</span><span class="btn">Approve &amp; save</span></div>
+    </div>
+  </div>
+) : (
+  <div class="art decay" role="img" aria-label="Illustration: curves fading over time, the idea behind measuring how fast news is priced in.">
+    <svg viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="fade" x1="0" x2="1">
+          <stop offset="0" stop-color="var(--accent)" stop-opacity="0.9" />
+          <stop offset="1" stop-color="var(--accent)" stop-opacity="0.15" />
+        </linearGradient>
+      </defs>
+      <g class="grid">
+        {[80, 160, 240, 320].map((y) => <line x1="0" x2="640" y1={y} y2={y} />)}
+        {[128, 256, 384, 512].map((x) => <line y1="0" y2="400" x1={x} x2={x} />)}
+      </g>
+      <path class="c c1" d="M40 70 C 140 230, 260 300, 620 330" />
+      <path class="c c2" d="M40 120 C 120 250, 220 310, 620 338" />
+      <path class="c c3" d="M40 170 C 110 270, 200 318, 620 344" />
+      <path class="main" d="M40 40 C 150 220, 260 300, 620 326" stroke="url(#fade)" />
+      <circle class="pt" cx="40" cy="40" r="5" />
+      <line class="half" x1="168" x2="168" y1="40" y2="360" />
+      <text x="176" y="58" class="t">t½</text>
+    </svg>
+  </div>
+)}
+
+<style>
+  .art {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  /* Voice */
+  .voice {
+    background:
+      radial-gradient(120% 90% at 70% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+      linear-gradient(160deg, #1b1a18, #0e0e0d);
+  }
+  .phone {
+    width: min(46%, 230px);
+    aspect-ratio: 9 / 18.5;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(180deg, #161615, #0b0b0b);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), inset 0 0 0 6px #0a0a0a;
+    padding: 34px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    color: #ece9e2;
+    position: relative;
+    transform: translateY(14%);
+  }
+  .notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 64px;
+    height: 16px;
+    margin-left: -32px;
+    border-radius: 999px;
+    background: #000;
+  }
+  .time {
+    margin: 0 0 18px;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  .say {
+    margin: 0 0 22px;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 44px;
+  }
+  .wave span {
+    flex: 1;
+    height: 30%;
+    border-radius: 2px;
+    background: #f08a4b;
+    opacity: 0.85;
+    animation: talk 1.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.09s);
+  }
+  @keyframes talk {
+    0%, 100% { height: 18%; }
+    35% { height: 92%; }
+    60% { height: 40%; }
+  }
+  .status {
+    margin: 14px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #a9a59d;
+  }
+  .live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+  }
+  /* Notes */
+  .notes {
+    background:
+      radial-gradient(90% 80% at 20% 0%, color-mix(in srgb, #6d8cff 16%, transparent), transparent 60%),
+      linear-gradient(180deg, var(--card), var(--paper-2));
+  }
+  .sheet {
+    width: min(64%, 330px);
+    padding: 22px 22px 18px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    transform: translateY(10%) rotate(-1.2deg);
+  }
+  .sheet .tag {
+    margin: 0 0 14px;
+    font: 500 10.5px/1 var(--font-mono);
+    color: var(--muted);
+  }
+  .sheet .h {
+    margin: 12px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .ln {
+    display: block;
+    height: 6px;
+    margin: 0 0 7px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+  .w90 { width: 90%; } .w75 { width: 75%; } .w82 { width: 82%; } .w68 { width: 68%; } .w88 { width: 88%; }
+  .acts {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .btn {
+    font-size: 11px;
+    font-weight: 550;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn.ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+  /* Decay */
+  .decay {
+    background: linear-gradient(180deg, var(--card), var(--paper-2));
+  }
+  .decay svg {
+    width: 100%;
+    height: 100%;
+  }
+  .grid line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .c {
+    fill: none;
+    stroke: var(--line-2);
+    stroke-width: 1.5;
+  }
+  .main {
+    fill: none;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: draw 2.4s var(--ease) 0.3s forwards;
+  }
+  .pt {
+    fill: var(--accent);
+  }
+  .half {
+    stroke: var(--muted);
+    stroke-dasharray: 3 5;
+  }
+  .t {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    fill: var(--muted);
+  }
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+</style>

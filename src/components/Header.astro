@@ -1,0 +1,125 @@
+---
+const path = Astro.url.pathname;
+const onHome = path === '/' || path === '';
+const nav = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#research', label: 'Research' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="bar wide">
+    <a class="name" href="/" aria-label="Prakhar Choudhary, home">
+      <span class="dot" aria-hidden="true"></span>Prakhar Choudhary
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={onHome ? n.href.slice(1) : n.href}>{n.label}</a></li>
+        ))}
+      </ul>
+      <button class="theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+  }
+  .site-header:global(.scrolled) {
+    border-bottom-color: var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  ul {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  ul a {
+    display: block;
+    padding: 6px 10px;
+    font-size: 14px;
+    color: var(--muted);
+    border-radius: 999px;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  ul a:hover {
+    color: var(--ink);
+    background: var(--paper-2);
+  }
+  .theme {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-left: 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.4s var(--ease);
+  }
+  .theme:hover {
+    border-color: var(--line-2);
+    background: var(--paper-2);
+  }
+  .theme:active {
+    transform: rotate(-30deg) scale(0.94);
+  }
+  .moon,
+  :global([data-theme='dark']) .sun {
+    display: none;
+  }
+  :global([data-theme='dark']) .moon {
+    display: block;
+  }
+  @media (max-width: 640px) {
+    ul li:nth-child(n + 2):not(:last-child) {
+      display: none;
+    }
+    .name {
+      font-size: 14px;
+    }
+  }
+</style>

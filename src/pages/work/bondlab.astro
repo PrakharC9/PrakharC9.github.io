@@ -1,0 +1,37 @@
+---
+import Project from '../../layouts/Project.astro';
+import Media from '../../components/Media.astro';
+---
+
+<Project
+  slug="bondlab"
+  facts={[
+    { k: 'Type', v: 'Independent product' },
+    { k: 'When', v: 'Jul 2026 — present' },
+    { k: 'Stack', v: 'Astro, TypeScript, Vitest' },
+  ]}
+  links={[{ label: 'bondlab.in', href: 'https://bondlab.in' }]}
+>
+  <section class="wide fig">
+    <Media src="/media/bondlab-loop.mp4" poster="/media/bondlab-loop.jpg" alt="BondLab’s yield calculator: changing a bond’s price updates its yield, duration and convexity instantly." ratio="16 / 10" caption="The yield-to-maturity calculator, live in the browser." />
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">01</span>Why</h2>
+    <p>
+      Bonds are simple to buy and surprisingly hard to reason about. Two bonds with similar coupons can behave very
+      differently, and most retail tools hide the math. BondLab puts it in the open for Indian bond investors:
+      what you actually pay, what you actually earn, and how sensitive it is to rates.
+    </p>
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">02</span>What’s inside</h2>
+    <ul>
+      <li><strong>Eleven calculators</strong> that run right in the browser.</li>
+      <li>A shared bond-math engine for yields, clean and dirty prices, duration, convexity and XIRR.</li>
+      <li>Tests with Vitest for price-to-yield round trips, day-count conventions and coupon-date edge cases.</li>
+      <li>Market reference data refreshed every week.</li>
+    </ul>
+  </section>
+</Project>

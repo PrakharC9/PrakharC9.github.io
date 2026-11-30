@@ -1,0 +1,52 @@
+---
+import Project from '../../layouts/Project.astro';
+import Media from '../../components/Media.astro';
+---
+
+<Project
+  slug="clutchcast"
+  facts={[
+    { k: 'Type', v: 'Team prototype, before Tandem' },
+    { k: 'When', v: 'Oct 2026' },
+    { k: 'Stack', v: 'Higgs Realtime, Node.js, Python, CS2 Game State Integration, Win32' },
+  ]}
+>
+  <section class="wide fig">
+    <Media src="/media/clutchcast-hud.webp" alt="ClutchCast design board: a small heads-up display shown casting, listening, thinking and answering." ratio="1400 / 1008" fit="cover" caption="Design board for the native companion’s heads-up display: synthetic UI states, not a game screenshot." />
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">01</span>The idea</h2>
+    <p>
+      A commentator that watches your Counter-Strike 2 match and talks about what just happened, and answers when you
+      ask “what’s each team’s equipment value?”, without ever touching the game. It reads only the game’s official,
+      read-only telemetry, and lives in a small click-through overlay with two hotkeys.
+    </p>
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">02</span>Grounded, then spoken</h2>
+    <p>
+      Language models are confident about things that didn’t happen, so the model never decides what is true. Code turns
+      raw telemetry into a small set of verified facts (who’s alive, the bomb, money, equipment), and the voice model
+      only gets to speak about those.
+    </p>
+    <p>
+      Timing mattered as much as accuracy. A scheduler merges bursts of events, spaces out commentary, drops facts that
+      have gone stale, lets your questions jump the queue, and cancels speech that no longer matches the moment.
+    </p>
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">03</span>Testing without playing</h2>
+    <p>
+      We recorded 311 authentic telemetry snapshots and built a replay harness, so every change could be tested against
+      real matches without launching the game.
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="v">239</div><p>Automated tests across the server and Windows companion</p></div>
+      <div class="stat"><div class="v">311</div><p>Real telemetry snapshots for replay</p></div>
+      <div class="stat"><div class="v">~1.2<small>s</small></div><p>To first grounded audio in two recorded-input trials (1.11–1.32 s)</p></div>
+    </div>
+  </section>
+</Project>

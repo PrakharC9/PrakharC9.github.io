@@ -1,0 +1,108 @@
+---
+import Project from '../../layouts/Project.astro';
+import Media from '../../components/Media.astro';
+
+// DAgger: track tiles completed per round (of 319), from the assignment's recorded evaluation (dagger_metrics.json).
+const dagger = [35, 77, 319, 152, 319, 319, 319, 319, 319, 319, 319];
+const W = 640, H = 240, pad = { l: 36, r: 8, t: 14, b: 30 };
+const bw = (W - pad.l - pad.r) / dagger.length;
+const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
+---
+
+<Project
+  slug="robot-learning"
+  facts={[
+    { k: 'Type', v: 'Imitation Learning for Robotics, U of T' },
+    { k: 'When', v: 'Sep — Oct 2026' },
+    { k: 'Stack', v: 'Python, PyTorch, CUDA, MuJoCo, robomimic, Gym/Box2D' },
+  ]}
+>
+  <section class="read block reveal">
+    <h2><span class="n">01</span>Diffusion policy · nut assembly</h2>
+    <p>
+      A diffusion policy generates actions the way image diffusion models generate pictures: it starts from noise and
+      denoises it, step by step, into a short sequence of motions. That lets it represent tasks with several valid ways
+      to move, where plain behavior cloning tends to average them into something that works for none.
+    </p>
+    <p>
+      I trained a DDPM policy on the robomimic nut-assembly task. In the selected final evaluation it succeeded in up to
+      <strong>21 of 25</strong> episodes, against <strong>4 of 25</strong> for behavior cloning.
+    </p>
+  </section>
+  <section class="wide fig">
+    <Media src="/media/nut-assembly.mp4" poster="/media/nut-assembly.jpg" alt="The diffusion policy picks up a square nut and places it on its peg, seen from the front and wrist cameras." ratio="2 / 1" caption="One successful episode from the front and wrist cameras (2× speed). Simulation renders are low-resolution by design: this is what the policy sees." />
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">02</span>Movement primitives · catching a ball</h2>
+    <p>
+      Dynamic movement primitives turn a demonstration into a smooth, stable motion that can be re-aimed at a new
+      target. I fitted six-joint DMPs from <strong>87 demonstrations</strong> for a mobile manipulator, then tracked
+      down geometry and timing errors in the controller. Catches went from <strong>0 of 20</strong> to
+      <strong>16 of 20</strong> with the selected controller.
+    </p>
+  </section>
+  <section class="read fig">
+    <Media src="/media/ball-catch.mp4" poster="/media/ball-catch.jpg" alt="A mobile manipulator raises its arm and catches a thrown ball, three times in a row." ratio="4 / 3" caption="Three consecutive catching episodes, real time." />
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">03</span>DAgger · learning to drive</h2>
+    <p>
+      Behavior cloning only sees states the expert visited, so its first mistake takes it somewhere it has never been.
+      DAgger fixes that by letting the learner drive, asking the expert what it <em>should</em> have done, and retraining
+      on the growing dataset. Over <strong>10 rounds</strong>, a CNN steering policy went from leaving the track early
+      to completing every lap.
+    </p>
+  </section>
+  <section class="read fig">
+    <figure class="chart reveal">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Bar chart: track tiles completed per DAgger round. Round 0, 35 of 319; round 1, 77; round 2, 319; round 3, 152; rounds 4 to 10, all 319.">
+        {[0, 160, 319].map((v) => (
+          <g>
+            <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} class="gl" />
+            <text x={pad.l - 8} y={y(v) + 4} class="ax" text-anchor="end">{v}</text>
+          </g>
+        ))}
+        {dagger.map((v, i) => (
+          <g>
+            <rect x={pad.l + i * bw + bw * 0.18} y={y(v)} width={bw * 0.64} height={H - pad.b - y(v)} rx="3" class:list={['bar', { done: v === 319 }]} style={`--i:${i}`} />
+            <text x={pad.l + i * bw + bw / 2} y={H - 10} class="ax" text-anchor="middle">{i}</text>
+          </g>
+        ))}
+      </svg>
+      <figcaption>Track tiles completed (of 319) after each DAgger round; round 0 is plain behavior cloning. Highlighted bars finished the lap.</figcaption>
+    </figure>
+  </section>
+</Project>
+
+<style>
+  .chart svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .gl {
+    stroke: var(--line);
+  }
+  .ax {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--muted);
+  }
+  .bar {
+    fill: var(--line-2);
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: transform 0.9s var(--ease);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+  .bar.done {
+    fill: var(--accent);
+  }
+  :global(.in) .bar,
+  :global(html:not(.js)) .bar {
+    transform: none;
+  }
+</style>

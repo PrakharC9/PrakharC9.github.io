@@ -1,0 +1,38 @@
+---
+// A framed video or image with an optional mono caption.
+interface Props {
+  src: string;
+  poster?: string;
+  alt: string;
+  ratio?: string; // CSS aspect-ratio, e.g. "16 / 10"
+  caption?: string;
+  fit?: 'cover' | 'contain';
+  class?: string;
+  eager?: boolean;
+}
+const { src, poster, alt, ratio = '16 / 10', caption, fit = 'cover', class: cls = '', eager = false } = Astro.props;
+const isVideo = src.endsWith('.mp4') || src.endsWith('.webm');
+---
+
+<figure class:list={['media', cls]}>
+  <div class="frame" style={`aspect-ratio:${ratio}`}>
+    {isVideo ? (
+      <video
+        data-autoplay
+        muted
+        loop
+        playsinline
+        preload={eager ? 'auto' : 'metadata'}
+        poster={poster}
+        aria-label={alt}
+        style={`object-fit:${fit}`}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+    ) : (
+      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={`object-fit:${fit}`} />
+    )}
+    <slot />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found">
+  <section class="read nf">
+    <p class="eyebrow">404</p>
+    <h1 class="serif">This page wandered <em>off the track</em>.</h1>
+    <p class="lede">Like an early behavior-cloning policy. Let’s get you back.</p>
+    <p><a class="link" href="/">Return home <span class="arrow right" aria-hidden="true">→</span></a></p>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-top: clamp(96px, 16vw, 180px);
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 60px);
+    line-height: 1.05;
+    margin: 18px 0 20px;
+  }
+  h1 em {
+    color: var(--accent);
+  }
+</style>

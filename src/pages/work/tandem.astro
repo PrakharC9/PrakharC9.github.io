@@ -1,0 +1,60 @@
+---
+import Project from '../../layouts/Project.astro';
+import Art from '../../components/Art.astro';
+---
+
+<Project
+  slug="tandem"
+  facts={[
+    { k: 'Event', v: 'Higgs Audio Hackathon, Boson AI and U of T' },
+    { k: 'Result', v: 'Finalist and runner-up' },
+    { k: 'Team', v: 'Team of five' },
+    { k: 'Stack', v: 'Higgs Realtime, LLM tool calling, TypeScript, Kotlin, Android Accessibility' },
+  ]}
+  links={[{ label: 'GitHub', href: 'https://github.com/Ron-it/Tandem' }]}
+>
+  <section class="wide fig">
+    <div class="frame art-frame reveal"><Art kind="voice" /></div>
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">01</span>The idea</h2>
+    <p>
+      Say what you need, like “add the ingredients for butter chicken to my cart”, and Tandem does it on your actual
+      Android phone, across apps. Or, if you’d rather stay in control, it talks you through each step. A realtime voice
+      model handles the conversation; a separate operator model reads the screen and picks the next move.
+    </p>
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">02</span>Built to act carefully</h2>
+    <p>The interesting problems were about trust, not taps:</p>
+    <ul>
+      <li>The voice model can only call a small set of high-level tools. It can’t tap raw screen coordinates.</li>
+      <li>The operator chooses actions from the live accessibility tree with schema-constrained output, then re-checks the screen before acting, because apps change while a model is thinking.</li>
+      <li>It asks for confirmation before sending messages, and takes corrections mid-task as revisions, without losing its place.</li>
+    </ul>
+  </section>
+
+  <section class="read block reveal">
+    <h2><span class="n">03</span>Engineering</h2>
+    <p>
+      Full-duplex, 24 kHz audio runs in a Kotlin foreground service, with the microphone, network and playback on
+      separate lifecycles so the assistant keeps listening while you move between apps. Orchestration, cancellation and
+      confirmation behaviour are covered by 70 regression tests.
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="v">8</div><p>High-level tools the voice model can call</p></div>
+      <div class="stat"><div class="v">24<small>kHz</small></div><p>Full-duplex audio, phone-wide</p></div>
+      <div class="stat"><div class="v">70</div><p>Regression tests on the controller</p></div>
+    </div>
+    <p class="note">What we’d do next: measure it. We had demos and tests, but never a task success rate across a fixed set of everyday tasks.</p>
+  </section>
+</Project>
+
+<style>
+  .art-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+</style>

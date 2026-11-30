@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const SITE = 'Prakhar Choudhary';
+const {
+  title,
+  description = 'Prakhar Choudhary is an MScAC student in Artificial Intelligence at the University of Toronto, working on world models for robot learning, LLM systems and voice agents.',
+  image = '/og.png',
+} = Astro.props;
+const fullTitle = title ? `${title} · ${SITE}` : `${SITE} · Machine learning, robots and agents`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)" />
+    <meta name="author" content="Prakhar Choudhary" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Prakhar Choudhary',
+      url: 'https://prakharc9.github.io',
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Toronto' },
+      sameAs: ['https://github.com/PrakharC9', 'https://www.linkedin.com/in/prakhar-choudhary-ml/'],
+    })} />
+
+    <!-- Theme before paint: saved choice, else the system setting. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (function () {
+        // Reveal on first view.
+        var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+        document.querySelectorAll('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+
+        // Videos play only while visible, and never when the reader prefers reduced motion.
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var vids = document.querySelectorAll('video[data-autoplay]');
+        if (!still && 'IntersectionObserver' in window) {
+          var vo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              var v = e.target;
+              if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+              else v.pause();
+            });
+          }, { threshold: 0.25 });
+          vids.forEach(function (v) { vo.observe(v); });
+        }
+
+        // Toronto clock.
+        var clock = document.querySelector('[data-clock]');
+        if (clock) {
+          var fmt = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'America/Toronto' });
+          var tick = function () { clock.textContent = fmt.format(new Date()).replace('a.m.', 'AM').replace('p.m.', 'PM'); };
+          tick(); setInterval(tick, 20000);
+        }
+
+        // Theme toggle.
+        var btn = document.querySelector('[data-theme-toggle]');
+        if (btn) btn.addEventListener('click', function () {
+          var d = document.documentElement;
+          var next = d.dataset.theme === 'dark' ? 'light' : 'dark';
+          d.dataset.theme = next;
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+
+        // Copy email.
+        document.querySelectorAll('[data-copy]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var txt = b.getAttribute('data-copy');
+            var done = function () { b.dataset.state = 'copied'; setTimeout(function () { b.dataset.state = ''; }, 1600); };
+            if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () {}); else done();
+          });
+        });
+
+        // Header hairline after scrolling.
+        var head = document.querySelector('.site-header');
+        var onScroll = function () { head && head.classList.toggle('scrolled', window.scrollY > 8); };
+        onScroll(); addEventListener('scroll', onScroll, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wide row">
+    <p>© {year} Prakhar Choudhary · Toronto</p>
+    <ul>
+      <li><a class="link" href="mailto:prakharchoudhary09@gmail.com">Email</a></li>
+      <li><a class="link" href="https://github.com/PrakharC9" rel="me noopener" target="_blank">GitHub</a></li>
+      <li><a class="link" href="https://www.linkedin.com/in/prakhar-choudhary-ml/" rel="me noopener" target="_blank">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(80px, 12vw, 140px);
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 28px 40px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  p {
+    margin: 0;
+  }
+  ul {
+    display: flex;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  ul a {
+    color: var(--muted);
+  }
+  ul a:hover {
+    color: var(--ink);
+  }
+</style>
