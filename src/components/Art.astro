@@ -236,13 +236,18 @@ const wave = [3, 5, 9, 14, 10, 6, 12, 18, 24, 16, 9, 13, 20, 27, 22, 14, 8, 11, 
     stroke: var(--line-2);
     stroke-width: 1.5;
   }
+  /* The highlighted curve draws itself once its figure has revealed (and is simply drawn without JS). */
   .main {
     fill: none;
     stroke-width: 2.6;
     stroke-linecap: round;
     stroke-dasharray: 900;
+  }
+  :global(.js) .main {
     stroke-dashoffset: 900;
-    animation: draw 2.4s var(--ease) 0.3s forwards;
+  }
+  :global(.js .in) .main {
+    animation: draw 2.4s var(--ease) 0.35s forwards;
   }
   .half {
     stroke: var(--muted);
