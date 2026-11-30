@@ -58,20 +58,19 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
   <section class="read fig">
     <figure class="chart reveal">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Bar chart: track tiles completed per DAgger round. Round 0, 35 of 319; round 1, 77; round 2, 319; round 3, 152; rounds 4 to 10, all 319.">
-        {[0, 160, 319].map((v) => (
-          <g>
-            <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} class="gl" />
-            <text x={pad.l - 8} y={y(v) + 4} class="ax" text-anchor="end">{v}</text>
-          </g>
-        ))}
+        <line x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} class="gl" />
+        <text x={pad.l - 8} y={y(0) + 4} class="ax" text-anchor="end">0</text>
+        <line x1={pad.l} x2={W - pad.r} y1={y(319)} y2={y(319)} class="lap" />
+        <text x={pad.l - 8} y={y(319) + 4} class="ax" text-anchor="end">319</text>
+        <text x={W - pad.r} y={y(319) - 7} class="lap-t" text-anchor="end">full lap</text>
         {dagger.map((v, i) => (
           <g>
-            <rect x={pad.l + i * bw + bw * 0.18} y={y(v)} width={bw * 0.64} height={H - pad.b - y(v)} rx="3" class:list={['bar', { done: v === 319 }]} style={`--i:${i}`} />
+            <rect x={pad.l + i * bw + bw * 0.3} y={y(v)} width={bw * 0.4} height={H - pad.b - y(v)} rx="1.5" class:list={['bar', { done: v === 319 }]} style={`--i:${i}`} />
             <text x={pad.l + i * bw + bw / 2} y={H - 10} class="ax" text-anchor="middle">{i}</text>
           </g>
         ))}
       </svg>
-      <figcaption><span class="fn">Figure 3.</span> Track tiles completed (of 319) after each DAgger round; round 0 is plain behavior cloning. Highlighted bars finished the lap.</figcaption>
+      <figcaption><span class="fn">Figure 3.</span> Track tiles completed (of 319) after each DAgger round; round 0 is plain behavior cloning. Bars that reach the dashed line finished the lap.</figcaption>
     </figure>
   </section>
 </Project>
@@ -83,7 +82,17 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
     overflow: visible;
   }
   .gl {
-    stroke: var(--line);
+    stroke: var(--line-2);
+  }
+  .lap {
+    stroke: var(--accent);
+    stroke-dasharray: 2 4;
+  }
+  .lap-t {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 14px;
+    fill: var(--accent);
   }
   .ax {
     font-family: var(--font-mono);
@@ -91,7 +100,7 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
     fill: var(--muted);
   }
   .bar {
-    fill: var(--line-2);
+    fill: var(--faint);
     transform-box: fill-box;
     transform-origin: bottom;
     transform: scaleY(0);
@@ -99,7 +108,7 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
     transition-delay: calc(var(--i) * 60ms);
   }
   .bar.done {
-    fill: var(--accent);
+    fill: var(--ink-2);
   }
   :global(.in) .bar,
   :global(html:not(.js)) .bar {
