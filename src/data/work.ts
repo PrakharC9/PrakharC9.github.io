@@ -69,7 +69,7 @@ export const work: Work[] = [
     year: '2026',
     context: 'Independent · live at bondlab.in',
     tags: ['Astro', 'TypeScript', 'Vitest'],
-    media: { src: '/media/bondlab-loop.mp4', poster: '/media/bondlab-loop.jpg', alt: 'BondLab’s yield-to-maturity calculator updating its results as inputs change.', position: 'center top' },
+    media: { src: '/media/bondlab-loop.mp4', poster: '/media/bondlab-loop.jpg', alt: 'BondLab in use: a bond’s yield and risk measures, then its after-tax advantage over a bank fixed deposit.', position: 'center top' },
   },
   {
     slug: 'clutchcast',
