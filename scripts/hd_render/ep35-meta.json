@@ -1,0 +1,17 @@
+{
+  "episode": 35,
+  "environment_seed": 2026101585,
+  "sampling_seed": 1305035,
+  "cameras": [
+    "sideview"
+  ],
+  "first_success_step": 120,
+  "steps": 160,
+  "frames": 161,
+  "size": [
+    1600,
+    800
+  ],
+  "checkpoint": "results/diffusion_policy_x0/models/model_x0_final.pt",
+  "sampler": "baseline, 50 denoising steps, EMA"
+}

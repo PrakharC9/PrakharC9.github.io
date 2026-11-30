@@ -36,7 +36,7 @@ export const work: Work[] = [
     year: '2026',
     context: 'Course projects · University of Toronto',
     tags: ['DDPM', 'DMPs', 'DAgger', 'MuJoCo', 'robomimic'],
-    media: { src: '/media/nut-front.mp4', poster: '/media/nut-front.jpg', alt: 'A simulated robot arm picking up a square nut and placing it on a peg.', position: 'center 22%' },
+    media: { src: '/media/ball-catch.mp4', poster: '/media/ball-catch.jpg', alt: 'A simulated mobile manipulator raising its arm to catch a thrown ball.', position: 'center 40%' },
   },
   {
     slug: 'tandem',

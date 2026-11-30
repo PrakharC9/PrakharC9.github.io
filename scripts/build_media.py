@@ -27,22 +27,16 @@ def poster(video: Path, at: float = 0.0):
     ff("-ss", at, "-i", video, "-frames:v", "1", "-q:v", "3", video.with_suffix(".jpg"))
 
 
-# 1. Diffusion policy, nut assembly: both cameras (agent view | wrist), text bands cropped.
-nut = OUT / "nut-assembly.mp4"
-ff("-i", A2 / "experiments/q3-x0-confirmation-2026-10-15/videos/clean_clip-case-00.mp4",
-   "-vf", "crop=336:168:0:27,setpts=0.5*PTS,scale=1008:504:flags=lanczos,minterpolate=fps=24:mi_mode=blend",
-   *H264, "-crf", "22", nut)
-poster(nut, 3)
-front = OUT / "nut-front.mp4"  # front camera only, for the project card
-ff("-i", A2 / "experiments/q3-x0-confirmation-2026-10-15/videos/clean_clip-case-00.mp4",
-   "-vf", "crop=168:168:0:27,setpts=0.5*PTS,scale=720:720:flags=lanczos,minterpolate=fps=24:mi_mode=blend",
-   *H264, "-crf", "22", front)
-poster(front, 3)
+# 1. Diffusion policy, nut assembly: ddpm-side.mp4 and ddpm-side-inputs.mp4 are a real evaluation
+#    episode re-rendered in high resolution by scripts/hd_render/ (render_hd.py runs in the A2 WSL env,
+#    encode.py writes the videos). Not rebuilt here.
 
 # 2. DMP ball catching: overlay text cropped, three catching episodes.
 ball = OUT / "ball-catch.mp4"
 ff("-ss", "8.4", "-t", "6.4", "-i", A2 / "submission-candidate/Q2/results/ballcatch.mp4",
-   "-vf", "crop=640:480:0:80,fps=30", *H264, "-crf", "23", ball)
+   # Muted grade so MuJoCo's default violet sky and blue floor sit with the site's paper palette.
+   "-vf", "crop=640:480:0:80,fps=30,eq=saturation=0.25:contrast=1.04,colorbalance=rs=0.04:bs=-0.04:rm=0.03:bm=-0.03",
+   *H264, "-crf", "23", ball)
 poster(ball, 0.5)
 
 # 3. World models, robosuite Lift: crossfaded frames from a behavior-cloning rollout.
@@ -65,8 +59,8 @@ for f in frames:  # individual frames for the scrubber on the project page
     Image.open(f).convert("RGB").resize((640, 640), Image.LANCZOS).save(OUT / f"lift-{f.stem[-3:]}.webp", quality=86)
 
 # 4. BondLab product demo.
-bond = OUT / "bondlab-loop.mp4"  # calculator scenes only (3.2-10 s)
-ff("-ss", "3.2", "-t", "6.8", "-i", BONDLAB, "-vf", "scale=1280:-2,fps=30", *H264, "-crf", "26", bond)  # skip the intro title card
+bond = OUT / "bondlab-loop.mp4"  # calculator scenes only (3.7-8.7 s): no title card, logo or outro text
+ff("-ss", "3.7", "-t", "5.0", "-i", BONDLAB, "-vf", "scale=1280:-2,fps=30", *H264, "-crf", "26", bond)  # skip the intro title card
 poster(bond, 1.5)
 
 # 5. World-model predictions: real future (row 1) vs a world model's imagined frames (row 3), labels cropped.
