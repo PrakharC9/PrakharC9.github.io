@@ -1,6 +1,7 @@
 ---
 import Project from '../../layouts/Project.astro';
 import Media from '../../components/Media.astro';
+import Diagram from '../../components/Diagram.astro';
 
 const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
 ---
@@ -53,12 +54,19 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
   </section>
 
   <section class="wide fig">
+    <figure class="reveal">
+      <Diagram kind="world-model" label="Diagram: camera frames go to an imitation policy, which proposes eight action chunks. A world model imagines each chunk and predicts its cost; the controller executes the one with the lowest predicted cost." />
+      <figcaption><span class="fn">Figure 2.</span> One decision step. The policy proposes, the world model imagines and scores, and the lowest predicted cost wins. Ranking-aware training optimises exactly this choice.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wide fig">
     <Media
       src="/media/wm-predictions.webp"
       alt="Top row: six real frames of the arm approaching a red cube. Bottom row: the same six steps as imagined by a world model, recognisable but blurry."
       ratio="1190 / 400"
       fit="contain"
-      fig={2}
+      fig={3}
       caption="Top: what actually happened over the next five steps. Bottom: one of our world models imagining the same steps from the first frame. Blurry imagination is expected here: the model is judged on how it ranks actions, not on how sharp its pictures are."
     />
   </section>
@@ -81,7 +89,7 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
   </section>
 
   <section class="read block reveal">
-    <h2>Next</h2>
+    <h2>The follow-up</h2>
     <p>
       We set up a pre-registered follow-up of 47 models<span class="side" role="note"><em>JEPA</em>: joint-embedding predictive architectures (LeCun, 2022) predict future representations rather than pixels. <em>DINOv2</em> (Oquab et al., 2023) provides frozen self-supervised image features.</span> (1.2 to 2.8M parameters) comparing JEPA-style latent
       prediction, frozen DINOv2 features and pixel world models, with on-policy refits, to see which representations

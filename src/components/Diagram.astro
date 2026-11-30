@@ -1,0 +1,149 @@
+---
+// Hand-built system diagrams in one hairline style. Labels describe the design only (no results).
+interface Props {
+  kind: 'world-model' | 'tandem';
+  label: string;
+}
+const { kind, label } = Astro.props;
+
+// World model: eight candidate chunks, each imagined and scored; the lowest predicted cost is executed.
+const costs = [46, 30, 58, 12, 38, 52, 24, 40];
+const best = costs.indexOf(Math.min(...costs));
+const ys = costs.map((_, i) => 46 + i * 33);
+---
+
+<div class="diagram" role="img" aria-label={label}>
+  {kind === 'world-model' && (
+    <svg viewBox="0 0 960 330" aria-hidden="true">
+      <defs>
+        <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L8 4 L0 8" fill="none" stroke="currentColor" stroke-width="1.2" />
+        </marker>
+      </defs>
+      <g class="node">
+        <rect x="16" y="135" width="150" height="62" rx="10" />
+        <text x="91" y="162" class="t" text-anchor="middle">Camera frames</text>
+        <text x="91" y="182" class="s" text-anchor="middle">what the robot sees now</text>
+      </g>
+      <line x1="166" y1="166" x2="214" y2="166" class="edge" marker-end="url(#ah)" />
+      <g class="node">
+        <rect x="218" y="135" width="160" height="62" rx="10" />
+        <text x="298" y="162" class="t" text-anchor="middle">Imitation policy</text>
+        <text x="298" y="182" class="s" text-anchor="middle">proposes 8 action chunks</text>
+      </g>
+      {ys.map((y, i) => (
+        <path d={`M378 166 C 430 166, 450 ${y}, 500 ${y}`} class:list={['fan', { hot: i === best }]} />
+      ))}
+      <text x="625" y="22" class="t" text-anchor="middle">World model imagines each one</text>
+      {ys.map((y, i) => (
+        <g>
+          <line x1="506" y1={y} x2="742" y2={y} class:list={['imag', { hot: i === best }]} />
+          <rect x="752" y={y - 5} width={costs[i]} height="10" rx="2" class:list={['cost', { hot: i === best }]} />
+        </g>
+      ))}
+      <text x="752" y="318" class="s">predicted cost</text>
+      <path d={`M${752 + costs[best] + 8} ${ys[best]} C 830 ${ys[best]}, 820 166, 846 166`} class="edge hot" marker-end="url(#ah)" />
+      <g class="node pick">
+        <rect x="850" y="135" width="100" height="62" rx="10" />
+        <text x="900" y="162" class="t" text-anchor="middle">Execute</text>
+        <text x="900" y="182" class="s" text-anchor="middle">the best one</text>
+      </g>
+    </svg>
+  )}
+
+  {kind === 'tandem' && (
+    <svg viewBox="0 0 960 250" aria-hidden="true">
+      <defs>
+        <marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L8 4 L0 8" fill="none" stroke="currentColor" stroke-width="1.2" />
+        </marker>
+      </defs>
+      {[
+        { x: 8, t: 'You speak', s: 'a goal, or a correction' },
+        { x: 200, t: 'Voice model', s: 'Higgs Realtime, 8 tools' },
+        { x: 392, t: 'Operator model', s: 'reads the live screen' },
+        { x: 584, t: 'Re-check', s: 'is the target still there?' },
+        { x: 776, t: 'Act on the phone', s: 'tap, type, scroll' },
+      ].map((n, i) => (
+        <g>
+          <g class:list={['node', { pick: i === 4 }]}>
+            <rect x={n.x} y="70" width="176" height="64" rx="10" />
+            <text x={n.x + 88} y="98" class="t" text-anchor="middle">{n.t}</text>
+            <text x={n.x + 88} y="118" class="s" text-anchor="middle">{n.s}</text>
+          </g>
+          {i < 4 && <line x1={n.x + 176} y1="102" x2={n.x + 196} y2="102" class="edge" marker-end="url(#ah2)" />}
+        </g>
+      ))}
+      <path d="M864 134 C 864 210, 96 210, 96 138" class="edge dash" marker-end="url(#ah2)" />
+      <text x="480" y="232" class="s" text-anchor="middle">asks before sending messages; corrections mid-task become revisions, not restarts</text>
+      <text x="480" y="40" class="s" text-anchor="middle">no raw screen coordinates: the voice model can only call high-level tools</text>
+    </svg>
+  )}
+</div>
+
+<style>
+  .diagram {
+    color: var(--muted);
+    padding: clamp(14px, 3vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+    overflow: visible;
+  }
+  .node rect {
+    fill: var(--paper);
+    stroke: var(--line-2);
+    stroke-width: 1;
+  }
+  .node.pick rect {
+    stroke: var(--ink);
+  }
+  .t {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    fill: var(--ink);
+  }
+  .s {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    fill: var(--muted);
+  }
+  .edge {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+  .edge.dash {
+    stroke-dasharray: 3 5;
+  }
+  .fan {
+    fill: none;
+    stroke: var(--line-2);
+    stroke-width: 1;
+  }
+  .imag {
+    stroke: var(--line-2);
+    stroke-width: 1;
+    stroke-dasharray: 2 5;
+  }
+  .cost {
+    fill: var(--line-2);
+  }
+  .hot {
+    stroke: var(--accent);
+    color: var(--accent);
+  }
+  .fan.hot,
+  .imag.hot {
+    stroke: var(--accent);
+  }
+  .cost.hot {
+    fill: var(--accent);
+  }
+</style>
