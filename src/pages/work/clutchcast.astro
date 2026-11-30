@@ -1,6 +1,7 @@
 ---
 import Project from '../../layouts/Project.astro';
 import Media from '../../components/Media.astro';
+import Diagram from '../../components/Diagram.astro';
 ---
 
 <Project
@@ -35,6 +36,13 @@ import Media from '../../components/Media.astro';
       Timing mattered as much as accuracy. A scheduler merges bursts of events, spaces out commentary, drops facts that
       have gone stale, lets your questions jump the queue, and cancels speech that no longer matches the moment.
     </p>
+  </section>
+
+  <section class="wide fig">
+    <figure class="reveal">
+      <Diagram kind="clutchcast" label="Timeline diagram: a stream of game telemetry becomes a few facts decided by code. Three quick kills are merged into one spoken line; the bomb plant waits its turn; a player's question jumps the queue; an economy update that went stale while waiting is dropped." />
+      <figcaption><span class="fn">Figure 2.</span> What the scheduler does with one illustrative round. Code decides what is true; the voice model only decides how to say it, and only when the scheduler lets it.</figcaption>
+    </figure>
   </section>
 
   <section class="read block reveal">

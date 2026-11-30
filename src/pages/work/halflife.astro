@@ -1,6 +1,7 @@
 ---
 import Project from '../../layouts/Project.astro';
 import Art from '../../components/Art.astro';
+import Diagram from '../../components/Diagram.astro';
 ---
 
 <Project
@@ -35,6 +36,13 @@ import Art from '../../components/Art.astro';
     </p>
   </section>
 
+  <section class="wide fig">
+    <figure class="reveal">
+      <Diagram kind="halflife-pipeline" label="Diagram: 251 weekly reports go through LLM extraction, which pulls out each event with a supporting quote that is checked against the source report, giving 858 events. A taxonomy step discovers categories first, then assigns events to 9 categories in a typed step." />
+      <figcaption><span class="fn">Figure 2.</span> From prose to data. Numbers are what the pipeline produced; boxes are the steps that produced them.</figcaption>
+    </figure>
+  </section>
+
   <section class="read block reveal">
     <h2>Modelling the impact</h2>
     <p>
@@ -47,6 +55,13 @@ import Art from '../../components/Art.astro';
       <div class="stat"><div class="v">858</div><p>Quote-verified events</p></div>
       <div class="stat"><div class="v">6<small>%</small></div><p>Improvement of a price-momentum model over the partner’s two baselines</p></div>
     </div>
+  </section>
+
+  <section class="wide fig">
+    <figure class="reveal">
+      <Diagram kind="halflife-eval" label="Schematic: during development, models are fit on the past and scored on the next block of time, in chronological folds through 2023. The 2024 to 2025 data is held out and used for a single final test at the end." />
+      <figcaption><span class="fn">Figure 3.</span> How we kept ourselves honest (schematic). Development only ever looked forward in time; the 2024–25 data was touched once.</figcaption>
+    </figure>
   </section>
 
   <section class="read block reveal">
