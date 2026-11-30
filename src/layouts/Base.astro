@@ -84,14 +84,37 @@ const ogImage = new URL(image, Astro.site);
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
         document.querySelectorAll('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
 
-        // Videos play only while visible, and never when the reader prefers reduced motion.
+        // Videos play only while visible, never when the reader prefers reduced motion, and each has a
+        // small pause/play control; a manual pause sticks when the video scrolls back into view.
         var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
         var vids = document.querySelectorAll('video[data-autoplay]');
+        var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+        vids.forEach(function (v) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'vbtn';
+          var sync = function () {
+            var paused = v.paused;
+            b.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+            b.dataset.state = paused ? 'paused' : 'playing';
+          };
+          if (still) b.dataset.sticky = '1';
+          b.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (v.paused) { v.dataset.held = ''; b.dataset.sticky = still ? '1' : ''; play(v); }
+            else { v.dataset.held = '1'; b.dataset.sticky = '1'; v.pause(); }
+          });
+          v.addEventListener('play', sync);
+          v.addEventListener('pause', sync);
+          sync();
+          (v.closest('[data-vwrap]') || v.parentElement).appendChild(b);
+        });
         if (!still && 'IntersectionObserver' in window) {
           var vo = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
               var v = e.target;
-              if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+              if (e.isIntersecting) { if (v.dataset.held !== '1') play(v); }
               else v.pause();
             });
           }, { threshold: 0.25 });

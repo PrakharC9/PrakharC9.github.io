@@ -53,10 +53,13 @@ const education = [
   </section>
 
   <section class="reel wide" aria-label="Robot learning in simulation">
-    <a class="clip reveal" style="--d:.18s" href="/work/robot-learning/">
-      <div class="frame"><video data-autoplay muted loop playsinline preload="auto" poster="/media/ddpm-side.jpg" aria-label="A robot arm picks up a square nut and fits it onto its peg, controlled by a diffusion policy."><source src="/media/ddpm-side.mp4" type="video/mp4" /></video></div>
+    <div class="clip reveal" style="--d:.18s">
+      <a class="hit" href="/work/robot-learning/" aria-label="Visuomotor robot learning: read the case study"></a>
+      <div class="mwrap" data-vwrap>
+        <div class="frame"><video data-autoplay muted loop playsinline preload="auto" poster="/media/ddpm-side.jpg" aria-label="A robot arm picks up a square nut and fits it onto its peg, controlled by a diffusion policy."><source src="/media/ddpm-side.mp4" type="video/mp4" /></video></div>
+      </div>
       <span class="cap"><span class="fn">Figure 1.</span> A diffusion policy I trained, fitting a square nut onto its peg in simulation. One evaluation episode at 1.5× speed.</span>
-    </a>
+    </div>
   </section>
 
   <section id="work" class="sec wide" aria-labelledby="work-title">
@@ -209,7 +212,14 @@ const education = [
     padding-top: clamp(56px, 8vw, 96px);
   }
   .clip {
+    position: relative;
     display: block;
+  }
+  .clip .hit {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 12px;
   }
   .clip .frame {
     aspect-ratio: 2 / 1;

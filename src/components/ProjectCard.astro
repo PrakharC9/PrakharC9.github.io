@@ -19,6 +19,7 @@ const isVideo = m?.src.endsWith('.mp4');
     <a href={`/work/${item.slug}/`} class="hit" aria-label={`${item.title}: read the case study`}></a>
   )}
   {item.feature ? (
+    <div class="mwrap comp" data-vwrap>
     <div class="frame composite">
       <div class="c-vid">
         <video data-autoplay muted loop playsinline preload="metadata" poster={item.feature.poster} aria-label={item.feature.alt}>
@@ -32,7 +33,9 @@ const isVideo = m?.src.endsWith('.mp4');
         </div>
       </div>
     </div>
+    </div>
   ) : (
+  <div class="mwrap" data-vwrap>
   <div class="frame" style={`aspect-ratio: ${m?.ratio ?? '16 / 10'}`}>
     {m && isVideo && (
       <video data-autoplay muted loop playsinline preload="metadata" poster={m.poster} aria-label={m.alt} style={`object-position:${m.position ?? 'center'}`}>
@@ -43,6 +46,7 @@ const isVideo = m?.src.endsWith('.mp4');
       <img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={`object-fit:${m.fit ?? 'cover'};object-position:${m.position ?? 'center'}`} />
     )}
     {item.art && <Art kind={item.art} />}
+  </div>
   </div>
   )}
   <div class="body">
@@ -87,6 +91,10 @@ const isVideo = m?.src.endsWith('.mp4');
     font-size: 13px;
     letter-spacing: -0.003em;
     color: var(--muted);
+  }
+  .mwrap.comp :global(.vbtn) {
+    right: auto;
+    left: 10px;
   }
   .composite {
     display: grid;
