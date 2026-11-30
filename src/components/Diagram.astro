@@ -207,8 +207,20 @@ const folds = [0, 1, 2, 3].map((i) => ({ y: 70 + i * 34, end: 330 + i * 100 }));
     </svg>
   )}
 </div>
+<p class="swipe" aria-hidden="true">Scroll sideways to see the whole diagram <span>→</span></p>
 
 <style>
+  .swipe {
+    display: none;
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  @media (max-width: 700px) {
+    .swipe {
+      display: block;
+    }
+  }
   .diagram {
     --dg: var(--line-2);
     color: var(--muted);
@@ -217,6 +229,8 @@ const folds = [0, 1, 2, 3].map((i) => ({ y: 70 + i * 34, end: 330 + i * 100 }));
     border-radius: var(--radius);
     background: var(--card);
     overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
   }
   /* Hairlines need a touch more contrast on the dark card. */
   :global(:root[data-theme='dark']) .diagram {

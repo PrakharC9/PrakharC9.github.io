@@ -14,8 +14,10 @@ import Diagram from '../../components/Diagram.astro';
   ]}
 >
   <section class="wide fig">
-    <div class="frame art-frame reveal"><Art kind="decay" /></div>
-    <p class="cap meta"><span class="fn">Figure 1.</span> An illustration of the idea, not project data.</p>
+    <figure class="reveal">
+      <div class="frame art-frame"><Art kind="decay" /></div>
+      <figcaption><span class="fn">Figure 1.</span> The idea behind the name: an effect that fades, and the time it takes to halve. An illustration, not project data.</figcaption>
+    </figure>
   </section>
 
   <section class="read block reveal">
@@ -78,8 +80,5 @@ import Diagram from '../../components/Diagram.astro';
   .art-frame {
     position: relative;
     aspect-ratio: 16 / 7;
-  }
-  .cap {
-    margin: 10px 0 0;
   }
 </style>

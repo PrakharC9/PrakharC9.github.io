@@ -15,7 +15,10 @@ import Diagram from '../../components/Diagram.astro';
   links={[{ label: 'GitHub', href: 'https://github.com/Ron-it/Tandem' }]}
 >
   <section class="wide fig">
-    <div class="frame art-frame reveal"><Art kind="voice" /></div>
+    <figure class="reveal">
+      <div class="frame art-frame"><Art kind="voice" /></div>
+      <figcaption><span class="fn">Figure 1.</span> A spoken goal, and the one control the operator picks for the next step. An illustration, not a screenshot.</figcaption>
+    </figure>
   </section>
 
   <section class="read block reveal">
@@ -40,7 +43,7 @@ import Diagram from '../../components/Diagram.astro';
   <section class="wide fig">
     <figure class="reveal">
       <Diagram kind="tandem" label="Diagram: you speak to the voice model, which calls high-level tools; an operator model reads the live screen, re-checks the target, then acts on the phone. Confirmations and corrections loop back to you." />
-      <figcaption><span class="fn">Figure 1.</span> How a spoken goal becomes an action. The voice model never touches the screen directly; the operator re-checks before every step.</figcaption>
+      <figcaption><span class="fn">Figure 2.</span> How a spoken goal becomes an action. The voice model never touches the screen directly; the operator re-checks before every step.</figcaption>
     </figure>
   </section>
 
@@ -63,6 +66,6 @@ import Diagram from '../../components/Diagram.astro';
 <style>
   .art-frame {
     position: relative;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 8;
   }
 </style>

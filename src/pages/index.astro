@@ -221,6 +221,15 @@ const education = [
   .clip:hover video {
     transform: scale(1.015);
   }
+  /* On phones, crop the wide shot to the arm and table so the robot reads at a usable size. */
+  @media (max-width: 640px) {
+    .clip .frame {
+      aspect-ratio: 4 / 3;
+    }
+    .clip video {
+      object-position: 52% center;
+    }
+  }
   .cap {
     display: block;
     max-width: 62ch;

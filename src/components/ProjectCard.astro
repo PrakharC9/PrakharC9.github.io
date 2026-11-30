@@ -137,10 +137,22 @@ const isVideo = m?.src.endsWith('.mp4');
     .composite {
       grid-template-columns: 1fr;
     }
-    .c-img {
-      padding: 16px 12px;
+    .c-vid {
+      aspect-ratio: 16 / 10;
     }
-    .t1, .t2 { display: none; }
+    .c-vid video {
+      object-position: center 62%;
+    }
+    .c-img {
+      padding: 14px 12px;
+    }
+    .tag {
+      left: 4px;
+      font-size: 10.5px;
+      padding: 1px 5px;
+    }
+    .t1 { top: 4px; }
+    .t2 { top: calc(50% + 4px); }
   }
   h3 {
     font-size: clamp(26px, 3vw, 30px);
