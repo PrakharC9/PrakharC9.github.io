@@ -9,8 +9,9 @@ interface Props {
   fit?: 'cover' | 'contain';
   class?: string;
   eager?: boolean;
+  fig?: number;
 }
-const { src, poster, alt, ratio = '16 / 10', caption, fit = 'cover', class: cls = '', eager = false } = Astro.props;
+const { src, poster, alt, ratio = '16 / 10', caption, fit = 'cover', class: cls = '', eager = false, fig } = Astro.props;
 const isVideo = src.endsWith('.mp4') || src.endsWith('.webm');
 ---
 
@@ -34,5 +35,5 @@ const isVideo = src.endsWith('.mp4') || src.endsWith('.webm');
     )}
     <slot />
   </div>
-  {caption && <figcaption>{caption}</figcaption>}
+  {caption && <figcaption>{fig && <span class="fn">Figure {fig}.</span>} {caption}</figcaption>}
 </figure>

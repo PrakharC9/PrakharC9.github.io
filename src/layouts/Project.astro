@@ -120,19 +120,40 @@ const next = nextOf(slug);
     padding-top: clamp(48px, 7vw, 80px);
   }
   .case .block h2 {
-    font-size: 13px;
-    font-weight: 560;
-    letter-spacing: 0.01em;
-    margin-bottom: 16px;
-    display: flex;
-    gap: 10px;
-    align-items: baseline;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(27px, 3vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 18px;
   }
-  .case .block h2 .n {
-    font-family: var(--font-mono);
-    font-weight: 450;
-    color: var(--accent);
-    font-size: 11.5px;
+  .case .block p {
+    position: relative;
+  }
+  /* Margin notes: in the right margin on wide screens, inline asides otherwise. */
+  .case .side {
+    display: block;
+    margin: 10px 0 16px;
+    padding-left: 14px;
+    border-left: 1px solid var(--line-2);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .case .side em {
+    font-family: var(--font-serif);
+    font-size: 1.1em;
+    color: var(--ink-2);
+  }
+  @media (min-width: 1240px) {
+    .case .side {
+      float: right;
+      clear: right;
+      width: 210px;
+      margin: 4px -250px 12px 0;
+      padding-left: 0;
+      border-left: 0;
+    }
   }
   .case .block p,
   .case .block li {
@@ -151,17 +172,13 @@ const next = nextOf(slug);
   }
   .case .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 1px;
-    margin-top: clamp(36px, 5vw, 52px);
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0 28px;
+    margin-top: clamp(32px, 4.5vw, 48px);
   }
   .case .stat {
-    background: var(--card);
-    padding: 22px 22px 20px;
+    padding: 16px 0 6px;
+    border-top: 1px solid var(--ink);
   }
   .case .stat .v {
     font-family: var(--font-serif);
@@ -191,12 +208,14 @@ const next = nextOf(slug);
     }
   }
   .case .note {
-    margin-top: 28px;
-    padding: 16px 18px;
-    border-left: 2px solid var(--accent);
-    background: var(--accent-soft);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    font-size: 15px !important;
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 16px !important;
+    color: var(--muted) !important;
+  }
+  .case .note::first-line {
+    color: var(--ink-2);
   }
 
   /* Next */

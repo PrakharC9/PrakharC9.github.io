@@ -24,26 +24,26 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
         <label for="step" class="meta">Step <output id="stepv">0</output></label>
         <input id="step" type="range" min="0" max={frames.length - 1} value="0" step="1" aria-label="Scrub through a behavior-cloning rollout" data-steps={frames.join(',')} />
       </div>
-      <figcaption>Scrub through a behavior-cloning rollout on the robosuite Lift task: the policy the world model is trying to improve.</figcaption>
+      <figcaption><span class="fn">Figure 1.</span> Drag to scrub through a behavior-cloning rollout on the robosuite Lift task: the policy the world model is trying to improve.</figcaption>
     </figure>
   </section>
 
   <section class="read block reveal">
-    <h2><span class="n">01</span>The problem</h2>
+    <h2>The problem</h2>
     <p>
       Behavior cloning learns a policy by copying demonstrations. It works, until small mistakes compound and the robot
       drifts somewhere the demonstrations never went. A natural fix is to look before you leap: let the policy propose
       a few candidate moves, imagine how each one plays out, and keep the best.
     </p>
     <p>
-      That needs a <em>world model</em>, a network that predicts what happens next. But world models are usually trained
+      That needs a <em>world model</em>, a network that predicts what happens next.<span class="side" role="note"><em>World models</em> of this kind follow the recurrent state-space models of Hafner et al. (PlaNet, 2019): compress each frame into a latent state, then predict how that state evolves under actions.</span> But world models are usually trained
       to reconstruct future camera frames, and a model that draws good pictures isn’t necessarily one that ranks actions
       correctly. We wanted to train for the decision itself.
     </p>
   </section>
 
   <section class="read block reveal">
-    <h2><span class="n">02</span>What we built</h2>
+    <h2>What we built</h2>
     <ul>
       <li>Compact CNN–GRU latent world models (about 2.3M parameters) that encode camera frames and roll forward under each candidate action.</li>
       <li>At every decision the policy proposes <strong>8 candidate action chunks</strong>; the world model predicts each one’s task cost and the controller executes the best.</li>
@@ -58,12 +58,13 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
       alt="Top row: six real frames of the arm approaching a red cube. Bottom row: the same six steps as imagined by a world model, recognisable but blurry."
       ratio="1190 / 400"
       fit="contain"
+      fig={2}
       caption="Top: what actually happened over the next five steps. Bottom: one of our world models imagining the same steps from the first frame. Blurry imagination is expected here: the model is judged on how it ranks actions, not on how sharp its pictures are."
     />
   </section>
 
   <section class="read block reveal">
-    <h2><span class="n">03</span>What we found</h2>
+    <h2>What we found</h2>
     <p>
       Ranking-aware training beat a standard world model by <strong>18.7 points of held-out task success</strong>
       (95% CI 10.7 to 27.0) in a locked, pre-specified comparison.
@@ -74,15 +75,15 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
       <div class="stat"><div class="v">2.3<small>M</small></div><p>Parameters in the CNN–GRU world model</p></div>
     </div>
     <p class="note">
-      The honest part: offline ranking scores barely predicted closed-loop success, and we did not establish an
+      In fairness: offline ranking scores barely predicted closed-loop success, and we did not establish an
       improvement over the behavior-cloning policy itself. Both shaped what we tested next.
     </p>
   </section>
 
   <section class="read block reveal">
-    <h2><span class="n">04</span>Next</h2>
+    <h2>Next</h2>
     <p>
-      We set up a pre-registered follow-up of 47 models (1.2 to 2.8M parameters) comparing JEPA-style latent
+      We set up a pre-registered follow-up of 47 models<span class="side" role="note"><em>JEPA</em>: joint-embedding predictive architectures (LeCun, 2022) predict future representations rather than pixels. <em>DINOv2</em> (Oquab et al., 2023) provides frozen self-supervised image features.</span> (1.2 to 2.8M parameters) comparing JEPA-style latent
       prediction, frozen DINOv2 features and pixel world models, with on-policy refits, to see which representations
       actually help a robot choose well.
     </p>

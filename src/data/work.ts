@@ -12,6 +12,7 @@ export interface Work {
   media?: { src: string; poster?: string; alt: string; fit?: 'cover' | 'contain'; position?: string; ratio?: string; rows?: [string, string] };
   art?: 'voice' | 'decay' | 'notes';
   href?: string; // external link instead of a case-study page
+  feature?: { video: string; poster: string; image: string; alt: string };
 }
 
 export const work: Work[] = [
@@ -24,7 +25,7 @@ export const work: Work[] = [
     year: '2026',
     context: 'Research · University of Toronto',
     tags: ['World models', 'Imitation learning', 'PyTorch', 'robosuite'],
-    media: { src: '/media/wm-predictions.webp', alt: 'Two rows of robot frames: the real future, and the future a world model imagined from the same start.', fit: 'contain', ratio: '1190 / 400', rows: ['Real future', 'Imagined by the world model'] },
+    feature: { video: '/media/lift.mp4', poster: '/media/lift.jpg', image: '/media/wm-predictions.webp', alt: 'Left: a behavior-cloning rollout lifting a red cube. Right: five real future frames above five frames a world model imagined from the same start.' },
   },
   {
     slug: 'robot-learning',
@@ -35,7 +36,7 @@ export const work: Work[] = [
     year: '2026',
     context: 'Course projects · University of Toronto',
     tags: ['DDPM', 'DMPs', 'DAgger', 'MuJoCo', 'robomimic'],
-    media: { src: '/media/nut-front.mp4', poster: '/media/nut-front.jpg', alt: 'A simulated robot arm picking up a square nut and placing it on a peg.' },
+    media: { src: '/media/nut-front.mp4', poster: '/media/nut-front.jpg', alt: 'A simulated robot arm picking up a square nut and placing it on a peg.', position: 'center 22%' },
   },
   {
     slug: 'tandem',

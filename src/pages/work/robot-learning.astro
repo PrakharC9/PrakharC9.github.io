@@ -18,9 +18,9 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
   ]}
 >
   <section class="read block reveal">
-    <h2><span class="n">01</span>Diffusion policy · nut assembly</h2>
+    <h2>Diffusion policy · nut assembly</h2>
     <p>
-      A diffusion policy generates actions the way image diffusion models generate pictures: it starts from noise and
+      A diffusion policy generates actions the way image diffusion models generate pictures:<span class="side" role="note"><em>DDPM</em>: denoising diffusion probabilistic models (Ho, Jain &amp; Abbeel, 2020). Applied to robot actions as <em>Diffusion Policy</em> by Chi et al. (2023).</span> it starts from noise and
       denoises it, step by step, into a short sequence of motions. That lets it represent tasks with several valid ways
       to move, where plain behavior cloning tends to average them into something that works for none.
     </p>
@@ -30,27 +30,27 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
     </p>
   </section>
   <section class="wide fig">
-    <Media src="/media/nut-assembly.mp4" poster="/media/nut-assembly.jpg" alt="The diffusion policy picks up a square nut and places it on its peg, seen from the front and wrist cameras." ratio="2 / 1" caption="One successful episode from the front and wrist cameras (2× speed). Simulation renders are low-resolution by design: this is what the policy sees." />
+    <Media src="/media/nut-assembly.mp4" poster="/media/nut-assembly.jpg" alt="The diffusion policy picks up a square nut and places it on its peg, seen from the front and wrist cameras." ratio="2 / 1" fig={1} caption="One successful episode from the front and wrist cameras (2× speed). Simulation renders are low-resolution by design: this is what the policy sees." />
   </section>
 
   <section class="read block reveal">
-    <h2><span class="n">02</span>Movement primitives · catching a ball</h2>
+    <h2>Movement primitives · catching a ball</h2>
     <p>
       Dynamic movement primitives turn a demonstration into a smooth, stable motion that can be re-aimed at a new
-      target. I fitted six-joint DMPs from <strong>87 demonstrations</strong> for a mobile manipulator, then tracked
+      target.<span class="side" role="note"><em>DMPs</em>: a learned forcing term on top of a stable spring-damper system (Ijspeert et al., 2013).</span> I fitted six-joint DMPs from <strong>87 demonstrations</strong> for a mobile manipulator, then tracked
       down geometry and timing errors in the controller. Catches went from <strong>0 of 20</strong> to
       <strong>16 of 20</strong> with the selected controller.
     </p>
   </section>
   <section class="read fig">
-    <Media src="/media/ball-catch.mp4" poster="/media/ball-catch.jpg" alt="A mobile manipulator raises its arm and catches a thrown ball, three times in a row." ratio="4 / 3" caption="Three consecutive catching episodes, real time." />
+    <Media src="/media/ball-catch.mp4" poster="/media/ball-catch.jpg" alt="A mobile manipulator raises its arm and catches a thrown ball, three times in a row." ratio="4 / 3" fig={2} caption="Three consecutive catching episodes, real time." />
   </section>
 
   <section class="read block reveal">
-    <h2><span class="n">03</span>DAgger · learning to drive</h2>
+    <h2>DAgger · learning to drive</h2>
     <p>
       Behavior cloning only sees states the expert visited, so its first mistake takes it somewhere it has never been.
-      DAgger fixes that by letting the learner drive, asking the expert what it <em>should</em> have done, and retraining
+      DAgger fixes that by letting the learner drive,<span class="side" role="note"><em>DAgger</em>: dataset aggregation (Ross, Gordon &amp; Bagnell, 2011).</span> asking the expert what it <em>should</em> have done, and retraining
       on the growing dataset. Over <strong>10 rounds</strong>, a CNN steering policy went from leaving the track early
       to completing every lap.
     </p>
@@ -71,7 +71,7 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
           </g>
         ))}
       </svg>
-      <figcaption>Track tiles completed (of 319) after each DAgger round; round 0 is plain behavior cloning. Highlighted bars finished the lap.</figcaption>
+      <figcaption><span class="fn">Figure 3.</span> Track tiles completed (of 319) after each DAgger round; round 0 is plain behavior cloning. Highlighted bars finished the lap.</figcaption>
     </figure>
   </section>
 </Project>

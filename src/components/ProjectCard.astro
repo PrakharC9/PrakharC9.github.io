@@ -8,7 +8,6 @@ interface Props {
   featured?: boolean;
 }
 const { item, index, featured = false } = Astro.props;
-const n = String(index + 1).padStart(2, '0');
 const m = item.media;
 const isVideo = m?.src.endsWith('.mp4');
 ---
@@ -19,7 +18,22 @@ const isVideo = m?.src.endsWith('.mp4');
   ) : (
     <a href={`/work/${item.slug}/`} class="hit" aria-label={`${item.title}: read the case study`}></a>
   )}
-  <div class:list={['frame', { tint: m?.rows }]} style={`aspect-ratio: ${m?.ratio ?? (featured ? '21 / 9' : '16 / 10')}`}>
+  {item.feature ? (
+    <div class="frame composite">
+      <div class="c-vid">
+        <video data-autoplay muted loop playsinline preload="metadata" poster={item.feature.poster} aria-label={item.feature.alt}>
+          <source src={item.feature.video} type="video/mp4" />
+        </video>
+      </div>
+      <div class="c-img">
+        <div class="stack">
+          <img src={item.feature.image} alt="" loading="lazy" decoding="async" />
+          <span class="tag t1">Real</span><span class="tag t2">Imagined</span>
+        </div>
+      </div>
+    </div>
+  ) : (
+  <div class="frame" style={`aspect-ratio: ${m?.ratio ?? '16 / 10'}`}>
     {m && isVideo && (
       <video data-autoplay muted loop playsinline preload="metadata" poster={m.poster} aria-label={m.alt} style={`object-position:${m.position ?? 'center'}`}>
         <source src={m.src} type="video/mp4" />
@@ -29,18 +43,13 @@ const isVideo = m?.src.endsWith('.mp4');
       <img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={`object-fit:${m.fit ?? 'cover'};object-position:${m.position ?? 'center'}`} />
     )}
     {item.art && <Art kind={item.art} />}
-    {m?.rows && (
-      <div class="rows" aria-hidden="true">
-        <span>{m.rows[0]}</span><span>{m.rows[1]}</span>
-      </div>
-    )}
   </div>
+  )}
   <div class="body">
-    <p class="meta"><span>{n}</span><span>{item.context}</span><span>{item.year}</span></p>
+    <p class="meta">{item.context} · {item.year}</p>
     <h3 class="serif">{item.title}<span class="arrow right" aria-hidden="true">{item.href ? '↗' : '→'}</span></h3>
     <p class="kicker">{item.kicker}</p>
     {featured && <p class="sum">{item.summary}</p>}
-    <ul class="tags">{item.tags.map((t) => <li>{t}</li>)}</ul>
   </div>
 </article>
 
@@ -72,38 +81,66 @@ const isVideo = m?.src.endsWith('.mp4');
   .card:hover .frame :global(img) {
     transform: scale(1.025);
   }
-  .tint {
-    background: #f4f2ed;
-  }
-  .rows {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    pointer-events: none;
-  }
-  .rows span {
-    align-self: start;
-    justify-self: start;
-    margin: 12px;
-    padding: 4px 9px;
-    border-radius: 999px;
-    font: 500 11px/1.2 var(--font-mono);
-    letter-spacing: 0.02em;
-    color: #f7f6f2;
-    background: rgba(22, 21, 20, 0.72);
-    backdrop-filter: blur(6px);
-  }
   .meta {
-    display: flex;
-    gap: 14px;
-    margin: 0 0 6px;
+    margin: 0 0 8px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    letter-spacing: -0.003em;
+    color: var(--muted);
   }
-  .meta span:first-child {
-    color: var(--accent);
+  .composite {
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+    gap: 1px;
+    background: var(--line);
   }
-  .meta span:last-child {
-    margin-left: auto;
+  .c-vid,
+  .c-img {
+    position: relative;
+    background: #f4f2ed;
+    overflow: hidden;
+  }
+  .c-vid {
+    aspect-ratio: 1 / 1;
+  }
+  .c-img {
+    display: grid;
+    place-items: center;
+    padding: 0 clamp(10px, 2vw, 22px);
+  }
+  .c-img img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .tag {
+    position: absolute;
+    left: 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #6e6b66;
+    background: rgba(247, 246, 242, 0.9);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .stack {
+    position: relative;
+    width: 100%;
+  }
+  .t1 {
+    top: 8px;
+  }
+  .t2 {
+    top: calc(50% + 8px);
+  }
+  @media (max-width: 640px) {
+    .composite {
+      grid-template-columns: 1fr;
+    }
+    .c-img {
+      padding: 16px 12px;
+    }
+    .t1, .t2 { display: none; }
   }
   h3 {
     font-size: clamp(26px, 3vw, 30px);
@@ -149,17 +186,13 @@ const isVideo = m?.src.endsWith('.mp4');
     .featured .kicker {
       grid-column: 1;
     }
-    .featured .sum,
-    .featured .tags {
+    .featured .sum {
       grid-column: 2;
     }
     .featured .sum {
       grid-row: 1 / span 3;
       margin: 0;
       align-self: end;
-    }
-    .featured .tags {
-      grid-row: 4;
     }
   }
 </style>

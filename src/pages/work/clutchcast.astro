@@ -12,11 +12,11 @@ import Media from '../../components/Media.astro';
   ]}
 >
   <section class="wide fig">
-    <Media src="/media/clutchcast-hud.webp" alt="ClutchCast design board: a small heads-up display shown casting, listening, thinking and answering." ratio="1400 / 1008" fit="cover" caption="Design board for the native companion’s heads-up display: synthetic UI states, not a game screenshot." />
+    <Media src="/media/clutchcast-hud.webp" alt="ClutchCast design board: a small heads-up display shown casting, listening, thinking and answering." fig={1} ratio="1400 / 1008" fit="cover" caption="Design board for the native companion’s heads-up display: synthetic UI states, not a game screenshot." />
   </section>
 
   <section class="read block reveal">
-    <h2><span class="n">01</span>The idea</h2>
+    <h2>The idea</h2>
     <p>
       A commentator that watches your Counter-Strike 2 match and talks about what just happened, and answers when you
       ask “what’s each team’s equipment value?”, without ever touching the game. It reads only the game’s official,
@@ -25,7 +25,7 @@ import Media from '../../components/Media.astro';
   </section>
 
   <section class="read block reveal">
-    <h2><span class="n">02</span>Grounded, then spoken</h2>
+    <h2>Grounded, then spoken</h2>
     <p>
       Language models are confident about things that didn’t happen, so the model never decides what is true. Code turns
       raw telemetry into a small set of verified facts (who’s alive, the bomb, money, equipment), and the voice model
@@ -38,7 +38,7 @@ import Media from '../../components/Media.astro';
   </section>
 
   <section class="read block reveal">
-    <h2><span class="n">03</span>Testing without playing</h2>
+    <h2>Testing without playing</h2>
     <p>
       We recorded 311 authentic telemetry snapshots and built a replay harness, so every change could be tested against
       real matches without launching the game.

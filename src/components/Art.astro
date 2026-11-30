@@ -16,7 +16,7 @@ const bars = Array.from({ length: 28 }, (_, i) => i);
       <div class="wave">
         {bars.map((i) => <span style={`--i:${i}`}></span>)}
       </div>
-      <p class="status"><span class="live"></span>Listening</p>
+      <p class="status">Listening…</p>
     </div>
   </div>
 ) : kind === 'notes' ? (
