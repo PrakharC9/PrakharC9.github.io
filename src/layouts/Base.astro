@@ -98,14 +98,6 @@ const ogImage = new URL(image, Astro.site);
           vids.forEach(function (v) { vo.observe(v); });
         }
 
-        // Toronto clock.
-        var clock = document.querySelector('[data-clock]');
-        if (clock) {
-          var fmt = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'America/Toronto' });
-          var tick = function () { clock.textContent = fmt.format(new Date()).replace('a.m.', 'AM').replace('p.m.', 'PM'); };
-          tick(); setInterval(tick, 20000);
-        }
-
         // Theme toggle.
         var btn = document.querySelector('[data-theme-toggle]');
         if (btn) btn.addEventListener('click', function () {

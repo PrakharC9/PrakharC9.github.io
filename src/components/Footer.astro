@@ -1,10 +1,15 @@
 ---
-const year = new Date().getFullYear();
+const now = new Date();
+const year = now.getFullYear();
+const updated = now.toLocaleDateString('en-CA', { month: 'long', year: 'numeric', timeZone: 'America/Toronto' });
 ---
 
 <footer class="site-footer">
   <div class="wide row">
-    <p>© {year} Prakhar Choudhary · Toronto</p>
+    <div class="left">
+      <p class="who">© {year} Prakhar Choudhary · Toronto</p>
+      <p class="colophon">Set in Instrument Serif and Inter. Built with Astro. Updated {updated}.</p>
+    </div>
     <ul>
       <li><a class="link" href="mailto:prakharchoudhary09@gmail.com">Email</a></li>
       <li><a class="link" href="https://github.com/PrakharC9" rel="me noopener" target="_blank">GitHub</a></li>
@@ -21,15 +26,25 @@ const year = new Date().getFullYear();
   .row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 12px 24px;
-    padding-block: 28px 40px;
+    gap: 16px 24px;
+    padding-block: 28px 44px;
     font-size: 13px;
     color: var(--muted);
   }
   p {
     margin: 0;
+  }
+  .who {
+    color: var(--ink-2);
+  }
+  .colophon {
+    margin-top: 4px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--muted);
   }
   ul {
     display: flex;

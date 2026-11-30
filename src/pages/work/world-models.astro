@@ -83,7 +83,7 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
       <div class="stat"><div class="v">2.3<small>M</small></div><p>Parameters in the CNN–GRU world model</p></div>
     </div>
     <p class="note">
-      In fairness: offline ranking scores barely predicted closed-loop success, and we did not establish an
+      <span class="lead">In fairness:</span> offline ranking scores barely predicted closed-loop success, and we did not establish an
       improvement over the behavior-cloning policy itself. Both shaped what we tested next.
     </p>
   </section>
@@ -119,6 +119,9 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
     position: relative;
     aspect-ratio: 16 / 8;
     background: #f4f2ed;
+  }
+  :global(:root[data-theme='dark']) .scrub-frame {
+    background: var(--paper-2);
   }
   .scrub-frame img {
     position: absolute;
