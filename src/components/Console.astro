@@ -46,6 +46,21 @@ const projects = work.map(({slug, title, href}) => ({
       <span class:list={{ verse:line.startsWith('//'), quoted:line.startsWith('  "') }}>{line + '\n'}</span>
     ))}</span></button>
 </dialog>
+<dialog id="folio" class="scene" aria-label="A poem">
+  <button aria-label="Return to terminal" autofocus type="button">
+    <span class="page">
+      <canvas width="576" height="320" aria-hidden="true"></canvas>
+      <span id="poem"></span>
+    </span>
+  </button>
+</dialog>
+<dialog id="passage" class="scene" aria-label="Passage, a 4K intro">
+  <button aria-label="Return to terminal" autofocus type="button"><canvas></canvas></button>
+  <button class="play-score" type="button" aria-label="Play the Passage score" aria-pressed="false">
+    <span class="idle"><Glyph kind="notes" size={20}/></span>
+    <span class="on"><Glyph kind="playing" size={20}/></span>
+  </button>
+</dialog>
 <dialog id="music" class="scene" aria-label="Night Crossing, an original chiptune">
   <button type="button" aria-label="Stop music and return to terminal" autofocus>
     <span class="player">
@@ -133,6 +148,33 @@ const projects = work.map(({slug, title, href}) => ({
   #quine .drawing { font-size: min(2.78vw,2.13dvh,18px); line-height: 1.32; }
   #quine .verse { color: #75dba2; }
   #quine .quoted { color: #79a587; }
+  .page {
+    display: inline-grid;
+    width: min(92vw, 106dvh, 720px);
+    justify-items: center;
+    gap: min(5dvh, 44px);
+    vertical-align: middle;
+  }
+  .page canvas { height: auto; }
+  #poem {
+    font-size: min(3.65vw, 3.5dvh, 18px);
+    line-height: 1.8;
+    white-space: pre;
+    text-align: left;
+    color: #baebc5;
+  }
+  .play-score {
+    position: absolute;
+    bottom: max(12px,env(safe-area-inset-bottom));
+    right: max(12px,env(safe-area-inset-right));
+    width: 40px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: #85b997;
+  }
+  .play-score[aria-pressed="true"] { color: #dbffdf; }
+  .play-score[aria-pressed="false"] .on, .play-score[aria-pressed="true"] .idle { display: none; }
   .player { display: inline-grid; justify-items: center; gap: 24px; font-size: 16px; }
   .score { font-size: min(3.5vw,3dvh,18px); color: #75b990; }
   .score :global(.now) { color: #caffd6; }

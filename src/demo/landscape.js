@@ -4,7 +4,7 @@ import { randomSource } from './ascii.js';
 
 // A second view of the lake. Build the sky and ridges once, from the
 // horizon towards the viewer. Only the reflection needs another pass.
-export function landscape(canvas, ctx, view='landscape', makeFrame) {
+export function landscape(canvas, ctx, view='landscape', makeFrame, crossing=false) {
   const random = randomSource(1994);
   const {abs, min, max, floor, sin, cos, exp} = Math;
   const scale = min(1, 880/innerWidth, 560/innerHeight);
@@ -128,6 +128,28 @@ export function landscape(canvas, ctx, view='landscape', makeFrame) {
   const ease = v => .5-.5*cos(Math.PI*min(1,max(0,v)));
   let resting = false;
 
+  // The lamp from Passage, seen from the island. It slips behind the
+  // pine and reaches the far bank before the lake goes still.
+  function sail(t) {
+    const part=t/34, size=max(1,Math.round(min(w,h)/330));
+    const x=floor(w*(.28+.58*part)), y=shore+10*size+Math.round(.6*sin(t));
+    const strip=(dx,dy,width,color)=>{
+      ctx.fillStyle=color;
+      ctx.fillRect(x+dx*size,y+dy*size,width*size,size);
+    };
+    ctx.globalAlpha=min(1,part*11,(1-part)*10);
+    for (let j=0;j<8;j++) {
+      strip(0,j-9,1,ink(1));
+      strip(1,j-9,1+floor(j*.45),ink(34));
+      if (j>1) strip(-floor(j*.44),j-9,floor(j*.44),ink(21));
+    }
+    strip(-6,-1,13,ink(0));
+    strip(-4,0,9,ink(1));
+    strip(-3,-2,1,'#ffe49a');
+    for (let j=0;j<5;j++) strip(Math.round(sin(t+j)*2)-2,2+2*j,4-j*.5,ink(14-j));
+    ctx.globalAlpha=1;
+  }
+
   function water(t,reduced) {
     const season = t%98;
     // At fifty seconds there is no displacement at all. A single expanding
@@ -175,6 +197,7 @@ export function landscape(canvas, ctx, view='landscape', makeFrame) {
         ctx.stroke();
       }
     }
+    if (crossing && !reduced && t<34) sail(t);
     ctx.drawImage(pine,left,base-pine.height);
     frame?.(ctx,t,reduced);
   }

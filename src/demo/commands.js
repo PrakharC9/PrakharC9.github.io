@@ -42,14 +42,29 @@ const scenes = {
   pine: 'the pine in plain text',
   landscape: 'the lake beyond the pine',
   quine: 'a poem that writes itself',
+  '4k': 'passage',
   music: 'night crossing · 8-bit'
 };
 
+const poems = {
+  quine: scenes.quine,
+  hills: 'recursion',
+  memory: 'one stone, rule 90',
+  between: 'at the water’s edge',
+  dawn: 'a poem that erases itself'
+};
 const shores = ['landscape','cabin','still'];
+// A trip on the boat leaves it on the lake for the next visit in this tab.
+let sailed = false;
+
+function isScene(name) {
+  return Object.hasOwn(scenes,name) || Object.hasOwn(poems,name) || shores.includes(name);
+}
 
 // A second native dialog leaves the prompt, selection and scrollback intact.
 async function visit(name) {
-  const scene = document.getElementById(shores.includes(name) ? 'landscape' : name);
+  const id = shores.includes(name) ? 'landscape' : name==='4k' ? 'passage' : name;
+  const scene = document.getElementById(id) || document.getElementById('folio');
   if (scene.open) return;
   let scroll = history.scrollTop;
   const controller = new AbortController();
@@ -66,7 +81,17 @@ async function visit(name) {
   scene.querySelector('button[autofocus]').onclick = exit;
   window.addEventListener('pagehide',exit,{signal});
   try {
-    if (name === 'pine') {
+    if (name==='4k') {
+      const {passage} = await import('./passage.js');
+      if (scene.open && !signal.aborted) {
+        stopTunes();
+        dispose = passage(scene.querySelector('canvas'),scene.querySelector('.play-score'));
+        sailed = true;
+      }
+    } else if (scene.id==='folio') {
+      const {openPoem} = await import('./poems.js');
+      if (scene.open && !signal.aborted) dispose = openPoem(scene,name);
+    } else if (name === 'pine') {
       const drawing = scene.querySelector('.drawing');
       if (!drawing.textContent) {
         const response = await fetch(terminal.dataset.pine,{signal});
@@ -89,7 +114,11 @@ async function visit(name) {
         name === 'tunnel' ? tunnel : import('./landscape.js').then(m=>m.landscape),
         name === 'cabin' ? import('./cabin.js').then(m=>m.cabin) : undefined
       ]);
-      if (scene.open && !signal.aborted) dispose = render(canvas,ctx,name,frame);
+      if (scene.open && !signal.aborted) {
+        const crossing = name==='landscape' && (sailed || Math.random()<1/16);
+        dispose = render(canvas,ctx,name,frame,crossing);
+        if (crossing) sailed=false;
+      }
     }
   } catch {
     if (signal.aborted || !scene.open) return;
@@ -105,6 +134,10 @@ function menu(entries) {
     const row = write('');
     commandLink(row,cmd);
     row.append(' '.repeat(10-cmd.length)+desc);
+    if (cmd==='4k') {
+      row.append(' · ');
+      link(row,'save','/media/passage.html').download='passage.html';
+    }
   }
 }
 
@@ -116,7 +149,7 @@ function run(text) {
   cursor = previous.length;
   write('> '+input,'typed');
   const [verb,arg] = input.split(/\s+/);
-  if (shores.includes(verb) || Object.hasOwn(scenes,verb)) {
+  if (isScene(verb)) {
     history.scrollTop = history.scrollHeight;
     visit(verb);
     return;
@@ -151,7 +184,10 @@ function run(text) {
       link(write(''),'prakharchoudhary09@gmail.com','mailto:prakharchoudhary09@gmail.com');
       break;
     case 'gallery':
-      menu(Object.entries(scenes));
+      menu([...Object.entries(scenes),['poems','leaves from the cabin']]);
+      break;
+    case 'poems':
+      menu(Object.entries(poems));
       break;
     case 'hint':
       link(write(''),'Something grows in the research flask.','/#research');
@@ -184,11 +220,11 @@ prompt.onkeydown = event=>{
 terminal.onclick = event=>{
   const key=event.target.closest('[data-run]');
   if (key) {
-    if (shores.includes(key.dataset.run) || Object.hasOwn(scenes,key.dataset.run)) visit(key.dataset.run);
+    if (isScene(key.dataset.run)) visit(key.dataset.run);
     else run(key.dataset.run);
     if (!key.isConnected) prompt.focus({preventScroll:true});
   }
-  if (event.target.closest('a, .close')) terminal.close();
+  if (event.target.closest('a:not([download]), .close')) terminal.close();
   if (event.target===terminal) {
     const r=terminal.getBoundingClientRect();
     if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) terminal.close();
