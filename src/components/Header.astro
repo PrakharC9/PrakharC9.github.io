@@ -1,4 +1,5 @@
 ---
+import MusicButton from './MusicButton.astro';
 import Glyph from './Glyph.astro';
 import { artwork } from '../data/artwork';
 const onHome = Astro.url.pathname === '/';
@@ -16,6 +17,8 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
       ))}
     </nav>
     <div class="tools">
+      <MusicButton track="suite" />
+      <span class="sr-only" role="status" data-now-playing></span>
       <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
         <span class="sun"><Glyph kind="sun" size={20}/></span>
         <span class="moon"><Glyph kind="moon" size={20}/></span>
@@ -72,10 +75,12 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
   :global(html:not(.js)) .tools { display: none; }
   @media (max-width: 590px) {
     .bar { display: flex; justify-content: space-between; }
-    nav { gap: 4.2vw; font-size: clamp(12px,3.5vw,14px); }
+    nav { gap: 3vw; font-size: clamp(12px,3.5vw,14px); }
     .name img { width: 32px; height: auto; }
   }
   @media (max-width: 370px) {
-    nav { gap: 3vw; }
+    nav { gap: 2.3vw; }
+    .theme { width: 32px; margin-right: -6px; }
+    .name img { width: 28px; }
   }
 </style>

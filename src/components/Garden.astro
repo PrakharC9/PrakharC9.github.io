@@ -1,14 +1,19 @@
 ---
+import MusicButton from './MusicButton.astro';
 import Glyph from './Glyph.astro';
 ---
 <button class="flask" type="button" disabled aria-label="Grow a pixel tree" aria-pressed="false">
   <Glyph kind="research" />
 </button>
-<canvas class="tree" width="160" height="88" aria-hidden="true" hidden></canvas>
+<span class="grove" hidden>
+  <canvas class="tree" width="160" height="88" aria-hidden="true"></canvas>
+  <MusicButton track="beethoven" />
+</span>
 <script is:inline>
   (function () {
     const flask = document.querySelector('.flask');
-    const tree = flask.nextElementSibling;
+    const grove = flask.nextElementSibling;
+    const tree = grove.querySelector('canvas');
     const ctx = tree.getContext('2d');
     if (!ctx) return;
     flask.disabled = false;
@@ -16,10 +21,10 @@ import Glyph from './Glyph.astro';
     let frame;
     flask.addEventListener('click', () => {
       cancelAnimationFrame(frame);
-      tree.hidden = !tree.hidden;
-      flask.setAttribute('aria-pressed', String(!tree.hidden));
-      flask.setAttribute('aria-label',tree.hidden ? 'Grow a pixel tree' : 'Hide the pixel tree');
-      if (tree.hidden) return;
+      grove.hidden = !grove.hidden;
+      flask.setAttribute('aria-pressed', String(!grove.hidden));
+      flask.setAttribute('aria-label',grove.hidden ? 'Grow a pixel tree' : 'Hide the pixel tree');
+      if (grove.hidden) return;
 
       // Build the tree once. Each daughter branch waits for its parent to finish.
       const stems = [];
@@ -52,7 +57,8 @@ import Glyph from './Glyph.astro';
 </script>
 <style>
   .flask { font: inherit; display: grid; place-items: center; }
-  .tree {
+  .tree { width: 100%; display: block; }
+  .grove {
     position: absolute;
     left: 0;
     top: calc(100% + 25px);
@@ -61,7 +67,7 @@ import Glyph from './Glyph.astro';
     pointer-events: none;
   }
   @media (max-width:959px) {
-    .tree {
+    .grove {
       left: auto;
       right: 0;
       top: 50%;

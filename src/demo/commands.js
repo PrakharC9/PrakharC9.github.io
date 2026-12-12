@@ -1,6 +1,7 @@
 // Only local commands and links from the project list. Input stays in this tab.
 import { tunnel } from './tunnel.js';
 import { music } from './music.js';
+import { stopTunes } from './tunes.js';
 
 const terminal = document.querySelector('#terminal');
 const projects = JSON.parse(terminal.dataset.projects);
@@ -61,7 +62,7 @@ async function visit(name) {
     history.scrollTop = scroll;
   };
   scene.addEventListener('close',cleanup,{once:true});
-  scene.querySelector('button').onclick = exit;
+  scene.querySelector('button[autofocus]').onclick = exit;
   window.addEventListener('pagehide',exit,{signal});
   try {
     if (name === 'pine') {
@@ -72,6 +73,7 @@ async function visit(name) {
         drawing.textContent = (await response.text()).trimEnd();
       }
     } else if (name === 'music') {
+      stopTunes();
       dispose = music(scene, signal);
     } else if (name === 'landscape' || name === 'tunnel') {
       const canvas = scene.querySelector('canvas');
@@ -144,6 +146,7 @@ function run(text) {
       break;
     case 'hint':
       link(write(''),'Something grows in the research flask.','/#research');
+      write('Three little scores. Two pines and a mountain.');
       link(write(''),'Take the robot all the way to step 250.','/work/world-models/#step');
       break;
     case 'clear':

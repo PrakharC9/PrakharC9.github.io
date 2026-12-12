@@ -1,0 +1,49 @@
+---
+import Glyph from './Glyph.astro';
+
+const labels = {
+  suite: 'Play classical chiptunes',
+  mozart: 'Play Eine kleine Nachtmusik · Mozart',
+  grieg: 'Play In the Hall of the Mountain King · Grieg',
+  beethoven: 'Play Ode to Joy · Beethoven',
+};
+interface Props { track: keyof typeof labels }
+const { track } = Astro.props;
+const label = labels[track];
+---
+<button type="button" class="tune" data-tune={track} title={label} aria-label={label} aria-pressed="false" disabled>
+  <span class="idle"><Glyph kind="notes" size={20}/></span>
+  <span class="on"><Glyph kind="playing" size={20}/></span>
+</button>
+
+<style>
+  .tune {
+    width: 40px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: var(--ink-2);
+  }
+  .tune:disabled { visibility: hidden; }
+  .tune:is(:hover, [aria-pressed='true']) { color: var(--accent); }
+  .on, [aria-pressed='true'] .idle { display: none; }
+  [aria-pressed='true'] .on { display: block; }
+  .tune:is([data-tune='mozart'],[data-tune='grieg']) {
+    position: absolute;
+    right: max(12px,env(safe-area-inset-right));
+    bottom: max(12px,env(safe-area-inset-bottom));
+    color: #85b997;
+  }
+  .tune:is([data-tune='mozart'],[data-tune='grieg']):is(:hover,[aria-pressed='true']) {
+    color: #dbffdf;
+  }
+  [data-tune='beethoven'] {
+    position: absolute;
+    top: 58%;
+    right: 0;
+    pointer-events: auto;
+  }
+  @media (max-width: 400px) {
+    .tune { width: 34px; }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { work } from '../data/work';
 import { artwork } from '../data/artwork';
+import MusicButton from './MusicButton.astro';
 import Glyph from './Glyph.astro';
 import quine from '../demo/quine.js?raw';
 
@@ -34,9 +35,11 @@ const projects = work.map(({slug, title, href}) => ({
 </dialog>
 <dialog id="landscape" class="scene" aria-label="A mountain lake at night">
   <button aria-label="Return to terminal" autofocus type="button"><canvas></canvas></button>
+  <MusicButton track="grieg" />
 </dialog>
 <dialog id="pine" class="scene" aria-label="The pine in plain text">
   <button aria-label="Return to terminal" autofocus type="button"><span class="drawing"></span></button>
+  <MusicButton track="mozart" />
 </dialog>
 <dialog id="quine" class="scene" aria-label="A poem that prints its own source code">
   <button aria-label="Return to terminal" autofocus type="button"><span class="drawing">{quine.trimEnd().split('\n').map(line => (
@@ -118,8 +121,8 @@ const projects = work.map(({slug, title, href}) => ({
     border-radius: 0;
     background: #020704;
   }
-  .scene button, canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-  .scene button { outline: none; overflow: hidden; color: #b0ecbe; }
+  .scene button[autofocus], canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .scene button[autofocus] { outline: none; overflow: hidden; color: #b0ecbe; }
   .drawing, .score {
     display: inline-block;
     text-align: left;

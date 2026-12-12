@@ -1,3 +1,5 @@
+import { chip, rate } from './chip.js';
+
 // Night Crossing. A little 6/8 tracker in D minor. Each bar has twelve
 // sixteenths. A dash holds a note, a dot rests. The seventh is raised.
 const bars = [
@@ -26,7 +28,6 @@ const chords = {
   d:[38,45,50,53], a:[33,40,49,52], g:[31,38,46,50], b:[34,41,46,50],
   e:[40,46,52,55], f:[36,41,45,53]
 };
-const rate = 24000;
 const tick = 3000; // 125 ms
 const names = ['C-','C#','D-','D#','E-','F-','F#','G-','G#','A-','A#','B-'];
 const note = n => n ? names[n%12]+(Math.floor(n/12)-1) : '...';
@@ -34,32 +35,10 @@ const note = n => n ? names[n%12]+(Math.floor(n/12)-1) : '...';
 // Render to one small, sample-accurate loop only when the listener asks.
 // The tracker display reads the same events as the four sound channels.
 function render(ctx) {
-  const buffer = ctx.createBuffer(1, bars.length*12*tick, rate);
-  const pcm = buffer.getChannelData(0);
+  const {buffer,voice: emit} = chip(ctx,bars.length*12*tick);
   const rows = [];
-  function voice(step, channel, key, length, volume) {
-    if (!key) return;
-    const pitch = 440 * 2**((key-69)/12) / rate;
-    const duration = Math.round(length*tick);
-    let phase = 0;
-    for (let i=0; i<duration; i++) {
-      const t = i / duration;
-      phase += pitch;
-      const p = phase%1;
-      let wave;
-      if (channel === 0) {
-        // 25% pulse with a quieter tail.
-        wave = (p < .25 ? 1 : -1/3) * (.64 + .36*Math.exp(-8*t));
-      } else if (channel === 1) {
-        wave = (p < .5 ? 1 : -1) * (1-t)**2;
-      } else if (channel === 2) {
-        wave = 4*Math.abs(Math.floor(32*p)/32 - .5)-1;
-      } else {
-        wave = (2*Math.random()-1) * (1-t)**4;
-      }
-      const envelope = Math.min(1,i/60,(duration-i)/230);
-      pcm[step*tick+i] += volume * wave * envelope;
-    }
+  function voice(step,channel,key,length,volume) {
+    emit(step*tick,channel,key,Math.round(length*tick),volume);
   }
   for (const [bar,[chord,melody]] of bars.entries()) {
     const arp = chords[chord];
