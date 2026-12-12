@@ -5,17 +5,23 @@ import { paper, randomSource } from './ascii.js';
 export function pine() {
   const page = paper(104,54);
   const {mark} = page;
-  const rnd = randomSource(8421);
+  // The water and tree share a fixed seed independent of the sky.
+  const rnd = randomSource(4152796845);
   const pick = s => s[Math.floor(rnd()*s.length)];
 
-  // Moon and the broken reflections below the island.
+  // Subtract one offset disc from another. Small marks soften the two
+  // tips while the denser middle keeps its shape at phone sizes.
   for (let j=0; j<54; j++) for (let i=0; i<104; i++) {
     const x=i*6+3, y=j*9+4;
-    const d = Math.hypot(x-444,y-142);
-    if (d<111) {
-      const t = (252-y)/221;
-      mark(i,j,pick(t>.62 ? '::+=--' : '..::--'), 1.5+t*3+rnd()*.6);
+    const outer = 65-Math.hypot(x-504,y-77);
+    const inner = Math.hypot(x-473,y-62)-64;
+    const rim = Math.min(outer,inner);
+    if (rim>-2) {
+      const symbol = rim<0 ? (y<77 ? '.' : "'") : rim<2 ? '+' :
+        rim<6 ? '*' : (i+j)%3 ? '#' : '@';
+      mark(i,j,symbol,outer<8 ? 13 : inner<8 ? 8 : 11);
     }
+    // Broken reflections below the island.
     if (y>391) {
       const shore = 284 - (y-399)*1.98;
       if (Math.abs(x-312+28*Math.sin(j*66))<shore && Math.sin(x*.076+j*2)+rnd()>.15) {
