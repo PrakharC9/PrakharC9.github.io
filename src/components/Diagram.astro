@@ -1,4 +1,5 @@
 ---
+import Glyph from './Glyph.astro';
 // Hand-built system diagrams in one hairline style. Labels describe the design only (no results).
 // Each kind gets its own arrowhead id so several diagrams can share a page.
 interface Props {
@@ -207,7 +208,7 @@ const folds = [0, 1, 2, 3].map((i) => ({ y: 70 + i * 34, end: 330 + i * 100 }));
     </svg>
   )}
 </div>
-<p class="swipe" aria-hidden="true">Scroll sideways to see the whole diagram <span>→</span></p>
+<p class="swipe" aria-hidden="true">Scroll sideways <span class="arrow"><Glyph kind="right" size={12}/></span></p>
 
 <style>
   .swipe {
@@ -251,8 +252,8 @@ const folds = [0, 1, 2, 3].map((i) => ({ y: 70 + i * 34, end: 330 + i * 100 }));
     stroke: var(--ink);
   }
   .t {
-    font-family: var(--font-serif);
-    font-size: 17px;
+    font-weight: 550;
+    font-size: 14px;
     fill: var(--ink);
   }
   .s {
@@ -347,8 +348,8 @@ const folds = [0, 1, 2, 3].map((i) => ({ y: 70 + i * 34, end: 330 + i * 100 }));
 
   /* HalfLife */
   .num {
-    font-family: var(--font-serif);
-    font-size: 54px;
+    font-family: var(--font-mono);
+    font-size: 44px;
     fill: var(--ink);
     letter-spacing: -0.02em;
   }

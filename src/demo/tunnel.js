@@ -1,12 +1,6 @@
 // A 90s tunnel effect. Build a polar lookup table once, then slide a
 // checker texture down it on a gentle automatic orbit.
-function visitTunnel() {
-  const dialog = document.querySelector('#tunnel');
-  if (dialog.open) return;
-  const canvas = dialog.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  dialog.showModal();
+export function tunnel(canvas, ctx) {
   const w = canvas.width = Math.min(640,Math.ceil(innerWidth/2));
   const h = canvas.height = Math.min(520,Math.ceil(innerHeight/2));
   const image = ctx.createImageData(w,h);
@@ -47,10 +41,15 @@ function visitTunnel() {
     }
     if (!reduced.matches) frame=requestAnimationFrame(draw);
   }
-  dialog.querySelector('button').onclick=()=>dialog.close();
-  dialog.onclose=()=>{
+  function sync() {
     cancelAnimationFrame(frame);
-    dialog.onclose=null;
-  };
+    last = -100;
+    draw(performance.now());
+  }
+  reduced.addEventListener('change',sync);
   draw(start);
+  return () => {
+    cancelAnimationFrame(frame);
+    reduced.removeEventListener('change',sync);
+  };
 }

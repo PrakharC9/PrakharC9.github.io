@@ -113,21 +113,3 @@ export function pine() {
 
   return page;
 }
-
-// A brief wake below the tree. Rule 90 turns two seeds into rows of ripples.
-// Each cell in the next row is the XOR of its two neighbours.
-export function wake() {
-  const strip = paper(104,8*13);
-  let row = new Uint8Array(104);
-  row[40] = row[67] = 1;
-  for (let y=0; y<8; y++) {
-    for (let i=0; i<104; i++) if (row[i]) {
-      for (let f=y; f<y+5; f++) {
-        const light = [1,3,4,3,1][f-y];
-        strip.mark(i,y+f*8,y%2 ? '-' : '~',light);
-      }
-    }
-    row = row.map((_,i)=>row[i-1]^row[i+1]);
-  }
-  return strip.raster([0,35,52,75,110].map(a=>[75,157,108,a]));
-}

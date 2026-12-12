@@ -33,9 +33,7 @@ const compare = Boolean(item.clips && item.image);
     <h3>
       <a href={item.href || `/work/${item.slug}/`} target={item.href?'_blank':undefined} rel={item.href?'noopener':undefined}>
         {item.title}
-        <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-          {item.href ? <path d="M3 17 17 3M4 3h13v13"/> : <path d="M1 10h17m-7-7 7 7-7 7"/>}
-        </svg>
+        <span class="arrow"><Glyph kind={item.href ? 'external' : 'right'} size={18}/></span>
       </a>
     </h3>
     <p class="kicker">{item.kicker}</p>
@@ -91,15 +89,16 @@ const compare = Boolean(item.clips && item.image);
   .body { padding-top: 18px; }
   .meta { margin: 0 0 6px; text-wrap: balance; }
   h3 {
-    font-size: clamp(21px,1.8vw,26px);
-    font-weight: 550;
-    letter-spacing: -.035em;
+    font-family: var(--font-mono);
+    font-size: clamp(20px,1.7vw,24px);
+    font-weight: 500;
+    letter-spacing: -.046em;
     line-height: 1.22;
     text-wrap: balance;
   }
   h3 a {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
   }

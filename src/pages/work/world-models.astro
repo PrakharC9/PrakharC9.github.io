@@ -33,38 +33,37 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
         <label for="step" class="meta">Step <output id="stepv">0</output></label>
         <input id="step" type="range" min="0" max={frames.length - 1} value="0" step="1" aria-label="Scrub through a behavior-cloning rollout" data-steps={frames.join(',')} />
       </div>
-      <figcaption><span class="fn">Figure 1.</span> Drag to scrub through a behavior-cloning rollout on the robosuite Lift task: the policy the world model is trying to improve.</figcaption>
+      <figcaption><span class="fn">Figure 1.</span> Drag to follow the behavior-cloning policy on robosuite Lift.</figcaption>
     </figure>
   </section>
 
   <section class="read block reveal">
-    <h2>The problem</h2>
+    <h2>Choosing the next move</h2>
     <p>
-      Behavior cloning learns a policy by copying demonstrations. It works, until small mistakes compound and the robot
-      drifts somewhere the demonstrations never went. A natural fix is to look before you leap: let the policy propose
-      a few candidate moves, imagine how each one plays out, and keep the best.
+      A robot trained to copy demonstrations can drift into unfamiliar positions after a few small errors.
+      We tried giving it a choice. The policy suggests several moves and a <em>world model</em> predicts
+      what would happen after each one.<span class="side" role="note"><em>World models</em> of this kind follow the recurrent state-space models of Hafner et al. (PlaNet, 2019): compress each frame into a latent state, then predict how that state evolves under actions.</span>
     </p>
     <p>
-      That needs a <em>world model</em>, a network that predicts what happens next.<span class="side" role="note"><em>World models</em> of this kind follow the recurrent state-space models of Hafner et al. (PlaNet, 2019): compress each frame into a latent state, then predict how that state evolves under actions.</span> But world models are usually trained
-      to reconstruct future camera frames, and a model that draws good pictures isn’t necessarily one that ranks actions
-      correctly. We wanted to train for the decision itself.
+      A model can predict the next camera frame accurately and still pick the wrong move.
+      We wanted to see whether training it to rank moves would help the robot finish the task.
     </p>
   </section>
 
   <section class="read block reveal">
-    <h2>What we built</h2>
+    <h2>Training and evaluation</h2>
     <ul>
       <li>Compact CNN–GRU latent world models (about 2.3M parameters) that encode camera frames and roll forward under each candidate action.</li>
-      <li>At every decision the policy proposes <strong>8 candidate action chunks</strong>; the world model predicts each one’s task cost and the controller executes the best.</li>
-      <li><strong>Ranking-aware training:</strong> pairwise supervision that rewards getting the <em>order</em> of candidates right, compared against a standard world model and direct-scoring baselines.</li>
-      <li>Evaluation by action-selection regret offline and, more importantly, by task success in closed loop on held-out starts.</li>
+      <li>At each step the policy proposes <strong>8 action sequences</strong>. The controller picks the one with the lowest predicted cost.</li>
+      <li>We trained the model on pairs of sequences and compared it with a standard world model and direct-scoring baselines.</li>
+      <li>We measured action-selection regret offline and task success in closed loop on held-out starts.</li>
     </ul>
   </section>
 
   <section class="wide fig">
     <figure class="reveal">
       <Diagram kind="world-model" label="Diagram: camera frames go to an imitation policy, which proposes eight action chunks. A world model imagines each chunk and predicts its cost; the controller executes the one with the lowest predicted cost." />
-      <figcaption><span class="fn">Figure 2.</span> One decision step. The policy proposes, the world model imagines and scores, and the lowest predicted cost wins. Ranking-aware training optimises exactly this choice.</figcaption>
+      <figcaption><span class="fn">Figure 2.</span> One decision step, shown schematically. The controller picks one of eight sequences.</figcaption>
     </figure>
   </section>
 
@@ -75,7 +74,7 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
       ratio="1190 / 400"
       fit="contain"
       fig={3}
-      caption="Top: what actually happened over the next five steps. Bottom: one of our world models imagining the same steps from the first frame. Blurry imagination is expected here: the model is judged on how it ranks actions, not on how sharp its pictures are."
+      caption="The top row shows the recorded sequence. The bottom row shows our model’s predictions from the first frame."
     />
   </section>
 
@@ -91,8 +90,8 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
       <div class="stat"><div class="v">2.3<small>M</small></div><p>Parameters in the CNN–GRU world model</p></div>
     </div>
     <p class="note">
-      <span class="lead">In fairness:</span> offline ranking scores barely predicted closed-loop success, and we did not establish an
-      improvement over the behavior-cloning policy itself. Both shaped what we tested next.
+      Offline ranking scores barely predicted closed-loop success. We didn’t establish an improvement
+      over the behavior-cloning policy itself.
     </p>
   </section>
 
@@ -170,8 +169,25 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
   }
   input[type='range'] {
     flex: 1;
-    accent-color: var(--accent);
-    height: 20px;
+    appearance: none;
+    background: linear-gradient(var(--line-2),var(--line-2)) center / 100% 3px no-repeat;
+    height: 32px;
     cursor: pointer;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 18px;
+    background: var(--accent);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  input::-moz-range-thumb {
+    border-radius: 0;
+    width: 8px;
+    height: 12px;
+    background: var(--accent);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--accent);
   }
 </style>

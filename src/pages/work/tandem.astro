@@ -17,49 +17,47 @@ import Diagram from '../../components/Diagram.astro';
   <section class="wide fig">
     <figure class="reveal">
       <div class="frame art-frame"><Art kind="voice" /></div>
-      <figcaption><span class="fn">Figure 1.</span> A spoken goal, and the one control the operator picks for the next step. An illustration, not a screenshot.</figcaption>
+      <figcaption><span class="fn">Figure 1.</span> Illustration of Tandem choosing the next control on screen.</figcaption>
     </figure>
   </section>
 
   <section class="read block reveal">
-    <h2>The idea</h2>
+    <h2>Working across apps</h2>
     <p>
-      Say what you need, like “add the ingredients for butter chicken to my cart”, and Tandem does it on your actual
-      Android phone, across apps. Or, if you’d rather stay in control, it talks you through each step. A realtime voice
-      model handles the conversation; a separate operator model reads the screen and picks the next move.
+      Ask Tandem to add the ingredients for butter chicken to your cart. It can do the shopping
+      on your Android phone or talk you through each step. We used one model for the conversation
+      and a second to read the screen and choose the next action.
     </p>
   </section>
 
   <section class="read block reveal">
-    <h2>Built to act carefully</h2>
-    <p>The interesting problems were about trust, not taps:</p>
+    <h2>Before each tap</h2>
     <ul>
       <li>The voice model can only call a small set of high-level tools. It can’t tap raw screen coordinates.</li>
-      <li>The operator chooses actions from the live accessibility tree with schema-constrained output, then re-checks the screen before acting, because apps change while a model is thinking.</li>
-      <li>It asks for confirmation before sending messages, and takes corrections mid-task as revisions, without losing its place.</li>
+      <li>The operator reads Android’s accessibility tree and returns an action in a fixed format. It checks the screen again before acting in case the app has changed.</li>
+      <li>You can correct a request mid-task. Tandem asks for confirmation before sending a message.</li>
     </ul>
   </section>
 
   <section class="wide fig">
     <figure class="reveal">
       <Diagram kind="tandem" label="Diagram: you speak to the voice model, which calls high-level tools; an operator model reads the live screen, re-checks the target, then acts on the phone. Confirmations and corrections loop back to you." />
-      <figcaption><span class="fn">Figure 2.</span> How a spoken goal becomes an action. The voice model never touches the screen directly; the operator re-checks before every step.</figcaption>
+      <figcaption><span class="fn">Figure 2.</span> Schematic of the two models handling a request.</figcaption>
     </figure>
   </section>
 
   <section class="read block reveal">
     <h2>Engineering</h2>
     <p>
-      Full-duplex, 24 kHz audio runs in a Kotlin foreground service, with the microphone, network and playback on
-      separate lifecycles so the assistant keeps listening while you move between apps. Orchestration, cancellation and
-      confirmation behaviour are covered by 70 regression tests.
+      We kept the microphone, network and playback in a Kotlin foreground service so you can switch apps
+      without interrupting the conversation. Our regression tests cover coordination, cancellation and confirmation.
     </p>
     <div class="stats">
       <div class="stat"><div class="v">8</div><p>High-level tools the voice model can call</p></div>
       <div class="stat"><div class="v">24<small>kHz</small></div><p>Full-duplex audio, phone-wide</p></div>
       <div class="stat"><div class="v">70</div><p>Regression tests on the controller</p></div>
     </div>
-    <p class="note"><span class="lead">What we’d do next:</span> measure it. We had demos and tests, but never a task success rate across a fixed set of everyday tasks.</p>
+    <p class="note">We didn’t measure how often Tandem completed a fixed set of everyday tasks.</p>
   </section>
 </Project>
 

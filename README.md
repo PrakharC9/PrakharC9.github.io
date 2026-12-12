@@ -9,15 +9,18 @@ Personal website of Prakhar Choudhary, built with [Astro](https://astro.build) a
 - Diffusion-policy clips (`ddpm-side*.mp4`): a real evaluation episode re-rendered in high resolution by `scripts/hd_render/render_hd.py` (runs in the A2 assignment's WSL environment; only reads its checkpoint and saved initial state) and encoded by `scripts/hd_render/encode.py`; provenance in `scripts/hd_render/ep35-meta.json`
 - Diagrams and case-study illustrations live in `src/components/Diagram.astro` and `src/components/Art.astro`.
 - Home page videos play silently while in view. The robot-learning entry pairs a real diffusion-policy evaluation with a ball-catching simulation. The world-models entry pairs the Lift rollout with real and predicted frames.
-- The terminal’s gallery keeps four older project illustrations. Astro builds the SVGs from `src/pages/media/[cover].svg.ts`.
+- New visits open in dark mode. Explicit theme and work layout choices are stored locally. JetBrains Mono and Inter are self-hosted. The [interface icons](src/components/Glyph.astro) use a 16 × 16 grid.
 
 ## The artwork
 
-The site takes inspiration from the 1990s Amiga and DOS demoscene and [Omarchy](https://omarchy.org/). Its green pine, moon and island are drawn on a 104 × 54 character grid. The static artwork works without JavaScript. The only motion in the opening illustration is a short ripple on the water, omitted for readers who prefer reduced motion.
+The site takes inspiration from the 1990s Amiga and DOS demoscene and [Omarchy](https://omarchy.org/). Its green pine, moon and island are drawn on a 104 × 54 character grid. The static artwork works without JavaScript. Only the water moves. The still illustration remains in place when reduced motion is enabled or Canvas is unavailable.
 
-- [Pine](src/demo/pine.js) — tapered branches split recursively into smaller sprays of needles. A Rule 90 cellular automaton generates the ripple. The [character set](src/demo/ascii.js) also draws the [contours](src/demo/contours.js) in the page margins.
-- Run `node scripts/landscape.mjs` to rebuild the light and dark pine, the ripple strip, the repeating background and the [plain text drawing](public/media/pine.txt).
-- Run `node scripts/build_og.mjs` to regenerate the link preview from these files. [The lettering script](scripts/wordmark.py) reads the site’s Instrument Serif font using Python with FontTools. All generated assets are checked in. Ordinary builds only need the Node dependencies.
-- [Terminal](src/demo/commands.js) — the footer prompt and backtick key open a small local command menu. Try `hint` or `gallery`. Commands and their history stay in memory on the current page.
+- [Pine](src/demo/pine.js) — tapered branches split recursively into smaller sprays of needles. The [character set](src/demo/ascii.js) also draws the [contours](src/demo/contours.js) in the page margins.
+- [Water](src/demo/water.js) — a Rule 90 cellular automaton evolves across eight lines below the island. The reflection updates eight times per second and pauses offscreen, in hidden tabs and behind dialogs. Tab past the social links to pause or resume it from the keyboard.
+- Run `node scripts/landscape.mjs` to rebuild the light and dark pine, the repeating background and the [plain text drawing](public/media/pine.txt). The [artwork URLs](src/data/artwork.ts) include a content hash for cache invalidation.
+- Run `node scripts/build_og.mjs` to regenerate the link preview from these files. [The lettering script](scripts/wordmark.py) reads the site’s JetBrains Mono font using Python with FontTools and Brotli. All generated assets are checked in. Ordinary builds only need the Node dependencies.
+- [Terminal](src/demo/commands.js) — the footer prompt and backtick key open a small local command menu. Try `hint` or `gallery`. Tap a scene or press Escape to return to the same prompt. Command history stays in memory on the current page.
+- [Landscape](src/demo/landscape.js) draws a mountain lake with fractal ridges. It loads only on request. [Quine](src/demo/quine.js) prints itself, poem included. Run it with Node to compare its output with the source.
+- [Night Crossing](src/demo/music.js) is an original 48-second chiptune. Only the terminal’s `music` command creates an audio context. Closing the scene or hiding the tab stops playback.
 
 For background, see [Pilvari Pirtola’s introduction to the scene](https://mustekala.info/teemanumerot/demoscene-paris-art-scene-6-08/introduction-to-the-demoscene/), [Sanity’s *Arte* at Demozoo](https://demozoo.org/productions/5784/) and [Fabien Sanglard’s walkthrough of the effects in Future Crew’s *Second Reality*](https://fabiensanglard.net/second_reality/second_reality_parts.php).

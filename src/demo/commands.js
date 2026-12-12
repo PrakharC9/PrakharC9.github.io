@@ -1,4 +1,7 @@
 // Only local commands and links from the project list. Input stays in this tab.
+import { tunnel } from './tunnel.js';
+import { music } from './music.js';
+
 const terminal = document.querySelector('#terminal');
 const projects = JSON.parse(terminal.dataset.projects);
 const output = terminal.querySelector('.output');
@@ -33,6 +36,67 @@ function link(row, text, href) {
   return a;
 }
 
+const scenes = {
+  tunnel: 'a lost demo',
+  pine: 'the pine in plain text',
+  landscape: 'the lake beyond the pine',
+  quine: 'a poem that writes itself',
+  music: 'night crossing · 8-bit'
+};
+
+// A second native dialog leaves the prompt, selection and scrollback intact.
+// The only asynchronous loads are the plain text and the mountain generator.
+async function visit(name) {
+  const scene = document.getElementById(name);
+  if (scene.open) return;
+  let scroll = history.scrollTop;
+  const controller = new AbortController();
+  const {signal} = controller;
+  let dispose;
+  scene.showModal();
+  const exit = () => scene.close();
+  const cleanup = () => {
+    controller.abort();
+    dispose?.();
+    history.scrollTop = scroll;
+  };
+  scene.addEventListener('close',cleanup,{once:true});
+  scene.querySelector('button').onclick = exit;
+  window.addEventListener('pagehide',exit,{signal});
+  try {
+    if (name === 'pine') {
+      const drawing = scene.querySelector('.drawing');
+      if (!drawing.textContent) {
+        const response = await fetch(terminal.dataset.pine,{signal});
+        if (!response.ok) throw Error();
+        drawing.textContent = (await response.text()).trimEnd();
+      }
+    } else if (name === 'music') {
+      dispose = music(scene, signal);
+    } else if (name === 'landscape' || name === 'tunnel') {
+      const canvas = scene.querySelector('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw Error();
+      const render = name === 'tunnel' ? tunnel : (await import('./landscape.js')).landscape;
+      if (scene.open && !signal.aborted) dispose = render(canvas,ctx);
+    }
+  } catch {
+    if (signal.aborted || !scene.open) return;
+    exit();
+    if (!terminal.open) openTerminal();
+    write(name + ' is unavailable in this browser.');
+    scroll = history.scrollHeight;
+  }
+}
+
+function menu(entries) {
+  for (const [cmd, desc] of entries) {
+    const row = write('');
+    commandLink(row,cmd);
+    row.append(' '.repeat(10-cmd.length)+desc);
+  }
+}
+
 function run(text) {
   const input = text.trim().toLowerCase();
   prompt.value = '';
@@ -41,17 +105,18 @@ function run(text) {
   cursor = previous.length;
   write('> '+input,'typed');
   const [verb,arg] = input.split(/\s+/);
+  if (Object.hasOwn(scenes,verb)) {
+    history.scrollTop = history.scrollHeight;
+    visit(verb);
+    return;
+  }
   switch (verb) {
     case 'help':
-      for (const [cmd, desc] of [
-        ['ls','project directory'],['whoami','about Prakhar'],['contact','email address'],
-        ['gallery','the original cover art'],['tunnel','a lost demo'],
-        ['hint','a clue'],['clear','wipe the screen'],['exit','return to the site']
-      ]) {
-        const row = write('');
-        commandLink(row,cmd);
-        row.append(' '.repeat(10-cmd.length)+desc);
-      }
+      menu([
+        ['ls','projects'],['whoami','about Prakhar'],['contact','email'],
+        ['gallery','the demo disk'],['tunnel',scenes.tunnel],['music',scenes.music],
+        ['hint','a clue'],['clear','clear screen'],['exit','close terminal']
+      ]);
       break;
     case 'ls':
       for (const project of projects) {
@@ -74,25 +139,12 @@ function run(text) {
     case 'contact':
       link(write(''),'prakharchoudhary09@gmail.com','mailto:prakharchoudhary09@gmail.com');
       break;
-    case 'gallery': {
-      write('From the first demo disk. Four project illustrations.');
-      const gallery = write('','gallery');
-      for (const item of projects.filter(item=>item.archive)) {
-        const image = new Image(660,320);
-        image.alt = item.title;
-        image.src = '/media/'+item.slug+'.svg';
-        link(gallery,'',image.src).append(image);
-      }
-      link(write(''),'The original landscape','/media/dusk.webp');
-      link(write(''),'The pine in plain text','/media/pine.txt');
+    case 'gallery':
+      menu(Object.entries(scenes));
       break;
-    }
     case 'hint':
       link(write(''),'Something grows in the research flask.','/#research');
       link(write(''),'Take the robot all the way to step 250.','/work/world-models/#step');
-      break;
-    case 'tunnel':
-      visitTunnel();
       break;
     case 'clear':
       output.replaceChildren();
@@ -119,7 +171,8 @@ prompt.onkeydown = event=>{
 terminal.onclick = event=>{
   const key=event.target.closest('[data-run]');
   if (key) {
-    run(key.dataset.run);
+    if (Object.hasOwn(scenes,key.dataset.run)) visit(key.dataset.run);
+    else run(key.dataset.run);
     if (!key.isConnected) prompt.focus({preventScroll:true});
   }
   if (event.target.closest('a, .close')) terminal.close();
@@ -128,12 +181,15 @@ terminal.onclick = event=>{
     if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) terminal.close();
   }
 };
-document.querySelector('[data-terminal]').onclick=openTerminal;
+const launcher = document.querySelector('[data-terminal]');
+const supported = typeof terminal.showModal === 'function';
+launcher.hidden = !supported;
+launcher.onclick = openTerminal;
 
 const sequence=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
 let progress=0;
 document.addEventListener('keydown',event=>{
-  if (event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.isComposing ||
+  if (!supported || event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.isComposing ||
       event.target.closest('input, textarea, [contenteditable], dialog')) return;
   if (event.key==='\u0060') {
     event.preventDefault();
@@ -143,6 +199,6 @@ document.addEventListener('keydown',event=>{
   progress=sequence[progress]===event.key ? progress+1 : Number(event.key===sequence[0]);
   if (progress===sequence.length) {
     progress=0;
-    visitTunnel();
+    visit('tunnel');
   }
 });

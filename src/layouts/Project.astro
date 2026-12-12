@@ -16,7 +16,7 @@ const next = nextOf(slug);
 <Base title={item.title} description={item.summary}>
   <article class="case">
     <header class="read head">
-      <a class="back meta reveal" href="/#work"><span class="arrow" aria-hidden="true">←</span> All work</a>
+      <a class="back meta reveal" href="/#work"><span class="arrow"><Glyph kind="left" size={14}/></span> All work</a>
       <p class="eyebrow reveal"><Glyph kind={item.slug}/>{item.context} · {item.year}</p>
       <h1 class="reveal" style="--d:.05s">{item.title}</h1>
       <p class="kicker reveal" style="--d:.1s">{item.kicker}</p>
@@ -29,7 +29,7 @@ const next = nextOf(slug);
             <dt>Links</dt>
             <dd class="links">
               {links.map((l) => (
-                <a class="link" href={l.href} target="_blank" rel="noopener">{l.label}<span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="link" href={l.href} target="_blank" rel="noopener">{l.label}<span class="arrow"><Glyph kind="external" size={12}/></span></a>
               ))}
             </dd>
           </div>
@@ -42,7 +42,7 @@ const next = nextOf(slug);
     <nav class="read next reveal" aria-label="Next project">
       <a href={`/work/${next.slug}/`}>
         <span class="meta">Next</span>
-        <span class="t">{next.title}<span class="arrow right" aria-hidden="true">→</span></span>
+        <span class="t">{next.title}<span class="arrow"><Glyph kind="right" size={22}/></span></span>
         <span class="muted k">{next.kicker}</span>
       </a>
     </nav>
@@ -55,6 +55,7 @@ const next = nextOf(slug);
   }
   .case .back {
     display: inline-flex;
+    align-items: center;
     gap: 8px;
     margin-bottom: clamp(30px,5vw,66px);
     color: var(--muted);
@@ -73,11 +74,12 @@ const next = nextOf(slug);
   .case .eyebrow svg { font-size: 26px; }
   .case .wide { max-width: 1080px; }
   .case h1 {
-    font-family: var(--font-serif);
-    font-size: clamp(44px, 6.5vw, 74px);
-    line-height: 1.02;
-    letter-spacing: -.024em;
-    font-weight: 400;
+    font-family: var(--font-mono);
+    font-size: clamp(34px, 8.5vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -.06em;
+    font-weight: 450;
+    overflow-wrap: anywhere;
     text-wrap: balance;
     margin-bottom: 18px;
   }
@@ -124,8 +126,9 @@ const next = nextOf(slug);
     padding-top: clamp(48px, 7vw, 80px);
   }
   .case .block h2 {
-    font-weight: 565;
-    font-size: clamp(25px, 3vw, 31px);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: clamp(22px, 3vw, 28px);
     line-height: 1.2;
     letter-spacing: -0.04em;
     margin-bottom: 18px;
@@ -145,8 +148,7 @@ const next = nextOf(slug);
     color: var(--muted);
   }
   .case .side em {
-    font-family: var(--font-serif);
-    font-size: 1.1em;
+    font-weight: 540;
     color: var(--ink-2);
   }
   @media (min-width: 1240px) {
@@ -185,8 +187,8 @@ const next = nextOf(slug);
     border-top: 1px solid var(--ink);
   }
   .case .stat .v {
-    font-family: var(--font-serif);
-    font-size: clamp(38px, 5vw, 48px);
+    font-family: var(--font-mono);
+    font-size: clamp(31px, 4vw, 38px);
     line-height: 1;
     letter-spacing: -0.02em;
   }
@@ -218,14 +220,6 @@ const next = nextOf(slug);
     font-size: 16px !important;
     color: var(--muted) !important;
   }
-  .case .note .lead {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.16em;
-    color: var(--ink);
-    margin-right: 2px;
-  }
-
   /* Next */
   .case .next {
     margin-top: clamp(72px, 10vw, 120px);
@@ -237,13 +231,14 @@ const next = nextOf(slug);
     gap: 6px;
   }
   .case .next .t {
-    font-size: clamp(26px, 4vw, 36px);
-    font-weight: 565;
+    font-size: clamp(22px, 4vw, 31px);
+    font-family: var(--font-mono);
+    font-weight: 500;
     letter-spacing: -.04em;
     line-height: 1.1;
     display: flex;
     gap: 12px;
-    align-items: baseline;
+    align-items: center;
   }
   .case .next .t .arrow {
     font-family: var(--font-sans);

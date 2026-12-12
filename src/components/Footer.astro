@@ -1,78 +1,34 @@
 ---
-const now = new Date();
-const year = now.getFullYear();
-const updated = now.toLocaleDateString('en-CA', { month: 'long', year: 'numeric', timeZone: 'America/Toronto' });
+import Glyph from './Glyph.astro';
+import Socials from './Socials.astro';
 ---
-
 <footer class="site-footer">
   <div class="wide row">
-    <div class="left">
-      <p class="who">© {year} Prakhar Choudhary · Toronto</p>
-      <p class="colophon">Built with Astro. <a class="link" href="https://github.com/PrakharC9/PrakharC9.github.io/tree/main/src/demo" target="_blank" rel="noopener">Demo source</a> · Updated {updated}</p>
-    </div>
-    <ul>
-      <li class="prompt">
-        <button type="button" data-terminal aria-label="Open terminal">
-          <svg width="24" height="18" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true">
-            <path d="M2 2h3v2h2v2h2v2h2v2H9v2H7v2H5v2H2v-3h2v-2h2V7H4V5H2zM12 14h10v2H12z"/>
-          </svg>
-        </button>
-      </li>
-      <li><a class="link" href="mailto:prakharchoudhary09@gmail.com">Email</a></li>
-      <li><a class="link" href="https://github.com/PrakharC9" rel="me noopener" target="_blank">GitHub</a></li>
-      <li><a class="link" href="https://www.linkedin.com/in/prakhar-choudhary-ml/" rel="me noopener" target="_blank">LinkedIn</a></li>
-    </ul>
+    <button type="button" data-terminal hidden aria-label="Open terminal" aria-haspopup="dialog">
+      <Glyph kind="terminal" size={22}/>
+    </button>
+    <Socials compact />
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: clamp(80px, 12vw, 140px);
+    margin-top: clamp(68px, 9vw, 110px);
     border-top: 1px solid var(--line);
   }
   .row {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px 24px;
-    padding-block: 28px 44px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  p {
-    margin: 0;
-  }
-  .who {
-    color: var(--ink-2);
-  }
-  .colophon {
-    margin-top: 4px;
-    text-wrap: balance;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  ul {
-    display: flex;
-    gap: 18px;
     align-items: center;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    justify-content: flex-end;
+    padding-block: 20px 32px;
   }
-  :global(html:not(.js)) .prompt { display: none; }
-  .prompt button {
+  button {
     display: grid;
     place-items: center;
     color: var(--accent);
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 0 -11px;
   }
-  .prompt button:hover { color: var(--ink); }
-  ul a {
-    color: var(--muted);
-  }
-  ul a:hover {
-    color: var(--ink);
-  }
+  button:hover { color: var(--ink); }
 </style>

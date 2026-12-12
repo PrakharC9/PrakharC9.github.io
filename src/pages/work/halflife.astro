@@ -16,16 +16,15 @@ import Diagram from '../../components/Diagram.astro';
   <section class="wide fig">
     <figure class="reveal">
       <div class="frame art-frame"><Art kind="decay" /></div>
-      <figcaption><span class="fn">Figure 1.</span> The idea behind the name: an effect that fades, and the time it takes to halve. An illustration, not project data.</figcaption>
+      <figcaption><span class="fn">Figure 1.</span> Illustration of an effect decaying to half its original size.</figcaption>
     </figure>
   </section>
 
   <section class="read block reveal">
-    <h2>The question</h2>
+    <h2>How long does news move prices?</h2>
     <p>
-      When something happens in a market, how much does it move prices, and how long does the effect last? The name
-      comes from that second part: if news has a <em>half-life</em>, you can measure it. Our raw material was five
-      years of weekly market reports, written for people, not for models.
+      We used five years of weekly market reports to study how much prices moved after an event
+      and how quickly the effect faded.
     </p>
   </section>
 
@@ -33,15 +32,15 @@ import Diagram from '../../components/Diagram.astro';
     <h2>From reports to events</h2>
     <p>
       We built an LLM pipeline that turns <strong>251 weekly reports</strong> into <strong>858 events</strong>, each
-      backed by a quote checked against the source text. The pipeline discovers a taxonomy of <strong>9 event
-      categories</strong> first, then assigns events to it in a separate, typed step.
+      backed by a quote checked against the source text. We identified <strong>9 event categories</strong>
+      and classified the events in a separate step.
     </p>
   </section>
 
   <section class="wide fig">
     <figure class="reveal">
       <Diagram kind="halflife-pipeline" label="Diagram: 251 weekly reports go through LLM extraction, which pulls out each event with a supporting quote that is checked against the source report, giving 858 events. A taxonomy step discovers categories first, then assigns events to 9 categories in a typed step." />
-      <figcaption><span class="fn">Figure 2.</span> From prose to data. Numbers are what the pipeline produced; boxes are the steps that produced them.</figcaption>
+      <figcaption><span class="fn">Figure 2.</span> Schematic of event extraction and classification.</figcaption>
     </figure>
   </section>
 
@@ -62,16 +61,15 @@ import Diagram from '../../components/Diagram.astro';
   <section class="wide fig">
     <figure class="reveal">
       <Diagram kind="halflife-eval" label="Schematic: during development, models are fit on the past and scored on the next block of time, in chronological folds through 2023. The 2024 to 2025 data is held out and used for a single final test at the end." />
-      <figcaption><span class="fn">Figure 3.</span> How we kept ourselves honest (schematic). Development only ever looked forward in time; the 2024–25 data was touched once.</figcaption>
+      <figcaption><span class="fn">Figure 3.</span> Rolling backtests through 2023 and one held-out test on 2024–25 data (schematic).</figcaption>
     </figure>
   </section>
 
   <section class="read block reveal">
     <h2>What we learned</h2>
     <p>
-      By the time a weekly report describes an event, the market has mostly moved: news was largely priced in by the
-      report week. The model that held up on unseen data was a price-momentum model, which beat the partner’s two
-      baselines by 6%. A less exciting answer than “the LLM finds alpha”, and a more useful one.
+      By the week a report appeared, prices already reflected most of the news.
+      On unseen data, a price-momentum model beat the partner’s two baselines by 6%.
     </p>
   </section>
 </Project>

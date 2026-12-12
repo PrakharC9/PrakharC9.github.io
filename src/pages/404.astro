@@ -1,4 +1,5 @@
 ---
+import Glyph from '../components/Glyph.astro';
 import Base from '../layouts/Base.astro';
 
 const lap = 'M162 94 H170 Q196 94 196 68 V40 Q196 14 170 14 H154 Q128 14 128 40 V68 Q128 94 154 94 H162';
@@ -26,9 +27,8 @@ const track = `${four(17)} ${lap} ${four(230)}`;
         </g>
       </svg>
     </button>
-    <h1>This page wandered off the track.</h1>
-    <p class="lede">Like an early behavior-cloning policy. Let’s get you back.</p>
-    <p><a class="link" href="/">Return home <span class="arrow right" aria-hidden="true">→</span></a></p>
+    <h1>Off track.</h1>
+    <p><a class="link" href="/">Return home <span class="arrow"><Glyph kind="right" size={16}/></span></a></p>
   </section>
 
   <script is:inline>
@@ -77,6 +77,7 @@ const track = `${four(17)} ${lap} ${four(230)}`;
     cursor: pointer;
   }
   h1 {
+    font-family: var(--font-mono);
     letter-spacing: -.05em;
     font-weight: 600;
     text-wrap: balance;

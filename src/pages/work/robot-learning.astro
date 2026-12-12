@@ -20,9 +20,8 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
   <section class="read block reveal">
     <h2>Diffusion policy · nut assembly</h2>
     <p>
-      A diffusion policy generates actions the way image diffusion models generate pictures:<span class="side" role="note"><em>DDPM</em>: denoising diffusion probabilistic models (Ho, Jain &amp; Abbeel, 2020). Applied to robot actions as <em>Diffusion Policy</em> by Chi et al. (2023).</span> it starts from noise and
-      denoises it, step by step, into a short sequence of motions. That lets it represent tasks with several valid ways
-      to move, where plain behavior cloning tends to average them into something that works for none.
+      There are several ways to fit the nut onto the peg. Averaging two valid motions can miss it entirely.
+      A diffusion policy samples one sequence of motions by gradually removing noise.<span class="side" role="note"><em>DDPM</em>: denoising diffusion probabilistic models (Ho, Jain &amp; Abbeel, 2020). Applied to robot actions as <em>Diffusion Policy</em> by Chi et al. (2023).</span>
     </p>
     <p>
       I trained a DDPM policy on the robomimic nut-assembly task. In the selected final evaluation it succeeded in up to
@@ -30,7 +29,7 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
     </p>
   </section>
   <section class="wide fig">
-    <Media class="ctl-left" src="/media/ddpm-side-inputs.mp4" poster="/media/ddpm-side-inputs.jpg" alt="Side view of a robot arm picking up a square nut and fitting it onto its peg. Bottom right: two small, pixelated camera images, front and wrist, updating in sync." ratio="2 / 1" fig={1} caption="One evaluation episode of the trained policy, re-rendered in high resolution from the side (1.5× speed). Bottom right: the two 84×84 images, front and wrist camera, that the policy actually receives, enlarged without smoothing." />
+    <Media class="ctl-left" src="/media/ddpm-side-inputs.mp4" poster="/media/ddpm-side-inputs.jpg" alt="Side view of a robot arm picking up a square nut and fitting it onto its peg. Bottom right: two small, pixelated camera images, front and wrist, updating in sync." ratio="2 / 1" fig={1} caption="One evaluation episode, re-rendered from the side at 1.5× speed. The inset shows the policy’s 84×84 front and wrist camera inputs." />
   </section>
 
   <section class="read block reveal">
@@ -49,10 +48,10 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
   <section class="read block reveal">
     <h2>DAgger · learning to drive</h2>
     <p>
-      Behavior cloning only sees states the expert visited, so its first mistake takes it somewhere it has never been.
-      DAgger fixes that by letting the learner drive,<span class="side" role="note"><em>DAgger</em>: dataset aggregation (Ross, Gordon &amp; Bagnell, 2011).</span> asking the expert what it <em>should</em> have done, and retraining
-      on the growing dataset. Over <strong>10 rounds</strong>, a CNN steering policy went from leaving the track early
-      to completing every lap.
+      A steering error can put the car somewhere the expert never drove.
+      With DAgger, I let the learner drive<span class="side" role="note"><em>DAgger</em>: dataset aggregation (Ross, Gordon &amp; Bagnell, 2011).</span> and retrained it on the expert’s corrections.
+      Over <strong>10 rounds</strong>, the CNN policy went from leaving the track early to completing
+      all 319 tiles in each of the last seven rounds.
     </p>
   </section>
   <section class="read fig">
@@ -89,8 +88,7 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
     stroke-dasharray: 2 4;
   }
   .lap-t {
-    font-family: var(--font-serif);
-    font-style: italic;
+    font-weight: 530;
     font-size: 14px;
     fill: var(--accent);
   }

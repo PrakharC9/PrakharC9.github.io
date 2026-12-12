@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
 import { contours } from '../src/demo/contours.js';
-import { pine, wake } from '../src/demo/pine.js';
+import { pine } from '../src/demo/pine.js';
 
 function colors(stops) {
   return stops.map(rgb=>[...Buffer.from(rgb,'hex'),255]);
@@ -9,9 +9,6 @@ function colors(stops) {
 
 const lines=contours();
 await sharp(lines.data,{raw:lines.raw}).webp({lossless:true}).toFile('public/media/contours.webp');
-
-const water=wake();
-await sharp(water.data,{raw:water.raw}).webp({lossless:true}).toFile('public/media/wake.webp');
 
 const scene=pine();
 await writeFile('public/media/pine.txt', scene.text().trimEnd()+'\n');

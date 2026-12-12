@@ -1,4 +1,6 @@
 ---
+import Glyph from './Glyph.astro';
+import { artwork } from '../data/artwork';
 const onHome = Astro.url.pathname === '/';
 const sections = ['Work', 'Research', 'About', 'Contact'];
 ---
@@ -6,7 +8,7 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
 <header class="site-header">
   <div class="bar wide">
     <a class="name" href="/" aria-label="Prakhar Choudhary, home">
-      <img src="/favicon.svg" alt="" width="41" height="36" />
+      <img src={artwork.mark} alt="" width="40" height="32" />
     </a>
     <nav aria-label="Main">
       {sections.map(label => (
@@ -15,10 +17,8 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
     </nav>
     <div class="tools">
       <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
-        <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.5 4.5l1.8 1.8m11.4 11.4 1.8 1.8m-15 0 1.8-1.8M17.7 6.3l1.8-1.8"/>
-        </svg>
-        <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 14.6A9.2 9.2 0 0 1 9.4 3a9.2 9.2 0 1 0 11.6 11.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span class="sun"><Glyph kind="sun" size={20}/></span>
+        <span class="moon"><Glyph kind="moon" size={20}/></span>
       </button>
     </div>
   </div>
@@ -66,6 +66,7 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
     color: var(--accent);
   }
   .tools { justify-self: end; }
+  .theme { justify-content: center; width: 40px; height: 42px; margin-right: -10px; }
   .moon, :global([data-theme='light']) .sun { display: none; }
   :global([data-theme='light']) .moon { display: block; }
   :global(html:not(.js)) .tools { display: none; }

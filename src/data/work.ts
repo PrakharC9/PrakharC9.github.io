@@ -12,18 +12,16 @@ export interface Work {
   clips?: { src: string; poster: string; alt: string }[];
   image?: { src: string; alt: string };
   art?: 'voice' | 'decay' | 'notes';
-  archive?: boolean;
   href?: string; // external link instead of a case-study page
 }
 
 export const work: Work[] = [
   {
     slug: 'robot-learning',
-    archive: true,
     title: 'Visuomotor robot learning',
     kicker: 'Diffusion policies, movement primitives and DAgger in simulation',
     summary:
-      'Three robot-learning problems built end to end: a diffusion policy for nut assembly, motion primitives that catch a thrown ball, and an interactive imitation loop that teaches a car to drive.',
+      'I trained a robot to fit a nut onto a peg, used movement primitives to catch a ball and taught a car to drive with DAgger in simulation.',
     year: '2026',
     context: 'Course projects · University of Toronto',
     tags: ['DDPM', 'DMPs', 'DAgger', 'MuJoCo', 'robomimic'],
@@ -34,11 +32,10 @@ export const work: Work[] = [
   },
   {
     slug: 'world-models',
-    archive: true,
     title: 'Decision-focused world models',
-    kicker: 'Teaching a world model to rank actions, not just predict pixels',
+    kicker: 'Can a world model help a robot choose its next move?',
     summary:
-      'A behavior-cloning policy proposes several next moves; a learned world model imagines how each one plays out and picks the best. Training it to rank actions, rather than only reconstruct frames, raised held-out task success by 18.7 points.',
+      'We trained a world model to rank candidate actions. Held-out task success rose by 18.7 points over a standard world model.',
     year: '2026',
     context: 'Research · University of Toronto',
     tags: ['World models', 'Imitation learning', 'PyTorch', 'robosuite'],
@@ -47,11 +44,10 @@ export const work: Work[] = [
   },
   {
     slug: 'tandem',
-    archive: true,
     title: 'Tandem',
-    kicker: 'A voice assistant that operates your Android phone with you',
+    kicker: 'A voice assistant that works across Android apps',
     summary:
-      'Say what you need and Tandem does it across apps, or talks you through it. Built in a team at the Higgs Audio Hackathon, where it was a finalist and runner-up.',
+      'Our team of five built an Android voice assistant that can act across apps or guide you step by step. Tandem was a finalist and runner-up at the Higgs Audio Hackathon.',
     year: '2026',
     context: 'Hackathon · Boson AI and U of T',
     tags: ['Voice agents', 'Tool calling', 'Kotlin', 'TypeScript'],
@@ -59,11 +55,10 @@ export const work: Work[] = [
   },
   {
     slug: 'halflife',
-    archive: true,
     title: 'HalfLife',
-    kicker: 'From weekly market reports to measured price impact',
+    kicker: 'How quickly do prices reflect the news?',
     summary:
-      'An LLM pipeline that turns five years of weekly reports into quote-verified events, plus a careful study of how quickly their effect on prices fades. Research project with Unilever Horizon3 AI Labs.',
+      'We studied how prices responded to events in five years of weekly reports, in a research project with Unilever Horizon3 AI Labs.',
     year: '2026',
     context: 'Industry research · Unilever Horizon3 AI Labs',
     tags: ['LLM pipelines', 'Time series', 'Evaluation'],
@@ -75,7 +70,7 @@ export const work: Work[] = [
     title: 'BondLab',
     kicker: 'Fixed-income tools for everyday investors',
     summary:
-      'A live site with eleven bond calculators on a tested bond-math engine: yields, duration, convexity and XIRR, kept current with weekly market updates.',
+      'Eleven calculators for bond investors in India, with yields, duration, convexity and XIRR. I update the market data weekly.',
     year: '2026',
     context: 'Independent · live at bondlab.in',
     tags: ['Astro', 'TypeScript', 'Vitest'],
@@ -86,7 +81,7 @@ export const work: Work[] = [
     title: 'ClutchCast',
     kicker: 'A live voice commentator for Counter-Strike 2',
     summary:
-      'Turns the game’s official telemetry into verified facts, then speaks short, grounded commentary and answers questions mid-match without touching the game.',
+      'We used official Counter-Strike 2 telemetry to generate live commentary and answer questions during a match.',
     year: '2026',
     context: 'Prototype · Higgs Realtime',
     tags: ['Real-time speech', 'Node.js', 'Python'],
@@ -97,7 +92,7 @@ export const work: Work[] = [
     title: 'MindScribe',
     kicker: 'Drafting session notes for mental-health clinicians',
     summary:
-      'An LLM prototype that drafts session notes and intake summaries for a clinician to review, approve and save, with summaries across sessions.',
+      'A prototype that drafts session notes and intake summaries for clinicians to review and approve.',
     year: '2026',
     context: 'Prototype · on GitHub',
     tags: ['Next.js', 'FastAPI', 'Supabase', 'Claude'],

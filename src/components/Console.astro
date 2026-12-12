@@ -1,40 +1,60 @@
 ---
 import { work } from '../data/work';
-import commands from '../demo/commands.js?raw';
-import tunnel from '../demo/tunnel.js?raw';
+import { artwork } from '../data/artwork';
+import Glyph from './Glyph.astro';
+import quine from '../demo/quine.js?raw';
 
-const projects = work.map(({slug, title, href, archive}) => ({
-  slug, title, archive, url:href || `/work/${slug}/`
+const projects = work.map(({slug, title, href}) => ({
+  slug, title, url:href || `/work/${slug}/`
 }));
 ---
-<dialog id="terminal" aria-label="Prakhar’s terminal" data-projects={JSON.stringify(projects)}>
+<dialog id="terminal" data-pine={artwork.text} aria-label="Prakhar’s terminal" data-projects={JSON.stringify(projects)}>
   <div class="bar">
     <span>prakhar@pc <span class="path">~/home</span></span>
     <button class="close" type="button" aria-label="Close terminal">
-      <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <path d="M2 2l12 12M14 2 2 14"/>
-      </svg>
+      <Glyph kind="close" size={16}/>
     </button>
   </div>
   <div class="history">
     <div class="hello">
-      <img src="/favicon.svg" width="48" height="36" alt=""/>
+      <img src={artwork.mark} width="40" height="32" alt=""/>
       <div>Prakhar Choudhary<br/><span>Toronto, Canada</span></div>
     </div>
-    <p>You found the terminal.</p>
     <p>Try <button data-run="ls">ls</button>, <button data-run="whoami">whoami</button> or <button data-run="help">help</button>.</p>
     <div class="output" role="log"></div>
   </div>
   <form autocomplete="off">
     <label for="command">&gt;</label>
     <input type="text" id="command" aria-label="Terminal command" maxlength="96" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus />
-    <button aria-label="Run command">↵</button>
+    <button aria-label="Run command"><Glyph kind="enter" size={18}/></button>
   </form>
 </dialog>
-<dialog id="tunnel" aria-label="Hidden tunnel demo">
+<dialog id="tunnel" class="scene" aria-label="A lost demo">
   <button aria-label="Return from the tunnel" autofocus type="button"><canvas width="480" height="300"></canvas></button>
 </dialog>
-<script type="module" is:inline set:html={tunnel + '\n' + commands}></script>
+<dialog id="landscape" class="scene" aria-label="A mountain lake at night">
+  <button aria-label="Return to terminal" autofocus type="button"><canvas></canvas></button>
+</dialog>
+<dialog id="pine" class="scene" aria-label="The pine in plain text">
+  <button aria-label="Return to terminal" autofocus type="button"><span class="drawing"></span></button>
+</dialog>
+<dialog id="quine" class="scene" aria-label="A poem that prints its own source code">
+  <button aria-label="Return to terminal" autofocus type="button"><span class="drawing">{quine.trimEnd().split('\n').map(line => (
+      <span class:list={{ verse:line.startsWith('//'), quoted:line.startsWith('  "') }}>{line + '\n'}</span>
+    ))}</span></button>
+</dialog>
+<dialog id="music" class="scene" aria-label="Night Crossing, an original chiptune">
+  <button type="button" aria-label="Stop music and return to terminal" autofocus>
+    <span class="player">
+      <span>night crossing</span>
+      <span class="score" aria-hidden="true"></span>
+      <span class="stop"><Glyph kind="stop" size={14}/> stop</span>
+    </span>
+  </button>
+</dialog>
+<script>
+  import '../demo/commands.js';
+</script>
 
 <style>
   :global(html:has(dialog[open])) { overflow: hidden; }
@@ -42,13 +62,14 @@ const projects = work.map(({slug, title, href, archive}) => ({
     padding: 0;
     color: #cbf3d8;
     border: 1px solid #347747;
-    border-radius: 8px;
+    border-radius: 2px;
     background: #030905;
     width: min(590px, 92vw);
     max-width: none;
     box-shadow: 0 20px 96px #000c, 0 0 65px #16d46214;
     font: 14px/1.6 var(--font-mono);
   }
+  dialog:not([open]) { display: none; }
   dialog::backdrop { background: #000a; backdrop-filter: blur(7px); }
   .bar, form, .hello { display: flex; align-items: center; gap: 14px; }
   .bar {
@@ -59,7 +80,13 @@ const projects = work.map(({slug, title, href, archive}) => ({
   }
   .path, .hello span { color: #8baf98; }
   .bar button, form button { display: grid; place-items: center; width: 36px; height: 36px; }
-  .history { padding: 22px; overflow: auto; height: min(320px, 45dvh); }
+  .history {
+    padding: 22px;
+    overflow: auto;
+    height: min(340px, 45dvh);
+    scrollbar-color: #265437 #030905;
+    scrollbar-width: thin;
+  }
   .hello { margin-bottom: 16px; font-weight: 550; }
   p { margin: 0; }
   form { padding: 9px 14px 9px 22px; border-top: 1px solid #1b3c27; color: #64ff90; }
@@ -78,18 +105,35 @@ const projects = work.map(({slug, title, href, archive}) => ({
   .output :global(.typed) { color: #9ebeaa; margin-top: 18px; }
   .history :global(a), .history :global(button) { color: #6bff9d; text-decoration: underline; text-underline-offset: 3px; }
   .history :global(a:hover), .history :global(button:hover), button:hover { color: white; }
-  .output :global(.gallery) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
-  .output :global(img) { background: #08091c; width: 100%; height: auto; }
-  #tunnel {
+  @media (max-width: 400px) {
+    .history { padding: 18px 14px; font-size: clamp(12px, 3.7vw, 14px); }
+  }
+  .scene {
     border: 0;
     width: 100vw;
+    height: 100vh;
     height: 100dvh;
     max-height: none;
     margin: 0;
     border-radius: 0;
-    background: #000;
+    background: #020704;
   }
-  #tunnel button, canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-  #tunnel button { outline: none; cursor: pointer; }
+  .scene button, canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .scene button { outline: none; overflow: hidden; color: #b0ecbe; }
+  .drawing, .score {
+    display: inline-block;
+    text-align: left;
+    white-space: pre;
+    line-height: 1.2;
+  }
+  #pine .drawing { font-size: min(1.52vw,1.4dvh,19px); }
+  #quine .drawing { font-size: min(2.78vw,2.13dvh,18px); line-height: 1.32; }
+  #quine .verse { color: #75dba2; }
+  #quine .quoted { color: #79a587; }
+  .player { display: inline-grid; justify-items: center; gap: 24px; font-size: 16px; }
+  .score { font-size: min(3.5vw,3dvh,18px); color: #75b990; }
+  .score :global(.now) { color: #caffd6; }
+  .stop { display: flex; gap: 6px; align-items: center; color: #93b39e; font-size: 14px; }
+  .scene button:focus-visible .stop { color: #e5ffec; }
   @media (max-height: 560px) { .history { height: 33dvh; } }
 </style>

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { artwork } from '../data/artwork';
+import Glyph from '../components/Glyph.astro';
 import Header from '../components/Header.astro';
 import Console from '../components/Console.astro';
 import Footer from '../components/Footer.astro';
@@ -14,7 +16,7 @@ const SITE = 'Prakhar Choudhary';
 const {
   title,
   description = 'Prakhar Choudhary is an MScAC student in Artificial Intelligence at the University of Toronto, working on world models for robot learning, LLM systems and voice agents.',
-  image = '/og.png',
+  image = artwork.preview,
 } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE}` : `${SITE} · Machine learning, robots and agents`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -29,7 +31,7 @@ const ogImage = new URL(image, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={artwork.mark} type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#060a08" />
     <meta name="author" content="Prakhar Choudhary" />
@@ -75,6 +77,10 @@ const ogImage = new URL(image, Astro.site);
     </main>
     <Footer />
     <Console />
+    <template id="video-glyphs">
+      <Glyph kind="play" size={16}/>
+      <Glyph kind="pause" size={16}/>
+    </template>
 
     <script is:inline>
       (function () {
@@ -95,6 +101,7 @@ const ogImage = new URL(image, Astro.site);
           var b = document.createElement('button');
           b.type = 'button';
           b.className = 'vbtn';
+          b.appendChild(document.querySelector('#video-glyphs').content.cloneNode(true));
           var sync = function () {
             var paused = v.paused;
             b.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
@@ -173,7 +180,12 @@ const ogImage = new URL(image, Astro.site);
         document.querySelectorAll('[data-copy]').forEach(function (b) {
           b.addEventListener('click', function () {
             var txt = b.getAttribute('data-copy');
-            var done = function () { b.dataset.state = 'copied'; setTimeout(function () { b.dataset.state = ''; }, 1600); };
+            var done = function () {
+              var status = b.querySelector('[role="status"]');
+              b.dataset.state = 'copied';
+              status.textContent = 'Email copied';
+              setTimeout(function () { b.dataset.state = ''; status.textContent = ''; }, 1600);
+            };
             function selectAddress() {
               var range = document.createRange();
               range.selectNodeContents(b.previousElementSibling);
