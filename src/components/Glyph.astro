@@ -1,5 +1,7 @@
 ---
 // All interface symbols sit on the same 16 × 16 grid.
+const file = 'h5v1h1v1h1v5h-7zm1 2v1h3v-1zm0 2v1h5v-1z';
+const prompt = 'h2v1h2v2h-2v1h-2v-1h1v-2h-1z';
 const paths = {
   notes: 'M5 3h3V2h4V1h3v11h-1v1h-4v-1H9V9h1V8h3V4h-2v1H7v9H6v1H2v-1H1v-3h1v-1h3zm-2 9v1h2v-1zm8-2v1h2v-1z',
   playing: 'M5 3h3V2h4V1h3v11h-1v1h-4v-1H9V9h1V8h3V4h-2v1H7v9H6v1H2v-1H1v-3h1v-1h3zM1 2h1V1h1v1h1v1H3v1H2V3H1z',
@@ -7,8 +9,8 @@ const paths = {
   moon: 'M6 1h4v1H8v2H7v4h1v1h1v1h4V9h2v2h-1v1h-1v1h-1v1h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V3h1V2h2z',
   github: 'M1 1h2v1h2v1h6V2h2V1h2v5h1v3h-1v1h-1v1h-3v1h1v4H4v-1H2v-1H1v-2H0v-1h2v1h1v1h2v-1h1v-1H2v-1H1V9H0V6h1zm3 5v3h1V6zm7 0v3h1V6z',
   linkedin: 'M0 0h16v16H0zm2 2v3h3V2zm0 5v7h3V7zm5 0v7h2V9h3v5h2V8h-1V7h-3v1H9V7z',
-  grid: 'M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z',
-  list: 'M0 1h3v2H0zM5 1h11v2H5zM0 7h3v2H0zM5 7h11v2H5zM0 13h3v2H0zM5 13h11v2H5z',
+  grid: `M0 0${file}M9 0${file}M0 9${file}M9 9${file}`,
+  list: `M0 0${prompt}M6 1h10v2H6zM0 6${prompt}M6 7h7v2H6zM0 12${prompt}M6 13h10v2H6z`,
   terminal: 'M0 2h2v2h2v2h2v2h2v2H6v2H4v2H2v2H0v-3h2v-2h2V7H2V5H0zM9 14h7v2H9z',
   copy: 'M1 0h10v3H9V2H3v8h1v2H1zm4 4h10v12H5zm2 2v8h6V6z',
   check: 'M0 8h3v2h2v2h1v-2h2V8h2V6h2V4h2V2h2v4h-2v2h-2v2h-2v2H8v2H4v-2H2v-2H0z',
@@ -34,7 +36,8 @@ const paths = {
 interface Props { kind: keyof typeof paths | 'left'; size?: number }
 const { kind, size } = Astro.props;
 ---
-<svg width={size || 24} height={size || 24} class:list={{accent: !size}} viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+<svg shape-rendering={kind === 'grid' || kind === 'list' ? 'crispEdges' : undefined}
+  width={size || 24} height={size || 24} class:list={{accent: !size}} viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
   <path d={paths[kind === 'left' ? 'right' : kind]} transform={kind === 'left' ? 'translate(16 0) scale(-1 1)' : undefined}/>
 </svg>
 <style>
