@@ -58,11 +58,11 @@ const shores = ['landscape','cabin','still'];
 let sailed = false;
 
 function isScene(name) {
-  return Object.hasOwn(scenes,name) || Object.hasOwn(poems,name) || shores.includes(name);
+  return name==='stars' || Object.hasOwn(scenes,name) || Object.hasOwn(poems,name) || shores.includes(name);
 }
 
 // A second native dialog leaves the prompt, selection and scrollback intact.
-async function visit(name) {
+async function visit(name,arg) {
   const id = shores.includes(name) ? 'landscape' : name==='4k' ? 'passage' : name;
   const scene = document.getElementById(id) || document.getElementById('folio');
   if (scene.open) return;
@@ -81,7 +81,10 @@ async function visit(name) {
   scene.querySelector('button[autofocus]').onclick = exit;
   window.addEventListener('pagehide',exit,{signal});
   try {
-    if (name==='4k') {
+    if (name==='stars') {
+      const {observatory} = await import('./stars.js');
+      if (scene.open && !signal.aborted) dispose = observatory(scene,arg==='still',signal);
+    } else if (name==='4k') {
       const {passage} = await import('./passage.js');
       if (scene.open && !signal.aborted) {
         stopTunes();
@@ -151,7 +154,7 @@ function run(text) {
   const [verb,arg] = input.split(/\s+/);
   if (isScene(verb)) {
     history.scrollTop = history.scrollHeight;
-    visit(verb);
+    visit(verb,arg);
     return;
   }
   switch (verb) {
@@ -192,7 +195,7 @@ function run(text) {
     case 'hint':
       link(write(''),'Something grows in the research flask.','/#research');
       write('Three little scores. Two pines and a mountain.');
-      menu([['cabin','a light across the lake'], ['still','when the wind dies']]);
+      menu([['cabin','a light across the lake'], ['still','when the wind dies'], ['stars','Toronto at midnight']]);
       link(write(''),'Take the robot all the way to step 250.','/work/world-models/#step');
       break;
     case 'clear':

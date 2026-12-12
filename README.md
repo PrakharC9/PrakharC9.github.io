@@ -21,6 +21,7 @@ The site takes inspiration from the 1990s Amiga and DOS demoscene and [Omarchy](
 - Run `node scripts/build_og.mjs` to regenerate the link preview from these files. [The lettering script](scripts/wordmark.py) reads the site’s JetBrains Mono font using Python with FontTools and Brotli. All generated assets are checked in. Ordinary builds only need the Node dependencies.
 - [Terminal](src/demo/commands.js) — the footer prompt and backtick key open a small local command menu. Try `hint` or `gallery`. Tap a scene or press Escape to return to the same prompt. Command history stays in memory on the current page.
 - [Landscape](src/demo/landscape.js) draws the island across a mountain lake. The distant pine and the homepage share the same [branches](src/demo/boughs.js). The wind dies 50 seconds in. Try `still` for an immediate reflection or `cabin` to see the view from the lit window. The scenes load only when opened.
+- [Observatory](src/demo/stars.js) looks north over the island at Toronto midnight. Try `stars` or `stars still`. Reduced motion also skips the occasional meteor.
 - [Quine](src/demo/quine.js) prints itself, poem included. Run it with Node to compare its output with the source.
 - `poems` opens a small collection of [executable poems](src/demo/poems.js). The terrain recurses, the lake remembers a falling stone through Rule 90, and one poem erases itself. In reduced motion, each stays on a single readable frame.
 - [Passage](src/demo/passage.js) is a self-contained 4K intro. Run `node scripts/passage.mjs` to rebuild the [offline edition](public/media/passage.html). The 4,096-byte budget includes the HTML, CSS, scene and synthesizer. In the gallery, use `4k` to watch, or `save` to keep the file.
@@ -28,3 +29,11 @@ The site takes inspiration from the 1990s Amiga and DOS demoscene and [Omarchy](
 - The header’s pixel notes play [three chiptune arrangements](src/demo/classics.js) of themes from Mozart’s *Eine kleine Nachtmusik*, Grieg’s *In the Hall of the Mountain King* and Beethoven’s *Ode to Joy*. Individual themes are hidden in the pine, mountain lake and research tree. The score loads after a click. [The synthesizer](src/demo/chip.js) generates the samples locally. No recordings or playback preferences are stored.
 
 For background, see [Pilvari Pirtola’s introduction to the scene](https://mustekala.info/teemanumerot/demoscene-paris-art-scene-6-08/introduction-to-the-demoscene/), [Sanity’s *Arte* at Demozoo](https://demozoo.org/productions/5784/) and [Fabien Sanglard’s walkthrough of the effects in Future Crew’s *Second Reality*](https://fabiensanglard.net/second_reality/second_reality_parts.php).
+
+### The midnight sky
+
+The scene uses Toronto’s civil midnight at 43.65° N, 79.38° W. The date rolls over at local noon, so both sides of a night show the same sky. The [calculation](src/demo/sidereal.js) applies precession and [mean sidereal time](https://aa.usno.navy.mil/faq/GAST) before projecting the stars onto a north-facing view. It uses the device clock without requesting location or contacting a sky service. The light along the galactic plane, meteor and terrain are illustrations. The chart omits planets, refraction and local observing conditions.
+
+The [northern star data](src/demo/north.js) comes from David Nash’s [HYG v4.1](https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT). The original catalogue and this filtered, rounded subset are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). To regenerate it, run `python scripts/north.py path/to/hygdata_v41.csv`. The script selects northern stars through visual magnitude 5.6, converts right ascension to degrees and keeps a few names for the text description.
+
+Run `node --test tests/stars.test.mjs` to check the date boundary, daylight saving changes and sample positions against [ERFA](https://github.com/liberfa/erfa/blob/master/src/atco13.c).

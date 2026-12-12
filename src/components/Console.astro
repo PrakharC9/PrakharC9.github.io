@@ -37,6 +37,12 @@ const projects = work.map(({slug, title, href}) => ({
   <button aria-label="Return to terminal" autofocus type="button"><canvas></canvas></button>
   <MusicButton track="grieg" />
 </dialog>
+<dialog id="stars" class="scene" aria-label="Toronto at midnight, facing north">
+  <button aria-label="Return to terminal" aria-describedby="sky-note" autofocus type="button">
+    <canvas aria-hidden="true"></canvas>
+    <span id="sky-note" class="sr-only" role="status"></span>
+  </button>
+</dialog>
 <dialog id="pine" class="scene" aria-label="The pine in plain text">
   <button aria-label="Return to terminal" autofocus type="button"><span class="drawing"></span></button>
   <MusicButton track="mozart" />
@@ -138,6 +144,9 @@ const projects = work.map(({slug, title, href}) => ({
   }
   .scene button[autofocus], canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
   .scene button[autofocus] { outline: none; overflow: hidden; color: #b0ecbe; }
+  #stars canvas { max-width: 270dvh; margin: auto; }
+  #stars canvas[hidden] { display: none; }
+  #sky-note:not(.sr-only) { display: inline-block; max-width: min(80vw, 40ch); }
   .drawing, .score {
     display: inline-block;
     text-align: left;
