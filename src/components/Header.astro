@@ -6,7 +6,7 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
 <header class="site-header">
   <div class="bar wide">
     <a class="name" href="/" aria-label="Prakhar Choudhary, home">
-      <img src="/favicon.svg" alt="" width="48" height="37" />
+      <img src="/favicon.svg" alt="" width="41" height="36" />
     </a>
     <nav aria-label="Main">
       {sections.map(label => (
@@ -14,14 +14,6 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
       ))}
     </nav>
     <div class="tools">
-      {onHome && (
-        <button type="button" class="sound" data-sound aria-label="Play music" aria-pressed="false" hidden>
-          <span class="meter" aria-hidden="true">
-            {[7,13,18,10,15,6].map((height,i) => <i style={`height:${height}px; animation-delay:-${i*.23}s`}></i>)}
-          </span>
-          <span class="sound-name">Sound <span data-level>off</span></span>
-        </button>
-      )}
       <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.5 4.5l1.8 1.8m11.4 11.4 1.8 1.8m-15 0 1.8-1.8M17.7 6.3l1.8-1.8"/>
@@ -37,8 +29,7 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--paper) 94%, transparent);
-    backdrop-filter: blur(14px);
+    background: var(--paper);
     border-bottom: 1px solid transparent;
   }
   .site-header:global(.scrolled) {
@@ -57,7 +48,7 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
   :global([data-theme='light']) .name img {
     filter: brightness(.47) saturate(1.9);
   }
-  nav, .tools, button:not([hidden]), .meter {
+  nav, .tools, button {
     display: flex;
     align-items: center;
   }
@@ -74,56 +65,16 @@ const sections = ['Work', 'Research', 'About', 'Contact'];
   nav a:hover, button:hover, nav a[aria-current] {
     color: var(--accent);
   }
-  .tools {
-    justify-self: end;
-    gap: 18px;
-  }
-  button {
-    font-size: 13px;
-    font-weight: 500;
-  }
-  .sound {
-    gap: 10px;
-  }
-  .sound::after {
-    content: '';
-    width: 1px;
-    height: 18px;
-    background: var(--line-2);
-    margin-left: 8px;
-  }
-  .meter {
-    gap: 2px;
-    color: var(--accent);
-  }
-  .meter i {
-    width: 2px;
-    background: currentColor;
-  }
-  .sound[aria-pressed='true'] i {
-    animation: beat .64s ease-in-out infinite alternate;
-  }
-  @keyframes beat {
-    0% { transform: scaleY(.24); }
-    100% { transform: scaleY(1.16); }
-  }
+  .tools { justify-self: end; }
   .moon, :global([data-theme='light']) .sun { display: none; }
   :global([data-theme='light']) .moon { display: block; }
   :global(html:not(.js)) .tools { display: none; }
-  @media (max-width: 820px) {
-    .sound-name { display: none; }
-  }
   @media (max-width: 590px) {
     .bar { display: flex; justify-content: space-between; }
-    nav { gap: 3.3vw; font-size: clamp(12px,3.4vw,14px); }
-    .name img { width: 35px; height: auto; }
-    .tools { gap: 14px; }
-    .sound::after { display: none; }
-    .theme svg { width: 17px; }
+    nav { gap: 4.2vw; font-size: clamp(12px,3.5vw,14px); }
+    .name img { width: 32px; height: auto; }
   }
   @media (max-width: 370px) {
-    .tools { gap: 9px; }
-    nav { gap: 2.4vw; }
-    .meter { gap: 1px; }
+    nav { gap: 3vw; }
   }
 </style>

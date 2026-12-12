@@ -13,7 +13,7 @@ const compare = Boolean(item.clips && item.image);
     {item.clips?.map(clip => (
       <div class="clip" data-vwrap>
         <div class="frame">
-          <video data-autoplay muted loop playsinline preload="metadata" poster={clip.poster} aria-label={clip.alt}>
+          <video data-autoplay muted loop playsinline preload="none" poster={clip.poster} aria-label={clip.alt}>
             <source src={clip.src} type="video/mp4"/>
           </video>
         </div>
@@ -112,10 +112,8 @@ const compare = Boolean(item.clips && item.image);
   .arrow {
     flex: none;
     color: var(--accent);
-    transition: transform .3s var(--ease);
   }
-  .card:hover .arrow { transform: translateX(3px); }
-  .card:hover a[target] .arrow { transform: translate(2px,-2px); }
+  .card:hover h3 { color: var(--accent); }
   .kicker {
     margin: 6px 0 0;
     font-size: 15px;

@@ -10,7 +10,6 @@ let cursor = 0;
 function openTerminal() {
   terminal.showModal();
   prompt.focus({preventScroll:true});
-  document.dispatchEvent(new Event('console-visibility'));
 }
 function write(text, className='') {
   const row = document.createElement('div');
@@ -85,6 +84,7 @@ function run(text) {
         link(gallery,'',image.src).append(image);
       }
       link(write(''),'The original landscape','/media/dusk.webp');
+      link(write(''),'The pine in plain text','/media/pine.txt');
       break;
     }
     case 'hint':
@@ -128,7 +128,6 @@ terminal.onclick = event=>{
     if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) terminal.close();
   }
 };
-terminal.onclose=()=>document.dispatchEvent(new Event('console-visibility'));
 document.querySelector('[data-terminal]').onclick=openTerminal;
 
 const sequence=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];

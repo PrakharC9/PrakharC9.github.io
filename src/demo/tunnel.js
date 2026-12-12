@@ -1,11 +1,12 @@
 // A 90s tunnel effect. Build a polar lookup table once, then slide a
-// checker texture down it and steer the viewport with the pointer.
+// checker texture down it on a gentle automatic orbit.
 function visitTunnel() {
   const dialog = document.querySelector('#tunnel');
   if (dialog.open) return;
-  dialog.showModal();
   const canvas = dialog.querySelector('canvas');
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  dialog.showModal();
   const w = canvas.width = Math.min(640,Math.ceil(innerWidth/2));
   const h = canvas.height = Math.min(520,Math.ceil(innerHeight/2));
   const image = ctx.createImageData(w,h);
@@ -23,14 +24,14 @@ function visitTunnel() {
     angles[p] = 14*Math.atan2(y,x)/Math.PI;
     distance[p] = Math.min(80,1.6*Math.min(w,h)/Math.max(1,Math.hypot(x,y)));
   }
-  let px=0, py=0, frame, last=-100;
+  let frame, last=-100;
   const start = performance.now();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function draw(now) {
     if (now-last > 31) {
       const s = (now-start)*.001;
-      const left = Math.floor(w*(.5+.19*Math.sin(.8*s)-px));
-      const top = Math.floor(h*(.5+.12*Math.cos(1.4*s)-py));
+      const left = Math.floor(w*(.5+.19*Math.sin(.8*s)));
+      const top = Math.floor(h*(.5+.12*Math.cos(1.4*s)));
       for (let y=0; y<h; y++) for (let x=0; x<w; x++) {
         const p = (y+top)*stride+x+left;
         const z = distance[p];
@@ -46,17 +47,10 @@ function visitTunnel() {
     }
     if (!reduced.matches) frame=requestAnimationFrame(draw);
   }
-  dialog.onpointermove = e => {
-    px = (e.clientX/innerWidth-.5)*.49;
-    py = (e.clientY/innerHeight-.5)*.49;
-  };
   dialog.querySelector('button').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     cancelAnimationFrame(frame);
-    dialog.onpointermove=null;
     dialog.onclose=null;
-    document.dispatchEvent(new Event('console-visibility'));
   };
   draw(start);
-  document.dispatchEvent(new Event('console-visibility'));
 }

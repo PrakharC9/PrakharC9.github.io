@@ -6,6 +6,8 @@
 /* ---------- Tokens ---------- */
 :root {
   --paper: #f2f6f2;
+  --pine: url('/media/pine-day.webp');
+  --contours: .38;
   --paper-2: #e3ede6;
   --ink: #07150d;
   --ink-2: #263d30;
@@ -32,15 +34,17 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #030605;
+  --paper: #060a08;
+  --pine: url('/media/pine.webp');
+  --contours: .53;
   --paper-2: #0d1711;
-  --ink: #f0f7f1;
-  --ink-2: #c9d7cd;
+  --ink: #edf3ea;
+  --ink-2: #bccdc1;
   --muted: #9aaea1;
   --faint: #688271;
   --line: #19291f;
   --line-2: #324539;
-  --accent: #68ff9a;
+  --accent: #94d5a5;
   --accent-soft: #23764a91;
   --card: #0b120e;
   color-scheme: dark;
@@ -92,6 +96,8 @@ html {
 
 body {
   margin: 0;
+  position: relative;
+  isolation: isolate;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -103,6 +109,19 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+/* Static contours carry the character grid into the margins of every page. */
+body::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(var(--paper) var(--header), transparent calc(var(--header) + 96px)),
+              url('/media/contours.webp') center top repeat;
+  opacity: var(--contours);
+  mask-image: linear-gradient(to right, black, #0004 24%, #0002 50%, #0004 76%, black);
 }
 
 img,
@@ -199,33 +218,20 @@ em.serif {
   color: var(--ink-2);
 }
 
-/* Inline links: quiet underline that grows on hover. */
+/* Inline links */
 .link {
   color: var(--ink);
-  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--line-2), var(--line-2));
-  background-size: 0% 1px, 100% 1px;
-  background-position: 0 100%, 0 100%;
-  background-repeat: no-repeat;
+  border-bottom: 1px solid var(--line-2);
   padding-bottom: 1px;
-  transition: background-size 0.45s var(--ease), color 0.2s;
+  transition: color 0.2s;
 }
 
 .link:hover {
-  background-size: 100% 1px, 100% 1px;
+  border-color: currentColor;
+  color: var(--accent);
 }
 
-.arrow {
-  display: inline-block;
-  transition: transform 0.35s var(--ease);
-}
-
-a:hover .arrow {
-  transform: translate(2px, -2px);
-}
-
-a:hover .arrow.right {
-  transform: translateX(3px);
-}
+.arrow { display: inline-block; }
 
 /* ---------- Media ---------- */
 .frame {

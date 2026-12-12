@@ -8,9 +8,10 @@ import Glyph from './Glyph.astro';
 <script is:inline>
   (function () {
     const flask = document.querySelector('.flask');
-    flask.disabled = false;
     const tree = flask.nextElementSibling;
     const ctx = tree.getContext('2d');
+    if (!ctx) return;
+    flask.disabled = false;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let frame;
     flask.addEventListener('click', () => {
@@ -51,7 +52,6 @@ import Glyph from './Glyph.astro';
 </script>
 <style>
   .flask { font: inherit; display: grid; place-items: center; }
-  .flask:hover { filter: drop-shadow(0 0 5px var(--accent-soft)); }
   .tree {
     position: absolute;
     left: 0;

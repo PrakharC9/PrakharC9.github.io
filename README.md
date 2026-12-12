@@ -11,15 +11,13 @@ Personal website of Prakhar Choudhary, built with [Astro](https://astro.build) a
 - Home page videos play silently while in view. The robot-learning entry pairs a real diffusion-policy evaluation with a ball-catching simulation. The world-models entry pairs the Lift rollout with real and predicted frames.
 - The terminal’s gallery keeps four older project illustrations. Astro builds the SVGs from `src/pages/media/[cover].svg.ts`.
 
-## The demo
+## The artwork
 
-The opening scene takes inspiration from the 1990s Amiga and DOS demoscene. Move the pointer to tilt the wireframe, or tap it to freeze and resume the scene. Music is opt-in. The scene and videos start paused when the browser requests reduced motion.
+The site takes inspiration from the 1990s Amiga and DOS demoscene and [Omarchy](https://omarchy.org/). Its green pine, moon and island are drawn on a 104 × 54 character grid. The static artwork works without JavaScript. The only motion in the opening illustration is a short ripple on the water, omitted for readers who prefer reduced motion.
 
-- [Wireframes](src/demo/mesh.js) — four surfaces share 9,600 vertices. The [animation loop](src/demo/player.js) picks a different surface at random intervals. The points scatter and reassemble as the shape changes. Rendering stops when the scene leaves the viewport.
-- [Landscape](src/demo/terrain.js) — a perspective grid and streams of hand-drawn hexadecimal digits share a pixel buffer.
-- [Sound](src/demo/music.js) — a short original score generated with Web Audio. The bass, chords and melody repeat over four patterns. The audio clock modulates the rotation speed.
-- [Terminal](src/demo/commands.js) — the footer prompt and backtick key open a small local command menu. Try `hint`. Commands and their history stay in memory on the current page.
-- [Still frames](scripts/landscape.mjs) — run `node scripts/landscape.mjs` to regenerate the landscape and knot for the first paint and for browsers without JavaScript.
-- [Social preview](scripts/build_og.mjs) — run `node scripts/build_og.mjs` to rebuild `public/og.png` with the same [lettering](src/demo/lettering.js) and renderer. The original `python scripts/build_og.py` command also works.
+- [Pine](src/demo/pine.js) — tapered branches split recursively into smaller sprays of needles. A Rule 90 cellular automaton generates the ripple. The [character set](src/demo/ascii.js) also draws the [contours](src/demo/contours.js) in the page margins.
+- Run `node scripts/landscape.mjs` to rebuild the light and dark pine, the ripple strip, the repeating background and the [plain text drawing](public/media/pine.txt).
+- Run `node scripts/build_og.mjs` to regenerate the link preview from these files. [The lettering script](scripts/wordmark.py) reads the site’s Instrument Serif font using Python with FontTools. All generated assets are checked in. Ordinary builds only need the Node dependencies.
+- [Terminal](src/demo/commands.js) — the footer prompt and backtick key open a small local command menu. Try `hint` or `gallery`. Commands and their history stay in memory on the current page.
 
 For background, see [Pilvari Pirtola’s introduction to the scene](https://mustekala.info/teemanumerot/demoscene-paris-art-scene-6-08/introduction-to-the-demoscene/), [Sanity’s *Arte* at Demozoo](https://demozoo.org/productions/5784/) and [Fabien Sanglard’s walkthrough of the effects in Future Crew’s *Second Reality*](https://fabiensanglard.net/second_reality/second_reality_parts.php).

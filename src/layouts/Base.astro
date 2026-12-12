@@ -31,7 +31,7 @@ const ogImage = new URL(image, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#030605" />
+    <meta name="theme-color" content="#060a08" />
     <meta name="author" content="Prakhar Choudhary" />
 
     <meta property="og:type" content="website" />
@@ -40,7 +40,7 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="Prakhar Choudhary in pixel lettering beside a green wireframe knot floating over a digital landscape." />
+    <meta property="og:image:alt" content="Prakhar Choudhary beside a windswept pine drawn in green ASCII characters." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -113,13 +113,16 @@ const ogImage = new URL(image, Astro.site);
           (v.closest('[data-vwrap]') || v.parentElement).appendChild(b);
         });
         if ('IntersectionObserver' in window) {
+          // Wait for a meaningful part of a project preview before fetching
+          // its video. The larger case-study figures can start sooner.
           var vo = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
               var v = e.target;
-              if (!e.isIntersecting || e.intersectionRatio < .25) v.pause();
+              var threshold = v.closest('.card') ? .5 : .25;
+              if (!e.isIntersecting || e.intersectionRatio < threshold) v.pause();
               else if (!still && v.dataset.held !== '1') play(v);
             });
-          }, { threshold: 0.25 });
+          }, { threshold: [.25, .5] });
           vids.forEach(function (v) { vo.observe(v); });
           preference.addEventListener('change', function () {
             still = preference.matches;
@@ -137,7 +140,7 @@ const ogImage = new URL(image, Astro.site);
         function syncTheme() {
           var light = document.documentElement.dataset.theme === 'light';
           btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-          document.querySelector('meta[name="theme-color"]').content = light ? '#f2f6f2' : '#030605';
+          document.querySelector('meta[name="theme-color"]').content = light ? '#f2f6f2' : '#060a08';
         }
         if (btn) syncTheme();
         if (btn) btn.addEventListener('click', function () {

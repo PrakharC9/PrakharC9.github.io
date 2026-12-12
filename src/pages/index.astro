@@ -3,8 +3,6 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Garden from '../components/Garden.astro';
 import Glyph from '../components/Glyph.astro';
-import Wordmark from '../components/Wordmark.astro';
-import Demo from '../components/Demo.astro';
 import Socials from '../components/Socials.astro';
 import { work } from '../data/work';
 
@@ -39,17 +37,16 @@ const education = [
 
 <Base>
   <section class="hero" aria-labelledby="hero-title">
-    <Demo />
-    <div class="wide identity">
-      <h1 id="hero-title">
-        <span class="sr-only">Prakhar Choudhary</span>
-        <Wordmark />
-      </h1>
-      <p>
-        I’m an MScAC student in AI at the University of Toronto.
-        I work on world&nbsp;models, robot learning, and voice agents.
-      </p>
-      <Socials email={EMAIL} />
+    <div class="intro wide">
+      <div class="identity">
+        <h1 id="hero-title">Prakhar<br/>Choudhary</h1>
+        <p>
+          I’m an MScAC student in AI at the University of Toronto.
+          I work on world&nbsp;models, robot learning, and voice agents.
+        </p>
+        <Socials email={EMAIL} />
+      </div>
+      <div class="pine" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -169,48 +166,63 @@ const education = [
 
 <style>
   .hero {
-    position: relative;
-    background: #030605;
-    padding: 0;
-    color: #fff;
-    height: clamp(545px, 44vw, 748px);
-    display: flex;
+    padding: clamp(36px,4.2vw,72px) 0 clamp(38px,4.5vw,76px);
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr min(53%,624px);
     align-items: center;
   }
-  .identity {
-    position: relative;
-    pointer-events: none;
-    padding-bottom: min(5.8%,84px);
-  }
-  .identity > * { pointer-events: auto; }
+  .identity { min-width: 0; }
   h1 {
-    width: min(47%, 550px);
-    font-size: clamp(62px, 7.4vw, 110px);
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--ink);
+    font-size: clamp(72px, 9.3vw, 128px);
+    line-height: .9;
+    letter-spacing: -.027em;
+    margin-left: -.038em;
   }
   .identity p {
     font-size: clamp(16px, 1.3vw, 19px);
-    color: #c9d8cf;
-    max-width: min(43%, 23em);
+    color: var(--ink-2);
+    max-width: min(94%, 23em);
     line-height: 1.6;
     letter-spacing: -.014em;
-    margin: 26px 0 0;
+    margin: 31px 0 0;
     text-wrap: balance;
   }
-  @media (max-width: 760px) {
-    .hero {
-      --scene-height: clamp(340px, 94vw, 460px);
-      height: auto;
-      padding: clamp(36px, 7vw, 54px) 0 var(--scene-height);
+  .pine {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 624 / 486;
+    background: var(--pine) center / contain no-repeat;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* The only moving part is the eight rows of water under the pine. */
+    .pine::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      aspect-ratio: 624 / 72;
+      background: url('/media/wake.webp') center top / 100% 1300% no-repeat;
+      animation: wake 4.8s steps(12) forwards;
     }
-    .identity { padding: 0; }
-    h1 { width: min(100%, 430px); }
+    @keyframes wake { to { background-position: center bottom; } }
+  }
+  @media (max-width: 760px) {
+    .hero { padding: 38px 0 32px; }
+    .intro { grid-template-columns: 1fr; gap: 16px; }
+    h1 { font-size: min(21vw,104px); }
     .identity p {
       font-size: 16px;
       line-height: 1.5;
-      margin-top: 20px;
+      margin-top: 23px;
       text-wrap: pretty;
       max-width: 470px;
     }
+    .pine { max-width: 480px; justify-self: center; }
   }
   .projects {
     padding-top: clamp(32px, 3.3vw, 56px);
@@ -356,10 +368,11 @@ const education = [
 
   /* Contact */
   .big {
-    font-size: clamp(48px, 6vw, 78px);
-    font-weight: 570;
-    line-height: 0.95;
-    letter-spacing: -0.058em;
+    font-family: var(--font-serif);
+    font-size: clamp(56px, 6.5vw, 84px);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -.028em;
     margin-bottom: 24px;
   }
   .mail {

@@ -111,8 +111,10 @@ const wave = [3, 5, 9, 14, 10, 6, 12, 18, 24, 16, 9, 13, 20, 27, 22, 14, 8, 11, 
     background: var(--ink-2);
     opacity: 0.55;
     transform-origin: center;
-    animation: breathe 2.6s ease-in-out infinite;
-    animation-delay: calc(var(--i) * -0.11s);
+  }
+  :global(.js .in) .wave span {
+    animation: breathe 2.6s ease-in-out;
+    animation-delay: calc(var(--i) * 0.055s);
   }
   @keyframes breathe {
     0%, 100% { transform: scaleY(1); }

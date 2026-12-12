@@ -38,11 +38,11 @@ const { email } = Astro.props;
     padding: 9px 0;
     font-size: 15px;
     font-weight: 530;
-    color: #ecfff0;
+    color: var(--ink);
     transition: color .2s;
   }
-  a:hover { color: #71ff9b; }
-  a:focus-visible { outline-color: #84ffa5; }
+  a:hover { color: var(--accent); }
+  a:focus-visible { outline-color: var(--accent); }
   svg { width: 19px; height: 19px; }
   @media (max-width: 760px) {
     .socials { margin-top: 11px; }
