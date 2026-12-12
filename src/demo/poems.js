@@ -14,7 +14,7 @@ const leaves = {
     draw: memory
   },
   between: {
-    lines: 'at the water’s edge\nwhich of us\nleaned closer first',
+    lines: 'i touch the water\nonly the lower moon\ntrembles',
     draw: between
   },
   dawn: {
@@ -142,7 +142,7 @@ function memory(ctx) {
   },12);
 }
 
-// Only the upper bank is drawn. Two hands, one point of contact.
+// The sky stays still. Only its reflection responds to the fingertip.
 function between(ctx) {
   const sky=plate(), rnd=randomSource(71);
   const glow=sky.createRadialGradient(290,165,6,290,160,172);
@@ -192,10 +192,10 @@ function between(ctx) {
   }));
   ctx.drawImage(sky.canvas,0,0);
   return night((t,still)=>{
-    const phase=still?1.6:t%12;
+    const phase=still?5:t%12;
     ctx.clearRect(0,160,W,160);
     for(let y=0;y<160;y++) {
-      const bend=sin(y*.7-phase*3)*sin(y*.16)*min(3,y/10)*sin(PI*phase/12)**2;
+      const bend=sin(y*.7-phase*3)*min(5,y/10)*sin(PI*phase/12)**2;
       ctx.globalAlpha=.85-y*.002;
       ctx.drawImage(sky.canvas,0,159-y,W,1,round(bend),160+y,W,1);
     }
