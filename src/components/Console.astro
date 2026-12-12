@@ -35,7 +35,7 @@ const projects = work.map(({slug, title, href}) => ({
 </dialog>
 <dialog id="landscape" class="scene" aria-label="A mountain lake at night">
   <button aria-label="Return to terminal" autofocus type="button"><canvas></canvas></button>
-  <MusicButton track="grieg" />
+  <MusicButton track="mozart" />
 </dialog>
 <dialog id="stars" class="scene" aria-label="Toronto at midnight, facing north">
   <button aria-label="Return to terminal" aria-describedby="sky-note" autofocus type="button">
@@ -45,9 +45,9 @@ const projects = work.map(({slug, title, href}) => ({
 </dialog>
 <dialog id="pine" class="scene" aria-label="The pine in plain text">
   <button aria-label="Return to terminal" autofocus type="button"><span class="drawing"></span></button>
-  <MusicButton track="mozart" />
+  <MusicButton track="grieg" />
 </dialog>
-<dialog id="quine" class="scene" aria-label="A poem that prints its own source code">
+<dialog id="quine" class="scene" aria-label="Quine, a poem in JavaScript">
   <button aria-label="Return to terminal" autofocus type="button"><span class="drawing">{quine.trimEnd().split('\n').map(line => (
       <span class:list={{ verse:line.startsWith('//'), quoted:line.startsWith('  "') }}>{line + '\n'}</span>
     ))}</span></button>

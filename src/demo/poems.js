@@ -6,7 +6,7 @@ const {sin,cos,PI,abs,floor,round,max,min}=Math;
 
 const leaves = {
   hills: {
-    lines: 'the mountain taught the smaller hills\nthe shape of distance',
+    lines: 'beyond the last ridge\nthe last ridge',
     draw: hills
   },
   memory: {
@@ -14,7 +14,7 @@ const leaves = {
     draw: memory
   },
   between: {
-    lines: 'i touch the water\nonly the lower moon\ntrembles',
+    lines: 'an inch of water\nall that sky',
     draw: between
   },
   dawn: {

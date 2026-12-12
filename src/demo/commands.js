@@ -41,24 +41,18 @@ const scenes = {
   tunnel: 'a lost demo',
   pine: 'the pine in plain text',
   landscape: 'the lake beyond the pine',
-  quine: 'a poem that writes itself',
+  quine: 'the island',
   '4k': 'passage',
-  music: 'night crossing · 8-bit'
+  music: 'night crossing'
 };
 
-const poems = {
-  quine: scenes.quine,
-  hills: 'recursion',
-  memory: 'one stone, rule 90',
-  between: 'at the water’s edge',
-  dawn: 'a poem that erases itself'
-};
+const poems = ['quine','hills','memory','between','dawn'];
 const shores = ['landscape','cabin','still'];
 // A trip on the boat leaves it on the lake for the next visit in this tab.
 let sailed = false;
 
 function isScene(name) {
-  return name==='stars' || Object.hasOwn(scenes,name) || Object.hasOwn(poems,name) || shores.includes(name);
+  return name==='stars' || Object.hasOwn(scenes,name) || poems.includes(name) || shores.includes(name);
 }
 
 // A second native dialog leaves the prompt, selection and scrollback intact.
@@ -190,7 +184,7 @@ function run(text) {
       menu([...Object.entries(scenes),['poems','leaves from the cabin']]);
       break;
     case 'poems':
-      menu(Object.entries(poems));
+      for (const title of poems) commandLink(write(''),title);
       break;
     case 'hint':
       link(write(''),'Something grows in the research flask.','/#research');
