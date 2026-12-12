@@ -103,15 +103,15 @@ const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / 319);
     fill: var(--faint);
     transform-box: fill-box;
     transform-origin: bottom;
-    transform: scaleY(0);
-    transition: transform 0.9s var(--ease);
-    transition-delay: calc(var(--i) * 60ms);
   }
   .bar.done {
     fill: var(--ink-2);
   }
-  :global(.in) .bar,
-  :global(html:not(.js)) .bar {
-    transform: none;
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .bar {
+      transition: transform 0.9s var(--ease);
+      transition-delay: calc(var(--i) * 60ms);
+    }
+    :global(.js) .chart:not(.in) .bar { transform: scaleY(0); }
   }
 </style>

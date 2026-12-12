@@ -1,0 +1,109 @@
+---
+import Arm from './Arm.astro';
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const identity: Record<string, [string, string]> = {
+  'world-models': ['#8362ff', '#da9aff'],
+  'robot-learning': ['#288bcc', '#85ebff'],
+  tandem: ['#aa3cb1', '#ff85bc'],
+  halflife: ['#d96236', '#ffc374'],
+};
+const [hue, light] = identity[slug];
+const { sin, cos, exp, PI } = Math;
+const range = (count: number) => Array.from({length:count}, (_,i)=>i);
+const noise = (n: number) => (sin(n * 12.9898 + 5)*43758.54)%1;
+const stroke = (n: number, curve: (i:number)=>[number,number]) =>
+  'M' + range(n).map(i=>curve(i).map(x=>Math.round(x*10)/10).join(',')).join(' ');
+const terrain = (x: number, row: number) =>
+  122 + row*4 - (27+30*sin(x/95+1)+14*cos(x/39+row/8))*cos(x/112-row/11) -
+  44*exp(-((x-685+row*2)**2)/15000) - 36*cos(x/56+row*.08)*sin(x/159+row*.091);
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 320">
+  <defs>
+    <radialGradient id={slug+'-sky'} r=".69">
+      <stop stop-color={hue} stop-opacity=".54"/>
+      <stop offset=".6" stop-color={hue} stop-opacity=".18"/>
+      <stop offset="1" stop-color={hue} stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id={slug+'-ground'} x2="0" y2="1">
+      <stop stop-color={hue} stop-opacity=".48"/>
+      <stop offset="1" stop-color={hue} stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id={slug+'-shine'} x2=".8" y2=".3">
+      <stop stop-color={hue} stop-opacity=".18"/>
+      <stop offset=".34" stop-color={light}/>
+      <stop offset=".61" stop-color="#fff6f3"/>
+      <stop offset=".8" stop-color={light}/>
+      <stop offset="1" stop-color={hue} stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <path fill={`url(#${slug}-sky)`} d="M0 0h660v320H0z" />
+  {range(144).map(i => <rect x={Math.abs(noise(i))*660} y={Math.abs(noise(i+400))*320}
+    width={i%9===0?2:1} height={i%9===0?2:1} fill={light} opacity={Math.abs(noise(i+700))}/>)}
+  {slug==='world-models' && (
+    <>
+      <g stroke={hue} fill="none" stroke-width=".9">
+        {range(44).map(k=>(
+          <path d={stroke(100,i=>[i*6.7, terrain(i*6.7,k*1.6)])+'V420H0Z'}
+            fill="#141135" fill-opacity=".65" stroke-opacity={1-k*.02}/>
+        ))}
+        {range(73).map(k=>(
+          <path opacity=".62" d={stroke(38,i=>{
+            const x=327+(k-36)*(9+i*.54);
+            return [x,terrain(x,i*1.6)]
+          })}/>
+        ))}
+      </g>
+      <path fill="url(#world-models-sky)" d="M0 10h660v260H0z" />
+      <g transform="translate(331 119)" stroke="#f7caff" stroke-linejoin="round">
+        <path fill="#a890ff" d="M0-83 77-45 0-6-77-45Z" />
+        <path fill="#7754ef" d="M-77-45 0-6V84L-77 43Z" />
+        <path fill="#312286" d="M77-45 0-6V84L77 43Z" />
+        <g stroke="#f6deff" stroke-opacity=".53">
+          {range(6).map(i=>{
+            const t=(i+1)/7;
+            return <path fill="none" d={`M${-77+77*t} ${43+t*41}v${-88-t*2}l77 -38 M${77-77*t} ${43+t*41}v${-88-t*2}l-77 -38 M-77 ${-45+t*88}l77 ${39+2*t}l77 ${-39-2*t}`} />
+          })}
+        </g>
+        <path d="M0-6V84M-77-45 0-6 77-45" stroke-width="2" fill="none" stroke="#fff" />
+      </g>
+    </>
+  )}
+  {slug==='robot-learning' && <Arm/>}
+  {slug==='tandem' && (
+    <>
+      {range(2).map(j=>(
+        <g transform={`translate(0 ${160+j*2})`} fill="none">
+          {range(21).map(k=>(
+            <path stroke={j===0?'#9277ff':'url(#tandem-shine)'} opacity={.45+k*.022}
+              d={stroke(151,i=>{
+                const t=i/150;
+                const y=sin(PI*t)**2*(90+36*cos(t*PI*5+j*3))*sin(t*PI*5.6+k*.12+j*2)*cos(t*PI*3-k*.07+j);
+                return [t*660,y]
+              })} />
+          ))}
+        </g>
+      ))}
+      {range(128).map(i=>{
+        const a = 42*Math.abs(noise(i))*sin(i/128*PI)**2;
+        return <path d={`M${6*i} ${160-a}v${2*a}`} stroke="#ffd0ec" stroke-width="2" opacity=".72" />
+      })}
+    </>
+  )}
+  {slug==='halflife' && (
+    <g stroke="url(#halflife-shine)" fill="none">
+      {range(62).map(k=>(
+        <path opacity={.5+.48*cos(k*.21)}
+          d={stroke(143,i=>{
+            const x=i*5;
+            const t=(x-106-k*2.7)/88;
+            return [x,143+k*1.61-128*(cos(4*t)*exp(-t*.51))*exp(-((Math.min(t,0)*2)**2))]
+          })}/>
+      ))}
+    </g>
+  )}
+  <path fill={`url(#${slug}-ground)`} opacity=".23" d="M0 0h660v320H0z" />
+</svg>

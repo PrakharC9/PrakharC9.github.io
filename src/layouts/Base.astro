@@ -21,7 +21,7 @@ const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,8 +30,7 @@ const ogImage = new URL(image, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#080813" />
     <meta name="author" content="Prakhar Choudhary" />
 
     <meta property="og:type" content="website" />
@@ -40,6 +39,7 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Prakhar Choudhary in pixel lettering beside a chrome knot above a mountain lake at dusk." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -54,15 +54,15 @@ const ogImage = new URL(image, Astro.site);
       sameAs: ['https://github.com/PrakharC9', 'https://www.linkedin.com/in/prakhar-choudhary-ml/'],
     })} />
 
-    <!-- Theme before paint: saved choice, else the system setting. -->
+    <!-- Theme before paint: open on the night palette unless the visitor has saved a choice. -->
     <script is:inline>
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
         var t = null;
         try { t = localStorage.getItem('theme'); } catch (e) {}
-        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        d.dataset.theme = t;
+        d.dataset.theme = t === 'light' ? 'light' : 'dark';
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f5f4fc';
       })();
     </script>
   </head>
@@ -81,12 +81,12 @@ const ogImage = new URL(image, Astro.site);
           entries.forEach(function (e) {
             if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
           });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+        }, { rootMargin: '0px 0px 32px 0px', threshold: 0 }) : null;
         document.querySelectorAll('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
 
-        // Videos play only while visible, never when the reader prefers reduced motion, and each has a
-        // small pause/play control; a manual pause sticks when the video scrolls back into view.
-        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // Preserve manual pauses and honor changes to the motion preference.
+        var preference = matchMedia('(prefers-reduced-motion: reduce)');
+        var still = preference.matches;
         var vids = document.querySelectorAll('video[data-autoplay]');
         var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
         vids.forEach(function (v) {
@@ -110,39 +110,118 @@ const ogImage = new URL(image, Astro.site);
           sync();
           (v.closest('[data-vwrap]') || v.parentElement).appendChild(b);
         });
-        if (!still && 'IntersectionObserver' in window) {
+        if ('IntersectionObserver' in window) {
           var vo = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
               var v = e.target;
-              if (e.isIntersecting) { if (v.dataset.held !== '1') play(v); }
-              else v.pause();
+              if (!e.isIntersecting) v.pause();
+              else if (!still && v.dataset.held !== '1') play(v);
             });
           }, { threshold: 0.25 });
           vids.forEach(function (v) { vo.observe(v); });
+          preference.addEventListener('change', function () {
+            still = preference.matches;
+            vids.forEach(function (v) {
+              if (still) v.pause();
+              v.parentElement.querySelector('.vbtn').dataset.sticky = still || v.dataset.held ? '1' : '';
+              vo.unobserve(v);
+              vo.observe(v);
+            });
+          });
         }
 
         // Theme toggle.
         var btn = document.querySelector('[data-theme-toggle]');
+        function syncTheme() {
+          var light = document.documentElement.dataset.theme === 'light';
+          btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+          document.querySelector('meta[name="theme-color"]').content = light ? '#f5f4fc' : '#080813';
+        }
+        if (btn) syncTheme();
         if (btn) btn.addEventListener('click', function () {
           var d = document.documentElement;
           var next = d.dataset.theme === 'dark' ? 'light' : 'dark';
           d.dataset.theme = next;
+          syncTheme();
           try { localStorage.setItem('theme', next); } catch (e) {}
         });
+
+        // Show one recorded rollout at a time. Restore its cover after playback.
+        var previews = document.querySelectorAll('[data-preview]');
+        previews.forEach(function (button) {
+          var video = button.parentElement.querySelector('video');
+          var label = button.getAttribute('aria-label');
+          function close() {
+            video.pause();
+            video.hidden = true;
+            button.removeAttribute('data-playing');
+            button.setAttribute('aria-label', label);
+          }
+          button.addEventListener('click', function () {
+            if (!video.hidden) return close();
+            previews.forEach(function (other) { if (other.hasAttribute('data-playing')) other.click(); });
+            video.hidden = false;
+            video.currentTime = 0;
+            button.setAttribute('data-playing','');
+            button.setAttribute('aria-label','Stop simulation');
+            video.play().catch(close);
+          });
+          video.addEventListener('ended', close);
+          if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) close();
+          }).observe(button.parentElement);
+        });
+
+        var projects = document.querySelector('.projects');
+        var layouts = document.querySelectorAll('[data-layout]');
+        if (projects) {
+          function layout(view) {
+            projects.dataset.view = view;
+            layouts.forEach(function (button) {
+              button.setAttribute('aria-pressed', String(button.dataset.layout === view));
+            });
+          }
+          try { if (localStorage.getItem('work-view') === 'list') layout('list'); } catch (e) {}
+          layouts.forEach(function (button) {
+            button.addEventListener('click', function () {
+              layout(button.dataset.layout);
+              try { localStorage.setItem('work-view', button.dataset.layout); } catch (e) {}
+            });
+          });
+        }
 
         // Copy email.
         document.querySelectorAll('[data-copy]').forEach(function (b) {
           b.addEventListener('click', function () {
             var txt = b.getAttribute('data-copy');
             var done = function () { b.dataset.state = 'copied'; setTimeout(function () { b.dataset.state = ''; }, 1600); };
-            if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () {}); else done();
+            function selectAddress() {
+              var range = document.createRange();
+              range.selectNodeContents(b.previousElementSibling);
+              var selection = window.getSelection();
+              selection.removeAllRanges();
+              selection.addRange(range);
+            }
+            if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, selectAddress);
+            else selectAddress();
           });
         });
 
-        // Header hairline after scrolling.
-        var head = document.querySelector('.site-header');
-        var onScroll = function () { head && head.classList.toggle('scrolled', window.scrollY > 8); };
-        onScroll(); addEventListener('scroll', onScroll, { passive: true });
+        // Track the section being read, including the short contact section at the foot.
+        var links = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+        var sections = links.map(function (link) { return document.querySelector(link.hash); });
+        if (sections.length) {
+          function onScroll() {
+            var index = sections.findLastIndex(function (s) { return s.getBoundingClientRect().top <= innerHeight * .4; });
+            if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = links.length-1;
+            links.forEach(function (link, i) {
+              if (i === index) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+          }
+          onScroll();
+          addEventListener('scroll', onScroll, { passive:true });
+        }
       })();
     </script>
   </body>

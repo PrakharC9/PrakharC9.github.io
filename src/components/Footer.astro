@@ -8,7 +8,7 @@ const updated = now.toLocaleDateString('en-CA', { month: 'long', year: 'numeric'
   <div class="wide row">
     <div class="left">
       <p class="who">© {year} Prakhar Choudhary · Toronto</p>
-      <p class="colophon">Set in Instrument Serif and Inter. Built with Astro. Updated {updated}.</p>
+      <p class="colophon">Built with Astro. <a class="link" href="https://github.com/PrakharC9/PrakharC9.github.io/tree/main/src/demo" target="_blank" rel="noopener">Demo source</a> · Updated {updated}</p>
     </div>
     <ul>
       <li><a class="link" href="mailto:prakharchoudhary09@gmail.com">Email</a></li>
@@ -41,9 +41,7 @@ const updated = now.toLocaleDateString('en-CA', { month: 'long', year: 'numeric'
   }
   .colophon {
     margin-top: 4px;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 14.5px;
+    font-size: 13px;
     color: var(--muted);
   }
   ul {

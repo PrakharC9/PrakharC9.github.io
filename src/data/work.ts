@@ -2,17 +2,16 @@
 // resume workspace's facts (see ../../AGENTS.md); group projects say "we".
 
 export interface Work {
-  slug: string;
+  slug: 'world-models' | 'robot-learning' | 'tandem' | 'halflife' | 'bondlab' | 'clutchcast' | 'mindscribe';
   title: string;
   kicker: string; // one short line under the title
   summary: string;
   year: string;
   context: string;
   tags: string[];
-  media?: { src: string; poster?: string; alt: string; fit?: 'cover' | 'contain'; position?: string; ratio?: string; rows?: [string, string] };
-  art?: 'voice' | 'decay' | 'notes';
+  cover?: string; // description of the SVG illustration, omitted for text-only entries
+  preview?: { src: string; poster: string; alt: string };
   href?: string; // external link instead of a case-study page
-  feature?: { video: string; poster: string; image: string; alt: string };
 }
 
 export const work: Work[] = [
@@ -25,7 +24,8 @@ export const work: Work[] = [
     year: '2026',
     context: 'Research · University of Toronto',
     tags: ['World models', 'Imitation learning', 'PyTorch', 'robosuite'],
-    feature: { video: '/media/lift.mp4', poster: '/media/lift.jpg', image: '/media/wm-predictions.webp', alt: 'Left: a behavior-cloning rollout lifting a red cube. Right: five real future frames above five frames a world model imagined from the same start.' },
+    cover: 'A floating cube over a wireframe landscape',
+    preview: { src: '/media/lift.mp4', poster: '/media/lift.jpg', alt: 'An imitation policy lifting a red cube in simulation.' },
   },
   {
     slug: 'robot-learning',
@@ -36,7 +36,8 @@ export const work: Work[] = [
     year: '2026',
     context: 'Course projects · University of Toronto',
     tags: ['DDPM', 'DMPs', 'DAgger', 'MuJoCo', 'robomimic'],
-    media: { src: '/media/ball-catch.mp4', poster: '/media/ball-catch.jpg', alt: 'A simulated mobile manipulator raising its arm to catch a thrown ball.', position: 'center 40%' },
+    cover: 'A robotic arm reaching for a glowing block',
+    preview: { src: '/media/ddpm-side.mp4', poster: '/media/ddpm-side.jpg', alt: 'One evaluation episode of a diffusion policy fitting a square nut onto a peg in simulation, at 1.5× speed.' },
   },
   {
     slug: 'tandem',
@@ -47,7 +48,7 @@ export const work: Work[] = [
     year: '2026',
     context: 'Hackathon · Boson AI and U of T',
     tags: ['Voice agents', 'Tool calling', 'Kotlin', 'TypeScript'],
-    art: 'voice',
+    cover: 'Two voices in a conversation',
   },
   {
     slug: 'halflife',
@@ -58,7 +59,7 @@ export const work: Work[] = [
     year: '2026',
     context: 'Industry research · Unilever Horizon3 AI Labs',
     tags: ['LLM pipelines', 'Time series', 'Evaluation'],
-    art: 'decay',
+    cover: 'An abstract wave fading over time',
   },
   {
     slug: 'bondlab',
@@ -69,7 +70,6 @@ export const work: Work[] = [
     year: '2026',
     context: 'Independent · live at bondlab.in',
     tags: ['Astro', 'TypeScript', 'Vitest'],
-    media: { src: '/media/bondlab-loop.mp4', poster: '/media/bondlab-loop.jpg', alt: 'BondLab in use: a bond’s yield and risk measures, then its after-tax advantage over a bank fixed deposit.', position: 'center top' },
   },
   {
     slug: 'clutchcast',
@@ -80,7 +80,6 @@ export const work: Work[] = [
     year: '2026',
     context: 'Prototype · Higgs Realtime',
     tags: ['Real-time speech', 'Node.js', 'Python'],
-    media: { src: '/media/clutchcast-hud.webp', alt: 'ClutchCast’s small heads-up display in four states: casting, listening, thinking and answering.', position: 'right center' },
   },
   {
     slug: 'mindscribe',
@@ -91,7 +90,6 @@ export const work: Work[] = [
     year: '2026',
     context: 'Prototype · on GitHub',
     tags: ['Next.js', 'FastAPI', 'Supabase', 'Claude'],
-    art: 'notes',
     href: 'https://github.com/PrakharC9/MindScribe',
   },
 ];

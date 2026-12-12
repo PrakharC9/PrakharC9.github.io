@@ -4,8 +4,10 @@ import Base from '../layouts/Base.astro';
 
 <Base title="Not found">
   <section class="read nf">
-    <p class="eyebrow">404</p>
-    <h1 class="serif">This page wandered <em>off the track</em>.</h1>
+    <svg width="145" height="42" viewBox="0 0 31 9" class="code" aria-label="404" role="img">
+      <path fill="currentColor" fill-rule="evenodd" d="M0 0h2v5h3V0h2v5h2v2H7v2H5V7H0zM12 0h7v1h1v7h-1v1h-7V8h-1V1h1zm1 2v5h5V2zM22 0h2v5h3V0h2v5h2v2h-2v2h-2V7h-5z"/>
+    </svg>
+    <h1>This page wandered off the track.</h1>
     <p class="lede">Like an early behavior-cloning policy. Let’s get you back.</p>
     <p><a class="link" href="/">Return home <span class="arrow right" aria-hidden="true">→</span></a></p>
   </section>
@@ -16,7 +18,11 @@ import Base from '../layouts/Base.astro';
     min-height: 62vh;
     padding-top: clamp(96px, 16vw, 180px);
   }
+  .code { color: var(--accent); }
   h1 {
+    letter-spacing: -.05em;
+    font-weight: 600;
+    text-wrap: balance;
     font-size: clamp(40px, 6vw, 60px);
     line-height: 1.05;
     margin: 18px 0 20px;

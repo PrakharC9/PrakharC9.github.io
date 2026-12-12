@@ -1,0 +1,23 @@
+---
+import { letters } from '../demo/lettering.js';
+---
+<svg viewBox="0 0 118.4 39.5" preserveAspectRatio="none" fill-rule="evenodd" aria-hidden="true">
+  <defs>
+    <linearGradient id="letters" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fff" offset="0"/>
+      <stop stop-color="#e7e3ff" offset=".66"/>
+      <stop stop-color="#b9afff" offset="1"/>
+    </linearGradient>
+  </defs>
+  {letters.map(({path,x,y}) => (
+    <path d={path} transform={`translate(${x} ${y})`} fill="url(#letters)" />
+  ))}
+</svg>
+<style>
+  svg {
+    width: 100%;
+    aspect-ratio: 2.72;
+    overflow: visible;
+    filter: drop-shadow(0 0.035em #7161ba) drop-shadow(0 .04em #29205e);
+  }
+</style>

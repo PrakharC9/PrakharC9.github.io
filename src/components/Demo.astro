@@ -1,0 +1,204 @@
+---
+import renderer from '../demo/chrome.js?raw';
+import player from '../demo/player.js?raw';
+import music from '../demo/music.js?raw';
+---
+
+<div class="mount">
+  <div class="stage" role="group" aria-label="Interactive demo of chrome sculptures above a mountain lake">
+    <div class="scene" aria-hidden="true">
+      <img class="land" src="/media/dusk.webp" width="960" height="416" alt="" fetchpriority="high" />
+      <div class="sculpture">
+        <img class="still" src="/media/knot.webp" width="280" height="280" alt=""/>
+        <canvas class="chrome" width="280" height="280"></canvas>
+      </div>
+      <canvas class="reflection" width="280" height="74"></canvas>
+    </div>
+    <button type="button" class="audio" data-sound aria-label="Play music" aria-pressed="false" hidden>
+      <svg viewBox="0 0 20 20"><path d="M1 7h2v6H1zm4-4h2v14H5zm4 2h2v10H9zm4-4h2v18h-2zm4 6h2v6h-2z"/></svg>
+      Sound <span data-level>off</span>
+    </button>
+    <div class="transport" hidden>
+      <span class="track" aria-live="polite">Chrome Knot</span>
+      <button type="button" data-prev title="Previous scene" aria-label="Previous scene">
+        <svg viewBox="0 0 16 16"><path d="M2 3h2v10H2zM13 3v10h-2v-1H9v-1H8v-1H6V9H5V7h1V6h2V5h1V4h2V3z"/></svg>
+      </button>
+      <button type="button" data-play title="Pause animation" aria-label="Pause animation">
+        <svg class="pause" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM10 2h4v12h-4z"/></svg>
+        <svg class="play" viewBox="0 0 16 16"><path d="M4 2v12h2v-1h2v-1h1v-1h2v-1h1V9h2V7h-2V6h-1V5H9V4H8V3H6V2z"/></svg>
+      </button>
+      <button type="button" data-next title="Next scene" aria-label="Next scene">
+        <svg viewBox="0 0 16 16"><path d="M14 3h-2v10h2zM3 3v10h2v-1h2v-1h1v-1h2V9h1V7h-1V6H8V5H7V4H5V3z"/></svg>
+      </button>
+      <button type="button" data-expand title="Expand demo" aria-label="Expand demo">
+        <svg class="expand" viewBox="0 0 16 16"><path d="M1 1h5v2H3v3H1zM15 1h-5v2h3v3h2zM1 15h5v-2H3v-3H1zM15 15h-5v-2h3v-3h2z"/></svg>
+        <svg class="close" viewBox="0 0 16 16"><path d="M6 6H1V4h3V1h2zM10 6h5V4h-3V1h-2zM6 10H1v2h3v3h2zM10 10h5v2h-3v3h-2z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+<dialog aria-label="Graphics demo"></dialog>
+
+<script type="module" is:inline set:html={renderer + '\n' + music + '\n' + player}></script>
+
+<style>
+  .mount, .stage, .scene {
+    position: absolute;
+    inset: 0;
+  }
+  .stage {
+    background: #090818;
+    overflow: hidden;
+    container-type: size;
+    color: #eeebff;
+  }
+  .scene {
+    --center: 73%;
+    --size: min(38vw, 68cqh);
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  .land {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+  .sculpture, .reflection {
+    position: absolute;
+    width: var(--size);
+    left: var(--center);
+    transform: translateX(-50%);
+  }
+  .sculpture {
+    top: calc(39% - var(--size) * .5);
+    aspect-ratio: 1;
+    filter: drop-shadow(0 0 22px #9979ff32);
+  }
+  .sculpture > * {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+  .reflection {
+    top: 74%;
+    height: 23%;
+    opacity: .56;
+    mask-image: linear-gradient(transparent,#000 13%,transparent 96%);
+  }
+
+  .audio { display: none; }
+  dialog .audio {
+    display: flex;
+    width: auto;
+    gap: 5px;
+    position: absolute;
+    top: 17px;
+    right: 24px;
+    font-size: 14px;
+  }
+  .audio svg { margin-right: 5px; color: #cbbaff; }
+  .transport {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    right: max(var(--gutter), (100% - var(--wide))/2);
+    bottom: 18px;
+    margin-right: -11px;
+    text-shadow: 0 1px 4px #080813;
+    color: #efeaff;
+  }
+  .track {
+    min-width: 121px;
+    text-align: right;
+    margin-right: 14px;
+    font-weight: 500;
+    font-size: 13px;
+    color: #ddd6fa;
+  }
+  .track::after {
+    content: '';
+    display: inline-block;
+    margin-left: 18px;
+    vertical-align: -.2em;
+    height: 15px;
+    width: 1px;
+    background: #ddd6fa55;
+  }
+  button {
+    width: 38px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    transition: color .16s, transform .16s;
+  }
+  button:hover {
+    color: #bca8ff;
+    transform: scale(1.1);
+  }
+  button:focus-visible { outline-color: #fff; }
+  button svg { width: 16px; height: 16px; fill: currentColor; }
+  button:last-child { margin-left: 7px; }
+  button:last-child svg { width: 18px; height: 18px; }
+  .play, .close, [data-paused] .pause, dialog .expand { display: none; }
+  [data-paused] .play, dialog .close { display: block; }
+  @media (min-width: 1640px) {
+    .scene { --center: calc(50% + 370px); }
+  }
+  @media (max-width: 760px) {
+    .mount { top: auto; height: var(--scene-height); }
+    .scene {
+      --size: min(67vw, 72cqh);
+      --center: 50%;
+    }
+    .land { width: 210%; margin-left: -103%; }
+    .scene::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(#090818,transparent 19%);
+    }
+    .audio { display: none; }
+  dialog .audio {
+    display: flex;
+    width: auto;
+    gap: 5px;
+    position: absolute;
+    top: 17px;
+    right: 24px;
+    font-size: 14px;
+  }
+  .audio svg { margin-right: 5px; color: #cbbaff; }
+  .transport {
+      right: 50%;
+      margin-right: 0;
+      transform: translateX(50%);
+      white-space: nowrap;
+      bottom: 4px;
+    }
+    button { width: 41px; height: 44px; }
+  }
+  dialog {
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    background: #090818;
+  }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+  dialog .scene {
+    --center: 50%;
+    --size: min(90vw,72cqh);
+  }
+  dialog .land { width: max(195%,200cqh); margin-left: calc(50% - max(142%,146cqh)); }
+  dialog .transport {
+    position: absolute;
+    right: 50%;
+    margin-right: 0;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+</style>

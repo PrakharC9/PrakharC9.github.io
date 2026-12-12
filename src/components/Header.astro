@@ -1,30 +1,34 @@
 ---
-const path = Astro.url.pathname;
-const onHome = path === '/' || path === '';
-const nav = [
-  { href: '/#work', label: 'Work' },
-  { href: '/#research', label: 'Research' },
-  { href: '/#about', label: 'About' },
-  { href: '/#contact', label: 'Contact' },
-];
+const onHome = Astro.url.pathname === '/';
+const sections = ['Work', 'Research', 'About', 'Contact'];
 ---
 
 <header class="site-header">
   <div class="bar wide">
     <a class="name" href="/" aria-label="Prakhar Choudhary, home">
-      Prakhar Choudhary
+      <img src="/favicon.svg" alt="" width="48" height="37" />
     </a>
     <nav aria-label="Main">
-      <ul>
-        {nav.map((n) => (
-          <li><a href={onHome ? n.href.slice(1) : n.href}>{n.label}</a></li>
-        ))}
-      </ul>
-      <button class="theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
-        <svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
-        <svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      </button>
+      {sections.map(label => (
+        <a href={`${onHome ? '' : '/'}#${label.toLowerCase()}`}>{label}</a>
+      ))}
     </nav>
+    <div class="tools">
+      {onHome && (
+        <button type="button" class="sound" data-sound aria-label="Play music" aria-pressed="false" hidden>
+          <span class="meter" aria-hidden="true">
+            {[7,13,18,10,15,6].map((height,i) => <i style={`height:${height}px; animation-delay:-${i*.23}s`}></i>)}
+          </span>
+          <span class="sound-name">Sound <span data-level>off</span></span>
+        </button>
+      )}
+      <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+        <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.5 4.5l1.8 1.8m11.4 11.4 1.8 1.8m-15 0 1.8-1.8M17.7 6.3l1.8-1.8"/>
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 14.6A9.2 9.2 0 0 1 9.4 3a9.2 9.2 0 1 0 11.6 11.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -33,86 +37,90 @@ const nav = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--paper) 82%, transparent);
-    backdrop-filter: saturate(1.4) blur(14px);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
-  }
-  .site-header:global(.scrolled) {
-    border-bottom-color: var(--line);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
   }
   .bar {
-    display: flex;
+    height: var(--header);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    height: 64px;
   }
   .name {
-    display: inline-flex;
+    justify-self: start;
+    padding: 4px 0;
+  }
+  :global([data-theme='light']) .name img {
+    filter: brightness(.61) saturate(1.9);
+  }
+  nav, .tools, button:not([hidden]), .meter {
+    display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 14.5px;
-    font-weight: 550;
-    letter-spacing: -0.01em;
   }
   nav {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    gap: clamp(18px, 3.25vw, 46px);
+    font-size: 14.5px;
+    font-weight: 500;
   }
-  ul {
-    display: flex;
+  nav a, button {
+    color: var(--ink-2);
+    transition: color .2s;
+    padding-block: 10px;
+  }
+  nav a:hover, button:hover, nav a[aria-current] {
+    color: var(--accent);
+  }
+  .tools {
+    justify-self: end;
+    gap: 18px;
+  }
+  button {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .sound {
+    gap: 10px;
+  }
+  .sound::after {
+    content: '';
+    width: 1px;
+    height: 18px;
+    background: var(--line-2);
+    margin-left: 8px;
+  }
+  .meter {
     gap: 2px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    color: var(--accent);
   }
-  ul a {
-    display: block;
-    padding: 6px 10px;
-    font-size: 14px;
-    color: var(--muted);
-    border-radius: 999px;
-    transition: color 0.2s, background-color 0.2s;
+  .meter i {
+    width: 2px;
+    background: currentColor;
   }
-  ul a:hover {
-    color: var(--ink);
-    background: var(--paper-2);
+  .sound[aria-pressed='true'] i {
+    animation: beat .64s ease-in-out infinite alternate;
   }
-  .theme {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    margin-left: 6px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    transition: border-color 0.2s, background-color 0.2s, transform 0.4s var(--ease);
+  @keyframes beat {
+    0% { transform: scaleY(.24); }
+    100% { transform: scaleY(1.16); }
   }
-  .theme:hover {
-    border-color: var(--line-2);
-    background: var(--paper-2);
+  .moon, :global([data-theme='light']) .sun { display: none; }
+  :global([data-theme='light']) .moon { display: block; }
+  :global(html:not(.js)) .tools { display: none; }
+  @media (max-width: 820px) {
+    .sound-name { display: none; }
   }
-  .theme:active {
-    transform: rotate(-30deg) scale(0.94);
+  @media (max-width: 590px) {
+    .bar { display: flex; justify-content: space-between; }
+    nav { gap: 3.3vw; font-size: clamp(12px,3.4vw,14px); }
+    .name img { width: 35px; height: auto; }
+    .tools { gap: 14px; }
+    .sound::after { display: none; }
+    .theme svg { width: 17px; }
   }
-  .moon,
-  :global([data-theme='dark']) .sun {
-    display: none;
-  }
-  :global([data-theme='dark']) .moon {
-    display: block;
-  }
-  @media (max-width: 640px) {
-    ul li:nth-child(n + 2):not(:last-child) {
-      display: none;
-    }
-    .name {
-      font-size: 14px;
-    }
+  @media (max-width: 370px) {
+    .tools { gap: 9px; }
+    nav { gap: 2.4vw; }
+    .meter { gap: 1px; }
   }
 </style>
