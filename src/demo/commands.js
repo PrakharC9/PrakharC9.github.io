@@ -45,10 +45,11 @@ const scenes = {
   music: 'night crossing · 8-bit'
 };
 
+const shores = ['landscape','cabin','still'];
+
 // A second native dialog leaves the prompt, selection and scrollback intact.
-// The only asynchronous loads are the plain text and the mountain generator.
 async function visit(name) {
-  const scene = document.getElementById(name);
+  const scene = document.getElementById(shores.includes(name) ? 'landscape' : name);
   if (scene.open) return;
   let scroll = history.scrollTop;
   const controller = new AbortController();
@@ -75,12 +76,20 @@ async function visit(name) {
     } else if (name === 'music') {
       stopTunes();
       dispose = music(scene, signal);
-    } else if (name === 'landscape' || name === 'tunnel') {
+    } else if (scene.id === 'landscape' || name === 'tunnel') {
       const canvas = scene.querySelector('canvas');
+      if (scene.id==='landscape') {
+        const labels = {landscape:'A mountain lake at night', still:'A pine and its reflection', cabin:'The lake through the cabin window'};
+        scene.setAttribute('aria-label',labels[name]);
+      }
       const ctx = canvas.getContext('2d');
       if (!ctx) throw Error();
-      const render = name === 'tunnel' ? tunnel : (await import('./landscape.js')).landscape;
-      if (scene.open && !signal.aborted) dispose = render(canvas,ctx);
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const [render,frame] = await Promise.all([
+        name === 'tunnel' ? tunnel : import('./landscape.js').then(m=>m.landscape),
+        name === 'cabin' ? import('./cabin.js').then(m=>m.cabin) : undefined
+      ]);
+      if (scene.open && !signal.aborted) dispose = render(canvas,ctx,name,frame);
     }
   } catch {
     if (signal.aborted || !scene.open) return;
@@ -107,7 +116,7 @@ function run(text) {
   cursor = previous.length;
   write('> '+input,'typed');
   const [verb,arg] = input.split(/\s+/);
-  if (Object.hasOwn(scenes,verb)) {
+  if (shores.includes(verb) || Object.hasOwn(scenes,verb)) {
     history.scrollTop = history.scrollHeight;
     visit(verb);
     return;
@@ -147,6 +156,7 @@ function run(text) {
     case 'hint':
       link(write(''),'Something grows in the research flask.','/#research');
       write('Three little scores. Two pines and a mountain.');
+      menu([['cabin','a light across the lake'], ['still','when the wind dies']]);
       link(write(''),'Take the robot all the way to step 250.','/work/world-models/#step');
       break;
     case 'clear':
@@ -174,7 +184,7 @@ prompt.onkeydown = event=>{
 terminal.onclick = event=>{
   const key=event.target.closest('[data-run]');
   if (key) {
-    if (Object.hasOwn(scenes,key.dataset.run)) visit(key.dataset.run);
+    if (shores.includes(key.dataset.run) || Object.hasOwn(scenes,key.dataset.run)) visit(key.dataset.run);
     else run(key.dataset.run);
     if (!key.isConnected) prompt.focus({preventScroll:true});
   }
