@@ -22,6 +22,14 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
         ))}
       </div>
       <div class="scrub-ui">
+        <svg class="courier" viewBox="0 0 30 19" aria-hidden="true" fill="currentColor">
+          <path d="M7 0h2v3h6v8h-2v2h-2v1h4v3H1v-3h4v-1H3v-2H1V3h6z"/>
+          <path fill="var(--paper)" d="M3 5h10v4H3zM3 15h10v1H3z"/>
+          <path d="M5 6h2v2H5zm5 0h2v2h-2zm4 3h4v4h2v2h-4v-4h-2zM2 17h3v2H2zm9 0h3v2h-3z"/>
+          <path fill="#dc443f" d="M20 8h9v9h-9z"/>
+          <path fill="#ff8480" d="M20 8h9v2h-7v5h-2z"/>
+          <path fill="#a92229" d="M27 10h2v7h-9v-2h7z"/>
+        </svg>
         <label for="step" class="meta">Step <output id="stepv">0</output></label>
         <input id="step" type="range" min="0" max={frames.length - 1} value="0" step="1" aria-label="Scrub through a behavior-cloning rollout" data-steps={frames.join(',')} />
       </div>
@@ -96,23 +104,24 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
       actually help a robot choose well.
     </p>
   </section>
-</Project>
 
-<script is:inline>
-  (function () {
-    var input = document.getElementById('step');
-    if (!input) return;
-    var steps = input.dataset.steps.split(',');
-    var imgs = document.querySelectorAll('.scrub-frame img');
-    var out = document.getElementById('stepv');
-    var show = function (i) {
-      imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
-      out.textContent = String(parseInt(steps[i], 10));
-    };
-    input.addEventListener('input', function () { show(parseInt(input.value, 10)); });
-    show(0);
-  })();
-</script>
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('step');
+      if (!input) return;
+      var steps = input.dataset.steps.split(',');
+      var imgs = document.querySelectorAll('.scrub-frame img');
+      var out = document.getElementById('stepv');
+      var show = function (i) {
+        imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+        out.textContent = String(parseInt(steps[i], 10));
+        input.parentElement.classList.toggle('delivered', i===steps.length-1);
+      };
+      input.addEventListener('input', function () { show(parseInt(input.value, 10)); });
+      show(0);
+    })();
+  </script>
+</Project>
 
 <style>
   .scrub-frame {
@@ -132,7 +141,25 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
   .scrub-frame img.on {
     opacity: 1;
   }
+  .courier {
+    display: none;
+    position: absolute;
+    width: 45px;
+    right: 8px;
+    bottom: calc(100% + 19px);
+    color: var(--accent);
+    filter: drop-shadow(0 1px 1px #0009);
+  }
+  .delivered .courier {
+    display: block;
+    animation: carry 2.6s steps(80) both;
+  }
+  @keyframes carry {
+    0% { right: calc(100% - 52px); opacity: 0; }
+    6%, 100% { opacity: 1; }
+  }
   .scrub-ui {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 16px;

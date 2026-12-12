@@ -5,7 +5,7 @@ import { work } from '../../data/work';
 
 // Emit an independent, cacheable SVG for each illustrated project at build time.
 export function getStaticPaths() {
-  return work.filter(item => item.cover).map(item => ({ params: { cover: item.slug } }));
+  return work.filter(item => item.archive).map(item => ({ params: { cover: item.slug } }));
 }
 
 export const GET: APIRoute = async ({ params }) => {

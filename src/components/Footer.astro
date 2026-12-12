@@ -11,6 +11,13 @@ const updated = now.toLocaleDateString('en-CA', { month: 'long', year: 'numeric'
       <p class="colophon">Built with Astro. <a class="link" href="https://github.com/PrakharC9/PrakharC9.github.io/tree/main/src/demo" target="_blank" rel="noopener">Demo source</a> · Updated {updated}</p>
     </div>
     <ul>
+      <li class="prompt">
+        <button type="button" data-terminal aria-label="Open terminal">
+          <svg width="24" height="18" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true">
+            <path d="M2 2h3v2h2v2h2v2h2v2H9v2H7v2H5v2H2v-3h2v-2h2V7H4V5H2zM12 14h10v2H12z"/>
+          </svg>
+        </button>
+      </li>
       <li><a class="link" href="mailto:prakharchoudhary09@gmail.com">Email</a></li>
       <li><a class="link" href="https://github.com/PrakharC9" rel="me noopener" target="_blank">GitHub</a></li>
       <li><a class="link" href="https://www.linkedin.com/in/prakhar-choudhary-ml/" rel="me noopener" target="_blank">LinkedIn</a></li>
@@ -41,16 +48,27 @@ const updated = now.toLocaleDateString('en-CA', { month: 'long', year: 'numeric'
   }
   .colophon {
     margin-top: 4px;
+    text-wrap: balance;
     font-size: 13px;
     color: var(--muted);
   }
   ul {
     display: flex;
     gap: 18px;
+    align-items: center;
     margin: 0;
     padding: 0;
     list-style: none;
   }
+  :global(html:not(.js)) .prompt { display: none; }
+  .prompt button {
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    width: 34px;
+    height: 34px;
+  }
+  .prompt button:hover { filter: drop-shadow(0 0 5px currentColor); }
   ul a {
     color: var(--muted);
   }

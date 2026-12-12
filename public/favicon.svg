@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 32">
   <defs>
     <linearGradient id="ice" x2="0" y2="1">
-      <stop stop-color="#fff"/>
-      <stop offset=".53" stop-color="#bbb1ff"/>
-      <stop offset=".54" stop-color="#8c74ff"/>
-      <stop offset="1" stop-color="#cbaaff"/>
+      <stop stop-color="#d9ffe1"/>
+      <stop offset=".53" stop-color="#96ffb2"/>
+      <stop offset=".54" stop-color="#32d968"/>
+      <stop offset="1" stop-color="#62ff94"/>
     </linearGradient>
   </defs>
   <g transform="translate(7 5) skewX(-15)" fill-rule="evenodd" fill="url(#ice)">

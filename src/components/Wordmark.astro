@@ -4,13 +4,18 @@ import { letters } from '../demo/lettering.js';
 <svg viewBox="0 0 118.4 39.5" preserveAspectRatio="none" fill-rule="evenodd" aria-hidden="true">
   <defs>
     <linearGradient id="letters" x1="0" x2="0" y1="0" y2="1">
-      <stop stop-color="#fff" offset="0"/>
-      <stop stop-color="#e7e3ff" offset=".66"/>
-      <stop stop-color="#b9afff" offset="1"/>
+      <stop stop-color="#f4fff6" offset="0"/>
+      <stop stop-color="#e3ffea" offset=".66"/>
+      <stop stop-color="#bbf9cd" offset="1"/>
+    </linearGradient>
+    <linearGradient id="phosphor" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#9dffb6" offset="0"/>
+      <stop stop-color="#51fa82" offset=".6"/>
+      <stop stop-color="#25ce63" offset="1"/>
     </linearGradient>
   </defs>
   {letters.map(({path,x,y}) => (
-    <path d={path} transform={`translate(${x} ${y})`} fill="url(#letters)" />
+    <path d={path} transform={`translate(${x} ${y})`} fill={y ? 'url(#phosphor)' : 'url(#letters)'} />
   ))}
 </svg>
 <style>
@@ -18,6 +23,6 @@ import { letters } from '../demo/lettering.js';
     width: 100%;
     aspect-ratio: 2.72;
     overflow: visible;
-    filter: drop-shadow(0 0.035em #7161ba) drop-shadow(0 .04em #29205e);
+    filter: drop-shadow(0 0.035em #459c60) drop-shadow(0 .04em #164b28);
   }
 </style>

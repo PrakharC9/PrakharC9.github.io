@@ -1,0 +1,95 @@
+---
+import { work } from '../data/work';
+import commands from '../demo/commands.js?raw';
+import tunnel from '../demo/tunnel.js?raw';
+
+const projects = work.map(({slug, title, href, archive}) => ({
+  slug, title, archive, url:href || `/work/${slug}/`
+}));
+---
+<dialog id="terminal" aria-label="Prakhar’s terminal" data-projects={JSON.stringify(projects)}>
+  <div class="bar">
+    <span>prakhar@pc <span class="path">~/home</span></span>
+    <button class="close" type="button" aria-label="Close terminal">
+      <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 2l12 12M14 2 2 14"/>
+      </svg>
+    </button>
+  </div>
+  <div class="history">
+    <div class="hello">
+      <img src="/favicon.svg" width="48" height="36" alt=""/>
+      <div>Prakhar Choudhary<br/><span>Toronto, Canada</span></div>
+    </div>
+    <p>You found the terminal.</p>
+    <p>Try <button data-run="ls">ls</button>, <button data-run="whoami">whoami</button> or <button data-run="help">help</button>.</p>
+    <div class="output" role="log"></div>
+  </div>
+  <form autocomplete="off">
+    <label for="command">&gt;</label>
+    <input type="text" id="command" aria-label="Terminal command" maxlength="96" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus />
+    <button aria-label="Run command">↵</button>
+  </form>
+</dialog>
+<dialog id="tunnel" aria-label="Hidden tunnel demo">
+  <button aria-label="Return from the tunnel" autofocus type="button"><canvas width="480" height="300"></canvas></button>
+</dialog>
+<script type="module" is:inline set:html={tunnel + '\n' + commands}></script>
+
+<style>
+  :global(html:has(dialog[open])) { overflow: hidden; }
+  dialog {
+    padding: 0;
+    color: #cbf3d8;
+    border: 1px solid #347747;
+    border-radius: 8px;
+    background: #030905;
+    width: min(590px, 92vw);
+    max-width: none;
+    box-shadow: 0 20px 96px #000c, 0 0 65px #16d46214;
+    font: 14px/1.6 var(--font-mono);
+  }
+  dialog::backdrop { background: #000a; backdrop-filter: blur(7px); }
+  .bar, form, .hello { display: flex; align-items: center; gap: 14px; }
+  .bar {
+    padding: 7px 12px 7px 20px;
+    border-bottom: 1px solid #1b3c27;
+    background: #0a160e;
+    justify-content: space-between;
+  }
+  .path, .hello span { color: #8baf98; }
+  .bar button, form button { display: grid; place-items: center; width: 36px; height: 36px; }
+  .history { padding: 22px; overflow: auto; height: min(320px, 45dvh); }
+  .hello { margin-bottom: 16px; font-weight: 550; }
+  p { margin: 0; }
+  form { padding: 9px 14px 9px 22px; border-top: 1px solid #1b3c27; color: #64ff90; }
+  input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    color: #d2fce0;
+    caret-color: #64ff90;
+    font: 16px var(--font-mono);
+    outline: none;
+  }
+  form:focus-within { border-color: #3d995b; }
+  .output { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .output :global(.typed) { color: #9ebeaa; margin-top: 18px; }
+  .history :global(a), .history :global(button) { color: #6bff9d; text-decoration: underline; text-underline-offset: 3px; }
+  .history :global(a:hover), .history :global(button:hover), button:hover { color: white; }
+  .output :global(.gallery) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  .output :global(img) { background: #08091c; width: 100%; height: auto; }
+  #tunnel {
+    border: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    background: #000;
+  }
+  #tunnel button, canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  #tunnel button { outline: none; cursor: crosshair; }
+  @media (max-height: 560px) { .history { height: 33dvh; } }
+</style>

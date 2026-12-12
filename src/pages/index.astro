@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Garden from '../components/Garden.astro';
 import Glyph from '../components/Glyph.astro';
 import Wordmark from '../components/Wordmark.astro';
 import Demo from '../components/Demo.astro';
@@ -73,7 +74,7 @@ const education = [
   </section>
 
   <section id="research" class="sec wide" aria-labelledby="research-title">
-    <h2 id="research-title" class="slabel"><Glyph kind="research" />Research</h2>
+    <h2 id="research-title" class="slabel"><Garden />Research</h2>
     <div class="col">
       <p class="statement reveal">
         How can we tell whether a model helps a robot make better decisions? I study that question through
@@ -169,17 +170,17 @@ const education = [
 <style>
   .hero {
     position: relative;
-    background: #090818;
+    background: #030605;
     padding: 0;
     color: #fff;
-    height: clamp(540px, 43vw, 718px);
+    height: clamp(545px, 44vw, 748px);
     display: flex;
     align-items: center;
   }
   .identity {
     position: relative;
     pointer-events: none;
-    padding-bottom: min(3.5%,55px);
+    padding-bottom: min(5.8%,84px);
   }
   .identity > * { pointer-events: auto; }
   h1 {
@@ -188,7 +189,7 @@ const education = [
   }
   .identity p {
     font-size: clamp(16px, 1.3vw, 19px);
-    color: #d7d6eb;
+    color: #c9d8cf;
     max-width: min(43%, 23em);
     line-height: 1.6;
     letter-spacing: -.014em;
@@ -197,7 +198,7 @@ const education = [
   }
   @media (max-width: 760px) {
     .hero {
-      --scene-height: clamp(312px, 89vw, 450px);
+      --scene-height: clamp(340px, 94vw, 460px);
       height: auto;
       padding: clamp(36px, 7vw, 54px) 0 var(--scene-height);
     }
@@ -212,7 +213,7 @@ const education = [
     }
   }
   .projects {
-    padding-top: clamp(42px, 4vw, 66px);
+    padding-top: clamp(32px, 3.3vw, 56px);
   }
   .work-head, .switch, #work-title {
     display: flex;
@@ -267,6 +268,7 @@ const education = [
     border-top: 1px solid var(--line);
     margin-top: clamp(64px, 8vw, 106px);
   }
+  .slabel { position: relative; }
   .col { max-width: 680px; }
   @media (min-width: 960px) {
     .sec { grid-template-columns: 29% minmax(0,1fr); gap: 40px; }

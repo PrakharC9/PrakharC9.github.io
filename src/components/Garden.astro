@@ -1,0 +1,72 @@
+---
+import Glyph from './Glyph.astro';
+---
+<button class="flask" type="button" disabled aria-label="Grow a pixel tree" aria-pressed="false">
+  <Glyph kind="research" />
+</button>
+<canvas class="tree" width="160" height="88" aria-hidden="true" hidden></canvas>
+<script is:inline>
+  (function () {
+    const flask = document.querySelector('.flask');
+    flask.disabled = false;
+    const tree = flask.nextElementSibling;
+    const ctx = tree.getContext('2d');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame;
+    flask.addEventListener('click', () => {
+      cancelAnimationFrame(frame);
+      tree.hidden = !tree.hidden;
+      flask.setAttribute('aria-pressed', String(!tree.hidden));
+      flask.setAttribute('aria-label',tree.hidden ? 'Grow a pixel tree' : 'Hide the pixel tree');
+      if (tree.hidden) return;
+
+      // Build the tree once. Each daughter branch waits for its parent to finish.
+      const stems = [];
+      const sprout = (x,y,a,length,level) => {
+        const dx = length*Math.sin(a), dy = -length*Math.cos(a);
+        stems.push({x,y,dx,dy,level});
+        if (level===8) return;
+        for (const side of [-1,1]) {
+          const spread = .3 + Math.random()*.53;
+          sprout(x+dx,y+dy,a+side*spread,length*(.68+Math.random()*.17),level+1);
+        }
+      };
+      sprout(80,86,0,22,0);
+      const start = performance.now();
+      function grow(now) {
+        const age = motion.matches ? 10 : (now-start)/218;
+        ctx.clearRect(0,0,160,88);
+        for (const {x,y,dx,dy,level} of stems) {
+          if (age<=level) continue;
+          ctx.fillStyle=level<6?'#229357':level===6?'#3bcb66':'#71ef93';
+          const size = level===0 ? 3 : level<4 || level===8 ? 2 : 1;
+          const end = Math.min(age-level,1);
+          for (let t=0; t<=end; t+=.035) ctx.fillRect(Math.round(x+dx*t),Math.round(y+dy*t),size,size);
+        }
+        if (age<9) frame=requestAnimationFrame(grow);
+      }
+      grow(start);
+    });
+  })();
+</script>
+<style>
+  .flask { font: inherit; display: grid; place-items: center; }
+  .flask:hover { filter: drop-shadow(0 0 5px var(--accent-soft)); }
+  .tree {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 25px);
+    width: min(100%,308px);
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  @media (max-width:959px) {
+    .tree {
+      left: auto;
+      right: 0;
+      top: 50%;
+      width: min(39%,116px);
+      transform: translateY(-50%);
+    }
+  }
+</style>

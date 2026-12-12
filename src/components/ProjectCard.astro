@@ -1,31 +1,35 @@
 ---
 import Glyph from './Glyph.astro';
+import Art from './Art.astro';
 import type { Work } from '../data/work';
+
 interface Props { item: Work }
 const { item } = Astro.props;
-const { cover: artwork, preview: clip } = item;
+const pair = (item.clips?.length ?? 0) > 1;
+const compare = Boolean(item.clips && item.image);
 ---
-<article class:list={['card', 'reveal', { compact:!artwork }]}>
-  {artwork && (
-    <div class="sleeve" data-vwrap>
-      <div class="frame">
-        <img class="cover" width="660" height="320" src={`/media/${item.slug}.svg`} loading={clip ? 'eager' : 'lazy'} alt={`Illustration: ${artwork}.`} />
-        {clip && <video hidden muted playsinline preload="none" poster={clip.poster} aria-label={clip.alt} src={clip.src}></video>}
+<article class:list={['card', 'reveal', { pair, compare, external:Boolean(item.href) }]}>
+  <div class="sleeve">
+    {item.clips?.map(clip => (
+      <div class="clip" data-vwrap>
+        <div class="frame">
+          <video data-autoplay muted loop playsinline preload="metadata" poster={clip.poster} aria-label={clip.alt}>
+            <source src={clip.src} type="video/mp4"/>
+          </video>
+        </div>
       </div>
-      {clip && (
-        <button class="preview" type="button" data-preview aria-label={`Play simulation for ${item.title}`}>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-            <path class="start" d="M2 0v12l9-6z" />
-            <path class="stop" d="M1 1h10v10H1z"/>
-          </svg>
-          <span class="start">Play simulation</span><span class="stop">Stop</span>
-        </button>
-      )}
-    </div>
-  )}
+    ))}
+    {item.image && (
+      <div class="frame picture">
+        <img src={item.image.src} loading="lazy" alt={item.image.alt} />
+        {compare && <div class="labels" aria-hidden="true"><span>Real</span><span>Imagined</span></div>}
+      </div>
+    )}
+    {item.art && <div class="frame"><Art kind={item.art} /></div>}
+  </div>
   <div class="body">
     <span class="glyph"><Glyph kind={item.slug}/></span>
-    <p class="meta">{item.context} · {item.year}</p>
+    <p class="meta">{item.context} · {item.year}{item.art && <span> · Illustration</span>}</p>
     <h3>
       <a href={item.href || `/work/${item.slug}/`} target={item.href?'_blank':undefined} rel={item.href?'noopener':undefined}>
         {item.title}
@@ -42,44 +46,50 @@ const { cover: artwork, preview: clip } = item;
     position: relative;
     min-width: 0;
   }
+  .sleeve {
+    display: grid;
+    gap: clamp(9px, 1vw, 16px);
+  }
   .frame {
-    aspect-ratio: 660 / 320;
+    aspect-ratio: 16 / 10;
     transition: border-color .25s;
   }
-  .frame .cover {
-    background: #08091c;
-    transition: transform .8s var(--ease);
-  }
-  .card:hover .frame .cover { transform: scale(1.035); }
-  .card:hover .frame { border-color: var(--accent); }
-  video {
+  .card:hover .frame { border-color: var(--line-2); }
+  .picture img { object-fit: contain; background: #0e1011; }
+  .pair, .compare, .external { grid-column: 1/-1; }
+  .pair .sleeve { grid-template-columns: 3fr 2fr; }
+  .pair .clip:first-child .frame { aspect-ratio: 2; }
+  .pair .clip:last-child .frame { aspect-ratio: 4 / 3; }
+  .compare .sleeve { grid-template-columns: 1fr 2.98fr; }
+  .compare .clip .frame { aspect-ratio: 1; }
+  .compare .picture { aspect-ratio: 1190 / 400; }
+  .labels {
     position: absolute;
     inset: 0;
-    object-fit: contain;
-    background: var(--paper-2);
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    justify-items: start;
+    align-items: end;
   }
-  .preview {
-    position: absolute;
-    bottom: 14px;
-    left: 14px;
-    z-index: 2;
-    display: flex;
+  .labels span {
+    margin: clamp(4px, .7vw, 11px);
+    padding: 2px 7px;
+    line-height: 1.25;
+    background: #030605cc;
+    color: #f5fff8;
+    font-size: clamp(10px,1vw,13px);
+    border-radius: 3px;
+  }
+  .external {
+    display: grid;
+    grid-template-columns: .75fr 1fr;
+    gap: clamp(20px,4vw,60px);
     align-items: center;
-    gap: 6px;
-    color: #fff;
-    background: #080813c9;
-    border: 1px solid #ffffff40;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 550;
-    padding: 6px 10px;
-    transition: background .2s;
   }
-  .preview:hover { background: #30285d; }
-  .stop, [data-playing] .start, :global(html:not(.js)) .preview { display: none; }
-  [data-playing] .stop { display: block; }
+  .external .frame { width: 100%; aspect-ratio: 2; min-height: 206px; }
+  .external .body { padding-top: 0; }
   .body { padding-top: 18px; }
-  .meta { margin: 0 0 6px; }
+  .meta { margin: 0 0 6px; text-wrap: balance; }
   h3 {
     font-size: clamp(21px,1.8vw,26px);
     font-weight: 550;
@@ -114,42 +124,44 @@ const { cover: artwork, preview: clip } = item;
     line-height: 1.5;
   }
   .glyph { display: none; }
-  .compact, :global([data-view='list']) .card {
-    grid-column: 1/-1;
+  :global([data-view='list']) .card {
+    display: block;
     border-top: 1px solid var(--line);
   }
-  .compact + .compact { margin-top: -50px; }
-  :global([data-view='list']) .compact + .compact { margin-top: 0; }
-  :global([data-view='list']) .sleeve { display: none; }
-  .compact .body, :global([data-view='list']) .body {
+  :global([data-view='list']) .sleeve, :global([data-view='list']) .meta span { display: none; }
+  :global([data-view='list']) .body {
     display: grid;
     grid-template-columns: 1fr minmax(200px,32%);
     padding: 23px 32px 23px 53px;
     column-gap: 36px;
     align-items: center;
   }
-  .compact .glyph, :global([data-view='list']) .glyph {
+  :global([data-view='list']) .glyph {
     display: block;
     position: absolute;
     left: 0;
     top: calc(50% - 12px);
     font-size: 27px;
   }
-  .compact .meta, :global([data-view='list']) .meta {
+  :global([data-view='list']) .meta {
     grid-area: 1/2/3/3;
     margin: 0;
   }
-  .compact .arrow, :global([data-view='list']) .arrow {
+  :global([data-view='list']) .arrow {
     position: absolute;
     right: 0;
     top: calc(50% - 10px);
   }
-  @media (max-width:760px) {
-    .compact + .compact { margin-top: -40px; }
-    .compact .body, :global([data-view='list']) .body { display: block; padding-left: 0; }
-    .compact .glyph, :global([data-view='list']) .glyph { display: none; }
-    .compact .meta, :global([data-view='list']) .meta { margin-bottom: 6px; }
-    .preview { left: 10px; bottom: 10px; width: 36px; height: 36px; justify-content: center; }
-    .preview span { display: none; }
+  @media (max-width: 760px) {
+    .pair .sleeve, .compare .sleeve { grid-template-columns: 1fr; }
+    .labels span { margin: 3px 4px; padding: 1px 4px; }
+    .pair .clip:first-child .frame { aspect-ratio: 16/10; }
+    .pair .clip:last-child .frame { aspect-ratio: 16/9; }
+    .external { display: block; }
+    .external .frame { aspect-ratio: 16/10; }
+    .external .body { padding-top: 18px; }
+    :global([data-view='list']) .body { display: block; padding-left: 0; }
+    :global([data-view='list']) .glyph { display: none; }
+    :global([data-view='list']) .meta { margin-bottom: 6px; }
   }
 </style>

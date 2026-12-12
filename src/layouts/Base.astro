@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import Console from '../components/Console.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
@@ -30,7 +31,7 @@ const ogImage = new URL(image, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#080813" />
+    <meta name="theme-color" content="#030605" />
     <meta name="author" content="Prakhar Choudhary" />
 
     <meta property="og:type" content="website" />
@@ -39,7 +40,7 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="Prakhar Choudhary in pixel lettering beside a chrome knot above a mountain lake at dusk." />
+    <meta property="og:image:alt" content="Prakhar Choudhary in pixel lettering beside a green wireframe knot floating over a digital landscape." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -62,7 +63,7 @@ const ogImage = new URL(image, Astro.site);
         var t = null;
         try { t = localStorage.getItem('theme'); } catch (e) {}
         d.dataset.theme = t === 'light' ? 'light' : 'dark';
-        if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f5f4fc';
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f2f6f2';
       })();
     </script>
   </head>
@@ -73,6 +74,7 @@ const ogImage = new URL(image, Astro.site);
       <slot />
     </main>
     <Footer />
+    <Console />
 
     <script is:inline>
       (function () {
@@ -114,7 +116,7 @@ const ogImage = new URL(image, Astro.site);
           var vo = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
               var v = e.target;
-              if (!e.isIntersecting) v.pause();
+              if (!e.isIntersecting || e.intersectionRatio < .25) v.pause();
               else if (!still && v.dataset.held !== '1') play(v);
             });
           }, { threshold: 0.25 });
@@ -123,7 +125,7 @@ const ogImage = new URL(image, Astro.site);
             still = preference.matches;
             vids.forEach(function (v) {
               if (still) v.pause();
-              v.parentElement.querySelector('.vbtn').dataset.sticky = still || v.dataset.held ? '1' : '';
+              (v.closest('[data-vwrap]') || v.parentElement).querySelector('.vbtn').dataset.sticky = still || v.dataset.held ? '1' : '';
               vo.unobserve(v);
               vo.observe(v);
             });
@@ -135,7 +137,7 @@ const ogImage = new URL(image, Astro.site);
         function syncTheme() {
           var light = document.documentElement.dataset.theme === 'light';
           btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-          document.querySelector('meta[name="theme-color"]').content = light ? '#f5f4fc' : '#080813';
+          document.querySelector('meta[name="theme-color"]').content = light ? '#f2f6f2' : '#030605';
         }
         if (btn) syncTheme();
         if (btn) btn.addEventListener('click', function () {
@@ -144,32 +146,6 @@ const ogImage = new URL(image, Astro.site);
           d.dataset.theme = next;
           syncTheme();
           try { localStorage.setItem('theme', next); } catch (e) {}
-        });
-
-        // Show one recorded rollout at a time. Restore its cover after playback.
-        var previews = document.querySelectorAll('[data-preview]');
-        previews.forEach(function (button) {
-          var video = button.parentElement.querySelector('video');
-          var label = button.getAttribute('aria-label');
-          function close() {
-            video.pause();
-            video.hidden = true;
-            button.removeAttribute('data-playing');
-            button.setAttribute('aria-label', label);
-          }
-          button.addEventListener('click', function () {
-            if (!video.hidden) return close();
-            previews.forEach(function (other) { if (other.hasAttribute('data-playing')) other.click(); });
-            video.hidden = false;
-            video.currentTime = 0;
-            button.setAttribute('data-playing','');
-            button.setAttribute('aria-label','Stop simulation');
-            video.play().catch(close);
-          });
-          video.addEventListener('ended', close);
-          if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) {
-            if (!entries[0].isIntersecting) close();
-          }).observe(button.parentElement);
         });
 
         var projects = document.querySelector('.projects');
@@ -211,7 +187,9 @@ const ogImage = new URL(image, Astro.site);
         var links = Array.from(document.querySelectorAll('nav a[href^="#"]'));
         var sections = links.map(function (link) { return document.querySelector(link.hash); });
         if (sections.length) {
+          var header = document.querySelector('.site-header');
           function onScroll() {
+            header.classList.toggle('scrolled', window.scrollY > 8);
             var index = sections.findLastIndex(function (s) { return s.getBoundingClientRect().top <= innerHeight * .4; });
             if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = links.length-1;
             links.forEach(function (link, i) {

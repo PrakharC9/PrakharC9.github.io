@@ -175,29 +175,30 @@ const wave = [3, 5, 9, 14, 10, 6, 12, 18, 24, 16, 9, 13, 20, 27, 22, 14, 8, 11, 
   }
 
   /* Notes */
+  .notes { container-type: size; }
   .sheet {
-    width: min(64%, 330px);
-    padding: 22px 22px 18px;
+    width: min(76%, 330px);
+    padding: min(5cqh, 18px) min(6cqw, 22px);
+    line-height: 1.2;
     border-radius: 12px;
     background: var(--card);
     border: 1px solid var(--line-2);
-    transform: translateY(8%);
   }
   .sheet .tag {
-    margin: 0 0 14px;
+    margin: 0;
     font-size: 11px;
     font-weight: 500;
     color: var(--muted);
   }
   .sheet .h {
-    margin: 12px 0 8px;
+    margin: min(4cqh, 12px) 0 min(2.5cqh, 8px);
     font-family: var(--font-serif);
     font-size: 16px;
   }
   .ln {
     display: block;
-    height: 5px;
-    margin: 0 0 8px;
+    height: min(2cqh, 5px);
+    margin: 0 0 min(2cqh, 8px);
     border-radius: 3px;
     background: var(--line);
   }
@@ -206,13 +207,13 @@ const wave = [3, 5, 9, 14, 10, 6, 12, 18, 24, 16, 9, 13, 20, 27, 22, 14, 8, 11, 
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: min(5cqh, 18px);
   }
   .btn {
     font-size: 11px;
     font-weight: 550;
-    padding: 6px 11px;
-    border-radius: 999px;
+    padding: 5px 9px;
+    border-radius: 4px;
     background: var(--ink);
     color: var(--paper);
   }
