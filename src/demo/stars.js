@@ -163,11 +163,8 @@ function reflection(ctx,sky,random) {
   ctx.drawImage(pine,left,base-pine.height);
 }
 
-function describe(time,local,points=[],skyline,w) {
-  const date = new Date(time).toUTCString().slice(5,16);
-  const polaris = local(...stars.find(s=>s[3]==='Polaris'));
-  const altitude = round(Math.asin(polaris.up)*180/PI);
-  const lines = [date + '. Polaris stands ' + altitude + ' degrees above the horizon. A lone pine is mirrored in the lake below.'];
+function describe(points=[],skyline,w) {
+  const lines = ['Polaris shines above a lone pine. The lake reflects its branches and the stars.'];
   const visible = points.filter(p=>p.name!=='Polaris' && p.y<skyline[p.x]-6).reverse();
   for (const side of ['left','right']) {
     const star = visible.find(p=>(p.x<w/2)===(side==='left'));
@@ -247,7 +244,7 @@ export function observatory(scene,still,signal) {
       const points = chart(pen,w,shore,local,noise,random);
       const skyline = banks(pen,w,h,shore,noise,random);
       reflection(ctx,sky,random);
-      const description = describe(time,local,points,skyline,w);
+      const description = describe(points,skyline,w);
       if (description!==note.textContent) note.textContent=description;
       if (!still) {
         timers = new AbortController();
@@ -256,7 +253,7 @@ export function observatory(scene,still,signal) {
     } catch {
       // Canvas may be unavailable or memory-constrained. Use the same
       // observation as the screen reader, without leaving an empty dialog.
-      note.textContent = describe(time,local);
+      note.textContent = describe();
       note.classList.remove('sr-only');
       canvas.hidden=true;
     }

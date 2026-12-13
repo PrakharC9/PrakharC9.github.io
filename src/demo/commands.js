@@ -187,7 +187,7 @@ function run(text) {
     case 'hint':
       link(write(''),'Something grows in the research flask.','/#research');
       write('Three little scores. Two pines and a mountain.');
-      menu([['still','when the wind dies'], ['stars','Toronto at midnight']]);
+      menu([['still','when the wind dies'], ['stars','above and below']]);
       link(write(''),'Take the robot all the way to step 250.','/work/world-models/#step');
       break;
     case 'clear':

@@ -19,7 +19,7 @@ const projects = work.map(({slug, title, href}) => ({
   <div class="history">
     <div class="hello">
       <img src={artwork.mark} width="40" height="32" alt=""/>
-      <div>Prakhar Choudhary<br/><span>Toronto, Canada</span></div>
+      Prakhar Choudhary
     </div>
     <p>Try <button data-run="ls">ls</button>, <button data-run="whoami">whoami</button> or <button data-run="help">help</button>.</p>
     <div class="output" role="log"></div>
@@ -37,7 +37,7 @@ const projects = work.map(({slug, title, href}) => ({
   <button aria-label="Return to terminal" autofocus type="button"><canvas></canvas></button>
   <MusicButton track="mozart" />
 </dialog>
-<dialog id="stars" class="scene" aria-label="Toronto at midnight, facing north">
+<dialog id="stars" class="scene" aria-label="Stars over the lake">
   <button aria-label="Return to terminal" aria-describedby="sky-note" autofocus type="button">
     <canvas aria-hidden="true"></canvas>
     <span id="sky-note" class="sr-only" role="status"></span>
@@ -102,7 +102,7 @@ const projects = work.map(({slug, title, href}) => ({
     background: #0a160e;
     justify-content: space-between;
   }
-  .path, .hello span { color: #8baf98; }
+  .path { color: #8baf98; }
   .bar button, form button { display: grid; place-items: center; width: 36px; height: 36px; }
   .history {
     padding: 22px;
