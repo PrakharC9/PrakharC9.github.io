@@ -86,6 +86,39 @@ export function landscape(canvas, ctx, view='landscape') {
       pen.fillRect(x-half,y-trunk+j,half*2+1,1);
     }
   }
+  ctx.imageSmoothingEnabled=false;
+  function drift(t,y,d) {
+    return (sin(y*1.4-t*2)+cos(y*.47+t*1.5)+sin(y*.23-t))*(1+d*6);
+  }
+  function glints(t,y,d,sway) {
+    for(let i=-2;i<3;i++) {
+      const x = moon+sway*2+i*(3+d*19)+sin(t+y*i)*4;
+      const light = (1+sin(y*2.45-i*7-t*1.8))**3*(1-d*.75);
+      if (light<2) continue;
+      ctx.fillStyle = ink(6+light*(5-abs(i)));
+      ctx.fillRect(floor(x),shore+y,2+floor(d*13),1);
+    }
+  }
+
+  // The original open lake, before the island and mist. Its reflection
+  // samples the sky directly, with a different depth and drift.
+  if (view==='lake') {
+    ctx.drawImage(sky,0,0);
+    return night(t=>{
+      ctx.fillStyle = ramp[0];
+      ctx.fillRect(0,shore,w,h-shore);
+      for (let y=0;y<h-shore;y++) {
+        const d = y/(h-shore);
+        const sway = drift(t,y,d);
+        const row = min(shore-1,floor(y*1.36+abs(sway)*1.72));
+        ctx.drawImage(sky,0,shore-1-row,w,1,floor(sway),shore+y,w,1);
+        ctx.fillStyle = 'rgba(1,7,4,'+(.22+.53*d+.05*sin(y))+')';
+        ctx.fillRect(0,shore+y,w,1);
+        glints(t,y,d,sway);
+      }
+    },9);
+  }
+
   // A low bank of luminous mist separates the dark trunk from the far hills.
   const fog = pen.createRadialGradient(w*.45,shore,0,w*.45,shore,w*.34);
   fog.addColorStop(0,'rgba(77,202,142,.34)');
@@ -113,23 +146,17 @@ export function landscape(canvas, ctx, view='landscape') {
   mirror.fillRect(0,shore,w,h-shore);
   // The reflection is a row-for-row inversion of the actual pine. On
   // rough water, wave faces turn away from the tree and catch sky instead.
-  ctx.imageSmoothingEnabled=false;
   ctx.drawImage(sky,0,0);
   const ease = v => .5-.5*cos(Math.PI*min(1,max(0,v)));
-  let resting = false;
+  const settle = 50;
 
   function water(t,reduced) {
-    const season = t%98;
-    // At fifty seconds there is no displacement at all. A single expanding
-    // ring at sixty-six seconds precedes the return of the wind.
-    const wind = reduced || view==='still' ? 0 : 1-ease((season-36)/14)+ease((season-66)/14);
-    if (!wind && resting) return;
-    resting = !wind;
+    const wind = reduced ? 0 : ease((settle-t)/14);
     ctx.fillStyle=ramp[0];
     ctx.fillRect(0,shore,w,h-shore);
     for (let y=0;y<h-shore;y++) {
       const d = y/(h-shore);
-      const sway = (sin(y*1.4-t*2)+cos(y*.47+t*1.5)+sin(y*.23-t))*(1+d*6)*wind;
+      const sway = drift(t,y,d)*wind;
       const chop = wind*(3+d*9)*sin(2.15*y+1.1*t+sin(y*.5+t));
       const row = min(h-1,max(shore,shore+y+Math.round(chop)));
       ctx.drawImage(lake,0,row,w,1,Math.round(sway),shore+y,w,1);
@@ -143,25 +170,10 @@ export function landscape(canvas, ctx, view='landscape') {
       }
       ctx.fillStyle = 'rgba(1,7,4,'+(.18+.19*d+wind*(.04+.3*d+.05*sin(y)))+')';
       ctx.fillRect(0,shore+y,w,1);
-      if (wind) for(let i=-2;i<3;i++) {
-        const x = moon+sway*2+i*(3+d*19)+sin(t+y*i)*4;
-        const light = (1+sin(y*2.45-i*7-t*1.8))**3*(1-d*.75);
-        if (light<2) continue;
+      if (wind) {
         ctx.globalAlpha=wind;
-        ctx.fillStyle = ink(6+light*(5-abs(i)));
-        ctx.fillRect(floor(x),shore+y,2+floor(d*13),1);
+        glints(t,y,d,sway);
         ctx.globalAlpha=1;
-      }
-    }
-    if (wind && season>66 && season<74) {
-      for(let j=0;j<3;j++) {
-        const age=season-66-j*.5;
-        if(age<=0) continue;
-        const r=age*w*.019;
-        ctx.strokeStyle='rgba(102,208,151,'+(.5*(1-age/8)**2)+')';
-        ctx.beginPath();
-        ctx.ellipse(w*.55,h*.86,r,r*.17,0,0,Math.PI*2);
-        ctx.stroke();
       }
     }
     ctx.drawImage(pine,left,base-pine.height);
@@ -170,5 +182,5 @@ export function landscape(canvas, ctx, view='landscape') {
     water(0,true);
     return;
   }
-  return night(water,9);
+  return night(water,9,settle);
 }

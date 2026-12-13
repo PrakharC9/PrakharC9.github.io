@@ -41,21 +41,26 @@ const scenes = {
   tunnel: 'a lost demo',
   pine: 'the pine in plain text',
   landscape: 'the lake beyond the pine',
+  lake: 'before the pine',
   quine: 'the island',
   '4k': 'passage',
   music: 'night crossing'
 };
 
 const poems = ['quine','hills','memory','between','dawn'];
-const shores = ['landscape','still'];
+const shores = {
+  landscape: 'A mountain lake at night',
+  lake: 'A crescent over open water between the mountains',
+  still: 'A pine and its reflection'
+};
 
 function isScene(name) {
-  return name==='stars' || Object.hasOwn(scenes,name) || poems.includes(name) || shores.includes(name);
+  return name==='stars' || Object.hasOwn(scenes,name) || poems.includes(name) || Object.hasOwn(shores,name);
 }
 
 // A second native dialog leaves the prompt, selection and scrollback intact.
 async function visit(name,arg) {
-  const id = shores.includes(name) ? 'landscape' : name==='4k' ? 'passage' : name;
+  const id = Object.hasOwn(shores,name) ? 'landscape' : name==='4k' ? 'passage' : name;
   const scene = document.getElementById(id) || document.getElementById('folio');
   if (scene.open) return;
   let scroll = history.scrollTop;
@@ -68,6 +73,9 @@ async function visit(name,arg) {
     controller.abort();
     dispose?.();
     history.scrollTop = scroll;
+    if (location.hash==='#gallery/'+name) {
+      window.history.replaceState(window.history.state,'',location.pathname+location.search);
+    }
   };
   scene.addEventListener('close',cleanup,{once:true});
   scene.querySelector('button[autofocus]').onclick = exit;
@@ -98,8 +106,8 @@ async function visit(name,arg) {
     } else if (scene.id === 'landscape' || name === 'tunnel') {
       const canvas = scene.querySelector('canvas');
       if (scene.id==='landscape') {
-        const labels = {landscape:'A mountain lake at night', still:'A pine and its reflection'};
-        scene.setAttribute('aria-label',labels[name]);
+        scene.setAttribute('aria-label',shores[name]);
+        scene.querySelector('[data-tune]').hidden = name==='lake';
       }
       const ctx = canvas.getContext('2d');
       if (!ctx) throw Error();
@@ -221,6 +229,19 @@ const launcher = document.querySelector('[data-terminal]');
 const supported = typeof terminal.showModal === 'function';
 launcher.hidden = !supported;
 launcher.onclick = openTerminal;
+
+// A link can open a view, never run a terminal command or start audio.
+function openGalleryLink() {
+  const name = /^#gallery\/([a-z0-9]+)$/.exec(location.hash)?.[1];
+  if (!name || name==='music' || !isScene(name) || document.querySelector('dialog[open]')) return;
+  openTerminal();
+  run('gallery');
+  visit(name);
+}
+if (supported) {
+  openGalleryLink();
+  window.addEventListener('hashchange',openGalleryLink);
+}
 
 const sequence=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
 let progress=0;

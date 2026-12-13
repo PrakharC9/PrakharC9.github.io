@@ -173,22 +173,35 @@ function between(ctx) {
       dot(sky,x,y,i ? '#447450' : '#9ec78b',t<.6 ? 2 : 1);
     }
   }
-  ctx.drawImage(sky.canvas,0,0);
+  // Keep an undisturbed reflection in the lower half of the original.
+  for (let y=0;y<160;y++) {
+    ctx.globalAlpha=.85-y*.002;
+    ctx.drawImage(sky.canvas,0,159-y,W,1,0,160+y,W,1);
+  }
+  ctx.globalAlpha=1;
+  sky.drawImage(ctx.canvas,0,160,W,160,0,160,W,160);
+
   return night((t,still)=>{
-    const phase=still?5:t%12;
-    ctx.drawImage(sky.canvas,tip-2,128,5,32,tip-2,128,5,32);
-    if (phase>9) {
-      const fall=max(0,(phase-11.55)/.45);
-      const size=phase<10.6 ? 1 : 2;
-      dot(ctx,tip,130+28*fall*fall,'#c3f8cf',size,size);
-    }
+    const phase=still ? 0 : t%12-3;
+    // The upper arcs cross the bank. Restore both halves each time.
     ctx.clearRect(0,160,W,160);
-    for(let y=0;y<160;y++) {
-      const bend=sin(y*.7-phase*3)*min(5,y/10)*sin(PI*phase/12)**2;
-      ctx.globalAlpha=.85-y*.002;
-      ctx.drawImage(sky.canvas,0,159-y,W,1,round(bend),160+y,W,1);
+    if (phase<=0) {
+      ctx.drawImage(sky.canvas,0,0);
+    } else {
+      ctx.drawImage(sky.canvas,0,0,W,160,0,0,W,160);
+      const swell=sin(PI*phase/9)**2;
+      for(let y=0;y<160;y++) {
+        const bend=sin(y*.7-phase*3)*min(5,y/10)*swell;
+        ctx.drawImage(sky.canvas,0,160+y,W,1,round(bend),160+y,W,1);
+      }
     }
-    ctx.globalAlpha=1;
+    if (phase>=-2 && phase<0) {
+      const fall=max(0,1+phase/.45);
+      const size=phase<-1 ? 1 : 2;
+      const y=round(130+28*fall*fall);
+      dot(ctx,tip,y,'#c3f8cf',size,size);
+      dot(ctx,tip,H-y-size,'#80af96',size,size);
+    }
     for(let i=0;i<3;i++) {
       const age=phase-.52*i;
       if(age<=0 || age>8) continue;
