@@ -66,7 +66,7 @@ export const work: Work[] = [
   },
   {
     slug: 'bondlab',
-    clips: [{ src: '/media/bondlab-loop.mp4', poster: '/media/bondlab-loop.jpg', alt: 'BondLab calculating bond yield, risk and the after-tax advantage over a bank deposit.' }],
+    clips: [{ src: '/media/bondlab-loop.mp4', poster: '/media/bondlab-loop.jpg', alt: "BondLab calculating a bond's yield and its after-tax advantage over a bank deposit." }],
     title: 'BondLab',
     kicker: 'Fixed-income tools for everyday investors',
     summary:

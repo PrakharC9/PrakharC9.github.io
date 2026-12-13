@@ -14,7 +14,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 A2 = Path("E:/Code_Research/research_wiki_vault/assignments/a2-work")
 WM = Path("E:/Code_Research/research_wiki_vault/projects/world-model-imitation")
 CC = Path("E:/Code_Research/boson_hackathon/cs2-probe")
-BONDLAB = Path("D:/Code/research/claude-project/media/bondlab-demo-short.mp4")
+BONDLAB = Path("D:/Code/research/claude-project/public/media/bondlab-demo.mp4")
 
 H264 = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", "-preset", "slow"]
 
@@ -59,9 +59,9 @@ for f in frames:  # individual frames for the scrubber on the project page
     Image.open(f).convert("RGB").resize((640, 640), Image.LANCZOS).save(OUT / f"lift-{f.stem[-3:]}.webp", quality=86)
 
 # 4. BondLab product demo.
-bond = OUT / "bondlab-loop.mp4"  # calculator scenes only (3.7-8.7 s): no title card, logo or outro text
-ff("-ss", "3.7", "-t", "5.0", "-i", BONDLAB, "-vf", "scale=1280:-2,fps=30", *H264, "-crf", "26", bond)  # skip the intro title card
-poster(bond, 1.5)
+bond = OUT / "bondlab-loop.mp4"  # calculator scenes only (11.3-28.9 s): no title card, curve or end card
+ff("-ss", "11.3", "-t", "17.6", "-i", BONDLAB, "-vf", "scale=1280:-2,fps=30", *H264, "-crf", "26", bond)
+poster(bond, 6.6)
 
 # 5. World-model predictions: real future (row 1) vs a world model's imagined frames (row 3), labels cropped.
 pred = Image.open(WM / "implementation/review/project-review-2026-11-09/predicted-frames-grasp.png").convert("RGB")
