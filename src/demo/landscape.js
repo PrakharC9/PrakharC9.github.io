@@ -4,14 +4,13 @@ import { randomSource } from './ascii.js';
 
 // A second view of the lake. Build the sky and ridges once, from the
 // horizon towards the viewer. Only the reflection needs another pass.
-export function landscape(canvas, ctx, view='landscape', makeFrame, crossing=false) {
+export function landscape(canvas, ctx, view='landscape') {
   const random = randomSource(1994);
   const {abs, min, max, floor, sin, cos, exp} = Math;
   const scale = min(1, 880/innerWidth, 560/innerHeight);
   const w = canvas.width = Math.round(innerWidth*scale);
   const h = canvas.height = Math.round(innerHeight*scale);
   const shore = floor(h*.68), moon = floor(w*.63);
-  const frame=makeFrame?.(w,h);
   const sky = document.createElement('canvas');
   sky.width = w;
   sky.height = shore;
@@ -30,7 +29,7 @@ export function landscape(canvas, ctx, view='landscape', makeFrame, crossing=fal
     return 'rgb('+floor(194*t*t)+','+floor(6+247*t)+','+floor(6+184*t)+')';
   });
   const ink = light => ramp[min(63,max(0,floor(light)))];
-  const radius = min(w,h)*.064, cy = h*(frame ? .35 : .255);
+  const radius = min(w,h)*.064, cy = h*.255;
   for (let y=0;y<shore;y++) for (let x=0;x<w;x++) {
     const dx = (x-moon)/h, dy = (y-cy)/h;
     const r = Math.hypot(dx,dy);
@@ -93,18 +92,9 @@ export function landscape(canvas, ctx, view='landscape', makeFrame, crossing=fal
   fog.addColorStop(1,'rgba(45,136,108,0)');
   pen.fillStyle=fog;
   pen.fillRect(0,0,w,shore);
-  // In the gap between trees, a single lit window on the far shore.
-  const lodgeX=floor(w*.868), lodgeY=shore-floor(.008*h), unit=max(1,floor(w/440));
-  if (view!=='cabin') {
-    pen.fillStyle=ink(0);
-    pen.fillRect(lodgeX-4*unit,lodgeY-4*unit,9*unit,5*unit);
-    for(let y=0;y<4;y++) pen.fillRect(lodgeX-(2+y)*unit,lodgeY+(y-8)*unit,(5+2*y)*unit,unit);
-    pen.fillStyle='#e4d690';
-    pen.fillRect(lodgeX,lodgeY-3*unit,unit,unit);
-  }
 
   const pine = island(w,h,ink);
-  const base = floor(h*(frame ? .70 : .756)), left = floor(w*(frame ? .398 : .448)-pine.width/2);
+  const base = floor(h*.756), left = floor(w*.448-pine.width/2);
   const lake = document.createElement('canvas');
   lake.width=w;
   lake.height=h;
@@ -128,35 +118,12 @@ export function landscape(canvas, ctx, view='landscape', makeFrame, crossing=fal
   const ease = v => .5-.5*cos(Math.PI*min(1,max(0,v)));
   let resting = false;
 
-  // The lamp from Passage, seen from the island. It slips behind the
-  // pine and reaches the far bank before the lake goes still.
-  function sail(t) {
-    const part=t/34, size=max(1,Math.round(min(w,h)/330));
-    const x=floor(w*(.28+.58*part)), y=shore+10*size+Math.round(.6*sin(t));
-    const strip=(dx,dy,width,color)=>{
-      ctx.fillStyle=color;
-      ctx.fillRect(x+dx*size,y+dy*size,width*size,size);
-    };
-    ctx.globalAlpha=min(1,part*11,(1-part)*10);
-    for (let j=0;j<8;j++) {
-      strip(0,j-9,1,ink(1));
-      strip(1,j-9,1+floor(j*.45),ink(34));
-      if (j>1) strip(-floor(j*.44),j-9,floor(j*.44),ink(21));
-    }
-    strip(-6,-1,13,ink(0));
-    strip(-4,0,9,ink(1));
-    strip(-3,-2,1,'#ffe49a');
-    for (let j=0;j<5;j++) strip(Math.round(sin(t+j)*2)-2,2+2*j,4-j*.5,ink(14-j));
-    ctx.globalAlpha=1;
-  }
-
   function water(t,reduced) {
     const season = t%98;
     // At fifty seconds there is no displacement at all. A single expanding
     // ring at sixty-six seconds precedes the return of the wind.
     const wind = reduced || view==='still' ? 0 : 1-ease((season-36)/14)+ease((season-66)/14);
-    if (!wind && resting && !frame) return;
-    if (frame) ctx.drawImage(sky,0,0);
+    if (!wind && resting) return;
     resting = !wind;
     ctx.fillStyle=ramp[0];
     ctx.fillRect(0,shore,w,h-shore);
@@ -197,9 +164,7 @@ export function landscape(canvas, ctx, view='landscape', makeFrame, crossing=fal
         ctx.stroke();
       }
     }
-    if (crossing && !reduced && t<34) sail(t);
     ctx.drawImage(pine,left,base-pine.height);
-    frame?.(ctx,t,reduced);
   }
   if (view==='still') {
     water(0,true);

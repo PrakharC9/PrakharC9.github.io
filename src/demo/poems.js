@@ -142,7 +142,7 @@ function memory(ctx) {
   },12);
 }
 
-// The sky stays still. Only its reflection responds to the fingertip.
+// A single drop falls from the bent grass. Only the lower sky ripples.
 function between(ctx) {
   const sky=plate(), rnd=randomSource(71);
   const glow=sky.createRadialGradient(290,165,6,290,160,172);
@@ -152,47 +152,36 @@ function between(ctx) {
   sky.fillRect(0,0,W,160);
   stars(sky,rnd,150);
   crescent(sky,360,63,29);
-  // The tip of the ledge reaches just past the knees. Sprays of
-  // grass and their reflections merge at the waterline.
-  for(let x=15;x<282;x++) {
-    const u=(x-15)/267;
-    const y=round(159-(sin(u*PI)*22+(.6*sin(x/28)+.11*sin(x/5))*11+u*14)*min(1,u*8)+rnd()*3);
+  for(let x=15;x<281;x++) {
+    const u=(x-15)/266;
+    const y=round(159-(sin(u*PI)*22+(.6*sin(x/28)+.11*sin(x/5))*11+u*14)*min(1,u*8,(1-u)*7)+rnd()*3);
     if(y>=160) continue;
     dot(sky,x,y,'#030905',1,160-y);
     dot(sky,x,y,x%5?'#326341':'#799d6a',2);
-    if (x>224 || rnd()>.38) continue;
+    if (rnd()>.38) continue;
     const tall=floor(2+rnd()**2*17);
     for(let j=0;j<tall;j++) dot(sky,x+j*j*.024,y-j,j>tall-3?'#a9c88d':'#385942');
   }
-  const shape=[
-    '          oooo    ',
-    '         o####o   ',
-    '        o######   ',
-    '        #######   ',
-    '        ######o   ',
-    '       #######    ',
-    '     o#####  #    ',
-    '    o#######      ',
-    '   o#########     ',
-    '  o####### ##o    ',
-    '  ########  ##    ',
-    ' #########   #o   ',
-    ' ##########   #   ',
-    '###########o  ##  ',
-    '###########o   #  ',
-    '       #####   #o ',
-    '       #####    # ',
-    '          ###   # ',
-    '          ###   #o',
-    '          ###    #',
-    '          o###   o'
-  ];
-  shape.forEach((line,j)=>[...line].forEach((c,i)=>{
-    if(c!==' ') dot(sky,242+3*i,98+3*j,c==='o'?'#72ae7a':'#020704',3,3);
-  }));
+  const tip=294;
+  for (let i=0;i<19;i++) {
+    const root=202+rnd()*47, reach=i ? 10+rnd()*42 : tip-root;
+    const height=i ? 13+rnd()*31 : 48;
+    for (let j=0;j<=100;j++) {
+      const t=j/100;
+      const x=root+reach*t;
+      const y=148-height*t*(2.9-2.5*t);
+      dot(sky,x,y,i ? '#447450' : '#9ec78b',t<.6 ? 2 : 1);
+    }
+  }
   ctx.drawImage(sky.canvas,0,0);
   return night((t,still)=>{
     const phase=still?5:t%12;
+    ctx.drawImage(sky.canvas,tip-2,128,5,32,tip-2,128,5,32);
+    if (phase>9) {
+      const fall=max(0,(phase-11.55)/.45);
+      const size=phase<10.6 ? 1 : 2;
+      dot(ctx,tip,130+28*fall*fall,'#c3f8cf',size,size);
+    }
     ctx.clearRect(0,160,W,160);
     for(let y=0;y<160;y++) {
       const bend=sin(y*.7-phase*3)*min(5,y/10)*sin(PI*phase/12)**2;
@@ -205,7 +194,7 @@ function between(ctx) {
       if(age<=0 || age>8) continue;
       ctx.beginPath();
       ctx.strokeStyle='rgba(156,236,181,'+(.84*(1-age/8)**2)+')';
-      ctx.ellipse(294,160,age*24,age*1.6,0,0,PI*2);
+      ctx.ellipse(tip,160,age*24,age*1.6,0,0,PI*2);
       ctx.stroke();
     }
   });

@@ -64,24 +64,6 @@ export function passage(canvas,button) {
         out.globalAlpha=1;
       }
     }
-    // The boat is closer than the far shore. Its wake spreads left.
-    pen.clearRect(0,0,w,h);
-    const x=floor(w*(.40+.04*sin(t*.21))),y=floor(h*.76)+round(sin(t)*.8);
-    box(x,y-27,1,28,dark);
-    for(let j=0;j<20;j++) {
-      box(x+2,y-24+j,1+floor(j*.53),1,'#b4e7b6');
-      box(x-2-floor(j*.36),y-24+j,1+floor(j*.36),1,'#66a989');
-    }
-    for(let j=0;j<4;j++) box(x-15+j*2,y+j,32-j*4,1,dark);
-    box(x-7,y-2,2,2,'#ffe49a');
-    out.drawImage(sky,0,0);
-    out.globalAlpha=.53;
-    for(let j=0;j<34;j++) {
-      out.drawImage(sky,0,y+3-j,w,1,round(sin(t*2+j)*j*.16),y+4+j,w,1);
-      out.fillStyle='#598';
-      out.fillRect(x-11-j*2,round(y+4+sin(t*3+j*9)+j*.11),3,1);
-    }
-    out.globalAlpha=1;
     t+=.08;
   }
   function stop(){

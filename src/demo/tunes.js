@@ -7,7 +7,7 @@ const titles = {
   grieg: 'Grieg · In the Hall of the Mountain King',
   beethoven: 'Beethoven · Ode to Joy',
 };
-const suite = Object.keys(titles);
+const suite = ['beethoven','grieg','mozart'];
 let active;
 
 function indicate() {
@@ -21,11 +21,11 @@ function indicate() {
 
 export function stopTunes() {
   if (!active) return;
-  const {ctx,gain,source} = active;
+  const {ctx,gain,cancel} = active;
   active = undefined;
   indicate();
   // Allow a few milliseconds for the pulse to decay before disconnecting.
-  if (source) source.onended = null;
+  cancel?.();
   gain.gain.setTargetAtTime(0,ctx.currentTime,.006);
   setTimeout(()=>ctx.close(),45);
 }
@@ -49,17 +49,27 @@ async function toggle(button) {
     gain.connect(ctx.destination);
     session = active = {button, ctx, gain, id:mode==='suite' ? suite[0] : mode};
     indicate();
-    const [{arrange}] = await Promise.all([import('./classics.js'),ctx.resume()]);
-    function play(index) {
+    const resume = ctx.resume();
+    async function play(index) {
       if (active !== session) return;
       try {
-        if (mode==='suite') session.id = suite[index];
-        const source = session.source = ctx.createBufferSource();
-        source.buffer = arrange(ctx,session.id);
-        source.connect(gain);
-        source.loop = mode!=='suite';
-        if (!source.loop) source.onended = ()=>play((index+1)%suite.length);
-        source.start();
+        const id = mode==='suite' ? suite[index] : mode;
+        const next = mode==='suite' ? ()=>play((index+1)%suite.length) : null;
+        const load = id==='mozart' ? import('./mozart.js') : import('./classics.js');
+        const [score] = await Promise.all([load,resume]);
+        if (active !== session) return;
+        session.id = id;
+        if (id==='mozart') {
+          session.cancel = score.playMozart(ctx,gain,next);
+        } else {
+          const source = ctx.createBufferSource();
+          source.buffer = score.arrange(ctx,id);
+          source.connect(gain);
+          source.loop = !next;
+          source.onended = next;
+          session.cancel = ()=>{ source.onended=null; };
+          source.start();
+        }
         indicate();
       } catch { fail(); }
     }

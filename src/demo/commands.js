@@ -47,9 +47,7 @@ const scenes = {
 };
 
 const poems = ['quine','hills','memory','between','dawn'];
-const shores = ['landscape','cabin','still'];
-// A trip on the boat leaves it on the lake for the next visit in this tab.
-let sailed = false;
+const shores = ['landscape','still'];
 
 function isScene(name) {
   return name==='stars' || Object.hasOwn(scenes,name) || poems.includes(name) || shores.includes(name);
@@ -83,7 +81,6 @@ async function visit(name,arg) {
       if (scene.open && !signal.aborted) {
         stopTunes();
         dispose = passage(scene.querySelector('canvas'),scene.querySelector('.play-score'));
-        sailed = true;
       }
     } else if (scene.id==='folio') {
       const {openPoem} = await import('./poems.js');
@@ -101,21 +98,14 @@ async function visit(name,arg) {
     } else if (scene.id === 'landscape' || name === 'tunnel') {
       const canvas = scene.querySelector('canvas');
       if (scene.id==='landscape') {
-        const labels = {landscape:'A mountain lake at night', still:'A pine and its reflection', cabin:'The lake through the cabin window'};
+        const labels = {landscape:'A mountain lake at night', still:'A pine and its reflection'};
         scene.setAttribute('aria-label',labels[name]);
       }
       const ctx = canvas.getContext('2d');
       if (!ctx) throw Error();
       ctx.clearRect(0,0,canvas.width,canvas.height);
-      const [render,frame] = await Promise.all([
-        name === 'tunnel' ? tunnel : import('./landscape.js').then(m=>m.landscape),
-        name === 'cabin' ? import('./cabin.js').then(m=>m.cabin) : undefined
-      ]);
-      if (scene.open && !signal.aborted) {
-        const crossing = name==='landscape' && (sailed || Math.random()<1/16);
-        dispose = render(canvas,ctx,name,frame,crossing);
-        if (crossing) sailed=false;
-      }
+      const render = name==='tunnel' ? tunnel : (await import('./landscape.js')).landscape;
+      if (scene.open && !signal.aborted) dispose = render(canvas,ctx,name);
     }
   } catch {
     if (signal.aborted || !scene.open) return;
@@ -181,7 +171,7 @@ function run(text) {
       link(write(''),'prakharchoudhary09@gmail.com','mailto:prakharchoudhary09@gmail.com');
       break;
     case 'gallery':
-      menu([...Object.entries(scenes),['poems','leaves from the cabin']]);
+      menu([...Object.entries(scenes),['poems','by the water']]);
       break;
     case 'poems':
       for (const title of poems) commandLink(write(''),title);
@@ -189,7 +179,7 @@ function run(text) {
     case 'hint':
       link(write(''),'Something grows in the research flask.','/#research');
       write('Three little scores. Two pines and a mountain.');
-      menu([['cabin','a light across the lake'], ['still','when the wind dies'], ['stars','Toronto at midnight']]);
+      menu([['still','when the wind dies'], ['stars','Toronto at midnight']]);
       link(write(''),'Take the robot all the way to step 250.','/work/world-models/#step');
       break;
     case 'clear':

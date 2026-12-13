@@ -126,23 +126,16 @@ function banks(ctx,w,h,shore,noise,random) {
   mist.addColorStop(1,'rgba(66,180,126,0)');
   ctx.fillStyle=mist;
   ctx.fillRect(0,0,w,shore);
-  // The near banks frame the island. Leave a break in the firs for the cabin.
+  // The near banks frame the island.
   for (let x=0;x<w;x++) {
     const bank = max(.215-x/w,x/w-.738);
     if (bank<0) continue;
     const y = shore-floor(h*bank*bank*(1.32+noise(x/28,72)*.5));
     ctx.fillStyle=ink(1+noise(x/18,71));
     ctx.fillRect(x,y,1,shore-y);
-    if (random()<.51 || Math.abs(x/w-.826)<.029) continue;
+    if (random()<.51) continue;
     fir(x,y,floor(h*bank*(.08+.46*random()**3)));
   }
-  const x = floor(.826*w), s = max(1,round(h/450));
-  const ground = shore-floor(.009*h);
-  ctx.fillStyle=ink(1);
-  ctx.fillRect(x-5*s,ground-5*s,11*s,5*s);
-  for(let i=0;i<4;i++) ctx.fillRect(x-(3+i)*s,ground-(9-i)*s,(7+2*i)*s,s);
-  ctx.fillStyle='#e7d796';
-  ctx.fillRect(x,ground-4*s,s*2,s*2);
   return skyline;
 }
 

@@ -20,15 +20,21 @@ The site takes inspiration from the 1990s Amiga and DOS demoscene and [Omarchy](
 - Run `node scripts/landscape.mjs` to rebuild the light and dark pine, the repeating background and the [plain text drawing](public/media/pine.txt). The [artwork URLs](src/data/artwork.ts) include a content hash for cache invalidation.
 - Run `node scripts/build_og.mjs` to regenerate the link preview from these files. [The lettering script](scripts/wordmark.py) reads the site’s JetBrains Mono font using Python with FontTools and Brotli. All generated assets are checked in. Ordinary builds only need the Node dependencies.
 - [Terminal](src/demo/commands.js) — the footer prompt and backtick key open a small local command menu. Try `hint` or `gallery`. Tap a scene or press Escape to return to the same prompt. Command history stays in memory on the current page.
-- [Landscape](src/demo/landscape.js) draws the island across a mountain lake. The distant pine and the homepage share the same [branches](src/demo/boughs.js). The wind dies 50 seconds in. Try `still` for an immediate reflection or `cabin` to see the view from the lit window. The scenes load only when opened.
+- [Landscape](src/demo/landscape.js) draws the island across a mountain lake. The distant pine and the homepage share the same [branches](src/demo/boughs.js). The wind dies 50 seconds in. Try `still` for an immediate reflection. The scenes load only when opened.
 - [Observatory](src/demo/stars.js) looks north over the island at Toronto midnight. Try `stars` or `stars still`. Reduced motion also skips the occasional meteor.
 - [Quine](src/demo/quine.js) prints itself, poem included. Run it with Node to compare its output with the source.
 - `poems` opens a small collection of [executable poems](src/demo/poems.js). The terrain recurses, the lake remembers a falling stone through Rule 90, and one poem erases itself. In reduced motion, each stays on a single readable frame.
 - [Passage](src/demo/passage.js) is a self-contained 4K intro. Run `node scripts/passage.mjs` to rebuild the [offline edition](public/media/passage.html). The 4,096-byte budget includes the HTML, CSS, scene and synthesizer. In the gallery, use `4k` to watch, or `save` to keep the file.
 - [Night Crossing](src/demo/music.js) is an original 48-second chiptune. The terminal’s `music` command plays it in a tracker. Closing the scene or hiding the tab stops playback.
-- The header’s pixel notes play [three chiptune arrangements](src/demo/classics.js) of themes from Mozart’s *Eine kleine Nachtmusik*, Grieg’s *In the Hall of the Mountain King* and Beethoven’s *Ode to Joy*. The mountain lake plays Mozart, the plain-text pine plays Grieg, and the research tree plays Beethoven. The score loads after a click. [The synthesizer](src/demo/chip.js) generates the samples locally. No recordings or playback preferences are stored.
+- The header’s pixel notes start with Beethoven’s *Ode to Joy*, then Grieg’s *In the Hall of the Mountain King* and Mozart’s *Eine kleine Nachtmusik*. The research tree plays Beethoven, the plain-text pine plays Grieg, and the mountain lake plays Mozart. Music is opt-in and synthesised locally. No recordings or playback preferences are stored.
 
 For background, see [Pilvari Pirtola’s introduction to the scene](https://mustekala.info/teemanumerot/demoscene-paris-art-scene-6-08/introduction-to-the-demoscene/), [Sanity’s *Arte* at Demozoo](https://demozoo.org/productions/5784/) and [Fabien Sanglard’s walkthrough of the effects in Future Crew’s *Second Reality*](https://fabiensanglard.net/second_reality/second_reality_parts.php).
+
+### Music by the lake
+
+The [Mozart player](src/demo/mozart.js) plays the first movement of K. 525 once through all 137 measures, without repeating sections. Two violins and a viola use pulse waves, with a triangle wave for the cello. It schedules a bar at a time. The [shorter Grieg and Beethoven arrangements](src/demo/classics.js) use the [tracker](src/demo/chip.js).
+
+The [note data](src/demo/kv525.js) comes from Mike Blackstock’s public-domain [Mutopia edition](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2230), based on Breitkopf & Härtel’s 1883 score. The converter realises trills and measured tremolos marked in the LilyPond parts. To regenerate the data, install `mido==1.3.3` and run `python scripts/kv525.py path/to/MozartWA-KV525-mids.zip` with the [Mutopia MIDI archive](https://www.mutopiaproject.org/ftp/MozartWA/KV525/MozartWA-KV525/MozartWA-KV525-mids.zip). Ordinary builds use the checked-in notes.
 
 ### The midnight sky
 

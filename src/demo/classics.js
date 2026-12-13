@@ -1,31 +1,8 @@
 import { chip, rate } from './chip.js';
 
-// Lead sheets for three short chip arrangements. One column of the melody
+// Lead sheets for the Grieg and Beethoven themes. One column of the melody
 // lasts an eighth note. '-' ties it over, '.' leaves space for an answer.
 // The two chord symbols divide the bar in half.
-const mozart = [
-  ['G G',    'G4 - . D4 G4 - . D4'],
-  ['G G',    'G4 D4 G4 B4 D5 - - .'],
-  ['D7 D7',  'C5 - . A4 C5 - . A4'],
-  ['D7 D7',  'C5 A4 F#4 A4 D4 - - .'],
-  ['G G',    'G4 - - G4 B4 A4 G4 -'],
-  ['D7 D7',  'G4 F#4 F#4 - A4 C5 F#4 -'],
-  ['G G',    'A4 G4 G4 - B4 A4 G4 -'],
-  ['D7 D7',  'G4 F#4 F#4 - A4 C5 F#4 -'],
-  ['G D7',   'G4 - F#4 E4 F#4 G4 A4 -'],
-  ['G D7',   'B4 - B4 C5 B4 C5 D5 -'],
-  ['G C',    'D5 - - . E5 - - .'],
-  ['Am G',   'C5 - C5 - B4 - B4 -'],
-  ['D7 D7',  'A4 - A4 G4 F#4 E4 F#4 -'],
-  ['G G',    'G4 - A4 - B4 - - .'],
-  ['G C',    'D5 - - . E5 - - .'],
-  ['Am G',   'D5 C5 C5 C5 C5 B4 B4 B4'],
-  ['D7 D7',  'B4 A4 A4 A4 G4 F#4 E4 F#4'],
-  ['G G',    'G4 - - . D4 G4 B4 D5'],
-  ['D7 D7',  'C5 A4 F#4 D4 F#4 A4 C5 F#5'],
-  ['G G',    'G5 - . D5 G5 - - .']
-];
-
 const march = [
   ['Bm Bm',  'B3 C#4 D4 E4 F#4 D4 F#4 -'],
   ['C# C',   'F4 C#4 F4 - E4 C4 E4 -'],
@@ -71,8 +48,8 @@ const beethoven = [
 ];
 
 const harmony = {
-  G:[43,50,55,59], D:[38,45,50,54], D7:[38,48,54,57],
-  C:[36,43,52,55], Am:[33,40,48,52], A:[33,40,49,52],
+  G:[43,50,55,59], D:[38,45,50,54],
+  C:[36,43,52,55], A:[33,40,49,52],
   Bm:[35,42,50,54], Em:[40,47,52,55],
   'C#':[37,44,49,53], 'F#':[42,49,54,58]
 };
@@ -81,24 +58,6 @@ const pitch = note => 12*(Number(note.at(-1))+1)
 
 // Each piece has its own articulation, accompaniment and dynamics.
 const parts = {
-  mozart: {
-    bars: mozart,
-    tempo: bar => bar < 18 ? 138 : 128,
-    play(hit, bar, i, key, hold, chord) {
-      // A clipped unison fanfare gives way to a nimble second pulse voice.
-      if (key) hit(0,key,hold*.81,.094);
-      if (bar < 4) {
-        if (key) hit(2,key-24,hold*.69,.112);
-        if (i===0 || i===4) hit(1,chord[3],.8,.046);
-        return;
-      }
-      if (i%2===0) hit(2,chord[i%4===0 ? 0 : 1],1.32,.092);
-      if (bar===19) return;
-      hit(1,chord[[1,3,2,3][i%4]]+12,.95,.046);
-      if (bar>=8 && i%2) hit(1,chord[2]+12,.42,.032,.5);
-      if (i===2 || i===6) hit(3,1,.42,.044);
-    }
-  },
   grieg: {
     bars: grieg,
     tempo: bar => 104+3*bar,
