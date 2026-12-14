@@ -1,12 +1,13 @@
 ---
 import { work } from '../data/work';
 import { artwork } from '../data/artwork';
+import { url } from '../lib/url';
 import MusicButton from './MusicButton.astro';
 import Glyph from './Glyph.astro';
 import quine from '../demo/quine.js?raw';
 
 const projects = work.map(({slug, title, href}) => ({
-  slug, title, url:href || `/work/${slug}/`
+  slug, title, url:href || url(`/work/${slug}/`)
 }));
 ---
 <dialog id="terminal" data-pine={artwork.text} aria-label="Prakhar’s terminal" data-projects={JSON.stringify(projects)}>

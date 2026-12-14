@@ -2,6 +2,8 @@
 import Project from '../../layouts/Project.astro';
 import Media from '../../components/Media.astro';
 import Diagram from '../../components/Diagram.astro';
+// Same as src/lib/url.ts, inlined: importing it here reorders the page's style blocks.
+const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
 
 const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
 ---
@@ -18,7 +20,7 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
     <figure class="scrub reveal">
       <div class="scrub-frame frame">
         {frames.map((f, i) => (
-          <img src={`/media/lift-${f}.webp`} alt="" data-step={i} class:list={[{ on: i === 0 }]} loading={i < 2 ? 'eager' : 'lazy'} />
+          <img src={url(`/media/lift-${f}.webp`)} alt="" data-step={i} class:list={[{ on: i === 0 }]} loading={i < 2 ? 'eager' : 'lazy'} />
         ))}
       </div>
       <div class="scrub-ui">
@@ -69,7 +71,7 @@ const frames = ['000', '030', '045', '060', '100', '150', '200', '250'];
 
   <section class="wide fig">
     <Media
-      src="/media/wm-predictions.webp"
+      src={url('/media/wm-predictions.webp')}
       alt="Top row: six real frames of the arm approaching a red cube. Bottom row: the same six steps as imagined by a world model, recognisable but blurry."
       ratio="1190 / 400"
       fit="contain"

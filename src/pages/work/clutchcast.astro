@@ -1,5 +1,6 @@
 ---
 import Project from '../../layouts/Project.astro';
+import { url } from '../../lib/url';
 import Media from '../../components/Media.astro';
 import Diagram from '../../components/Diagram.astro';
 ---
@@ -13,7 +14,7 @@ import Diagram from '../../components/Diagram.astro';
   ]}
 >
   <section class="wide fig">
-    <Media src="/media/clutchcast-hud.webp" alt="ClutchCast design board: a small heads-up display shown casting, listening, thinking and answering." fig={1} ratio="1400 / 1008" fit="cover" caption="Design board for the native companion’s heads-up display: synthetic UI states, not a game screenshot." />
+    <Media src={url('/media/clutchcast-hud.webp')} alt="ClutchCast design board: a small heads-up display shown casting, listening, thinking and answering." fig={1} ratio="1400 / 1008" fit="cover" caption="Design board for the native companion’s heads-up display: synthetic UI states, not a game screenshot." />
   </section>
 
   <section class="read block reveal">

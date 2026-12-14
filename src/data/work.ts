@@ -1,6 +1,8 @@
 // Project list for the home page and project pages. Keep claims identical to the
 // resume workspace's facts (see ../../AGENTS.md); group projects say "we".
 
+import { url } from '../lib/url';
+
 export interface Work {
   slug: 'world-models' | 'robot-learning' | 'tandem' | 'halflife' | 'bondlab' | 'clutchcast' | 'mindscribe';
   title: string;
@@ -26,8 +28,8 @@ export const work: Work[] = [
     context: 'Course projects · University of Toronto',
     tags: ['DDPM', 'DMPs', 'DAgger', 'MuJoCo', 'robomimic'],
     clips: [
-      { src: '/media/ddpm-side.mp4', poster: '/media/ddpm-side.jpg', alt: 'One evaluation episode of a diffusion policy fitting a square nut onto a peg in simulation, at 1.5× speed.' },
-      { src: '/media/ball-catch.mp4', poster: '/media/ball-catch.jpg', alt: 'A mobile robot catches three throws in simulation using movement primitives.' },
+      { src: url('/media/ddpm-side.mp4'), poster: url('/media/ddpm-side.jpg'), alt: 'One evaluation episode of a diffusion policy fitting a square nut onto a peg in simulation, at 1.5× speed.' },
+      { src: url('/media/ball-catch.mp4'), poster: url('/media/ball-catch.jpg'), alt: 'A mobile robot catches three throws in simulation using movement primitives.' },
     ],
   },
   {
@@ -39,8 +41,8 @@ export const work: Work[] = [
     year: '2026',
     context: 'Research · University of Toronto',
     tags: ['World models', 'Imitation learning', 'PyTorch', 'robosuite'],
-    clips: [{ src: '/media/lift.mp4', poster: '/media/lift.jpg', alt: 'An imitation policy lifting a red cube in simulation.' }],
-    image: { src: '/media/wm-predictions.webp', alt: 'Six real frames of a robot approaching a cube above the corresponding frames imagined by our world model.' },
+    clips: [{ src: url('/media/lift.mp4'), poster: url('/media/lift.jpg'), alt: 'An imitation policy lifting a red cube in simulation.' }],
+    image: { src: url('/media/wm-predictions.webp'), alt: 'Six real frames of a robot approaching a cube above the corresponding frames imagined by our world model.' },
   },
   {
     slug: 'tandem',
@@ -66,7 +68,7 @@ export const work: Work[] = [
   },
   {
     slug: 'bondlab',
-    clips: [{ src: '/media/bondlab-loop.mp4', poster: '/media/bondlab-loop.jpg', alt: "BondLab calculating a bond's yield and its after-tax advantage over a bank deposit." }],
+    clips: [{ src: url('/media/bondlab-loop.mp4'), poster: url('/media/bondlab-loop.jpg'), alt: "BondLab calculating a bond's yield and its after-tax advantage over a bank deposit." }],
     title: 'BondLab',
     kicker: 'Fixed-income tools for everyday investors',
     summary:
@@ -77,7 +79,7 @@ export const work: Work[] = [
   },
   {
     slug: 'clutchcast',
-    image: { src: '/media/clutchcast-hud.webp', alt: 'ClutchCast interface design with four example commentary states.' },
+    image: { src: url('/media/clutchcast-hud.webp'), alt: 'ClutchCast interface design with four example commentary states.' },
     title: 'ClutchCast',
     kicker: 'A live voice commentator for Counter-Strike 2',
     summary:

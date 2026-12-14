@@ -2,18 +2,19 @@
 import MusicButton from './MusicButton.astro';
 import Glyph from './Glyph.astro';
 import { artwork } from '../data/artwork';
-const onHome = Astro.url.pathname === '/';
+import { url } from '../lib/url';
+const onHome = Astro.url.pathname === url('/');
 const sections = ['Work', 'Research', 'About', 'Contact'];
 ---
 
 <header class="site-header">
   <div class="bar wide">
-    <a class="name" href="/" aria-label="Prakhar Choudhary, home">
+    <a class="name" href={url('/')} aria-label="Prakhar Choudhary, home">
       <img src={artwork.mark} alt="" width="40" height="32" />
     </a>
     <nav aria-label="Main">
       {sections.map(label => (
-        <a href={`${onHome ? '' : '/'}#${label.toLowerCase()}`}>{label}</a>
+        <a href={`${onHome ? '' : url('/')}#${label.toLowerCase()}`}>{label}</a>
       ))}
     </nav>
     <div class="tools">

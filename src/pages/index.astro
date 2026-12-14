@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 import { artwork } from '../data/artwork';
 import water from '../demo/water.js?raw';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -105,7 +106,7 @@ const education = [
       <div class="prose reveal">
         <p>
           Before grad school, I worked on systematic fixed income at BlackRock.
-          I still work on <a class="link" href="/work/bondlab/">BondLab</a>, a side project
+          I still work on <a class="link" href={url('/work/bondlab/')}>BondLab</a>, a side project
           I built to compare bonds with bank deposits.
         </p>
       </div>

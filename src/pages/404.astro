@@ -1,5 +1,6 @@
 ---
 import Glyph from '../components/Glyph.astro';
+import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 
 const lap = 'M162 94 H170 Q196 94 196 68 V40 Q196 14 170 14 H154 Q128 14 128 40 V68 Q128 94 154 94 H162';
@@ -28,7 +29,7 @@ const track = `${four(17)} ${lap} ${four(230)}`;
       </svg>
     </button>
     <h1>Off track.</h1>
-    <p><a class="link" href="/">Return home <span class="arrow"><Glyph kind="right" size={16}/></span></a></p>
+    <p><a class="link" href={url('/')}>Return home <span class="arrow"><Glyph kind="right" size={16}/></span></a></p>
   </section>
 
   <script is:inline>

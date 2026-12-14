@@ -9,6 +9,8 @@ interface Props {
   links?: { label: string; href: string }[];
 }
 const { slug, facts, links = [] } = Astro.props;
+// Same as src/lib/url.ts, inlined: importing it here reorders the page's style blocks.
+const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
 const item = bySlug(slug);
 const next = nextOf(slug);
 ---
@@ -16,7 +18,7 @@ const next = nextOf(slug);
 <Base title={item.title} description={item.summary}>
   <article class="case">
     <header class="read head">
-      <a class="back meta reveal" href="/#work"><span class="arrow"><Glyph kind="left" size={14}/></span> All work</a>
+      <a class="back meta reveal" href={url('/#work')}><span class="arrow"><Glyph kind="left" size={14}/></span> All work</a>
       <p class="eyebrow reveal"><Glyph kind={item.slug}/>{item.context} · {item.year}</p>
       <h1 class="reveal" style="--d:.05s">{item.title}</h1>
       <p class="kicker reveal" style="--d:.1s">{item.kicker}</p>
@@ -40,7 +42,7 @@ const next = nextOf(slug);
     <slot />
 
     <nav class="read next reveal" aria-label="Next project">
-      <a href={`/work/${next.slug}/`}>
+      <a href={url(`/work/${next.slug}/`)}>
         <span class="meta">Next</span>
         <span class="t">{next.title}<span class="arrow"><Glyph kind="right" size={22}/></span></span>
         <span class="muted k">{next.kicker}</span>

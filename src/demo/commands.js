@@ -3,6 +3,9 @@ import { tunnel } from './tunnel.js';
 import { music } from './music.js';
 import { stopTunes } from './tunes.js';
 
+// The site may be served below a path such as /~prakhar/ (see src/lib/url.ts).
+const base = import.meta.env.BASE_URL;
+
 const terminal = document.querySelector('#terminal');
 const projects = JSON.parse(terminal.dataset.projects);
 const output = terminal.querySelector('.output');
@@ -131,7 +134,7 @@ function menu(entries) {
     row.append(' '.repeat(10-cmd.length)+desc);
     if (cmd==='4k') {
       row.append(' · ');
-      link(row,'save','/media/passage.html').download='passage.html';
+      link(row,'save',base+'media/passage.html').download='passage.html';
     }
   }
 }
@@ -173,7 +176,7 @@ function run(text) {
     }
     case 'whoami':
       write('Prakhar Choudhary\nMScAC in AI at the University of Toronto.\nWorld models, robot learning and voice agents.');
-      link(write(''),'More about me','/#about');
+      link(write(''),'More about me',base+'#about');
       break;
     case 'contact':
       link(write(''),'prakharchoudhary09@gmail.com','mailto:prakharchoudhary09@gmail.com');
@@ -185,10 +188,10 @@ function run(text) {
       for (const title of poems) commandLink(write(''),title);
       break;
     case 'hint':
-      link(write(''),'Something grows in the research flask.','/#research');
+      link(write(''),'Something grows in the research flask.',base+'#research');
       write('Three little scores. Two pines and a mountain.');
       menu([['still','when the wind dies'], ['stars','above and below']]);
-      link(write(''),'Take the robot all the way to step 250.','/work/world-models/#step');
+      link(write(''),'Take the robot all the way to step 250.',base+'work/world-models/#step');
       break;
     case 'clear':
       output.replaceChildren();

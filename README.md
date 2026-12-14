@@ -4,6 +4,7 @@ Personal website of Prakhar Choudhary, built with [Astro](https://astro.build) a
 
 - Develop: `npm install`, then `npm run dev` (http://localhost:4321)
 - Build: `npm run build` (output in `dist/`)
+- U of T CS copy: `npm run build:cslab` builds the same site for https://www.cs.toronto.edu/~prakhar/ (output in `dist-cslab/`, settings in `astro.config.cslab.mjs`). It is served from the `/~prakhar/` subpath, so write internal links and media paths as `url('/media/…')` or `url('/work/…/')` from `src/lib/url.ts`, never as bare `/…` paths. Both builds name the GitHub Pages address as canonical.
 - Content: project list in `src/data/work.ts`, home page in `src/pages/index.astro`, case studies in `src/pages/work/`
 - Media: `public/media/`, regenerated from local project sources by `scripts/build_media.py` (ball catch, lift, BondLab, world-model predictions, ClutchCast)
 - Diffusion-policy clips (`ddpm-side*.mp4`): a real evaluation episode re-rendered in high resolution by `scripts/hd_render/render_hd.py` (runs in the A2 assignment's WSL environment; only reads its checkpoint and saved initial state) and encoded by `scripts/hd_render/encode.py`; provenance in `scripts/hd_render/ep35-meta.json`

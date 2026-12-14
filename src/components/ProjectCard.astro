@@ -1,5 +1,6 @@
 ---
 import Glyph from './Glyph.astro';
+import { url } from '../lib/url';
 import Art from './Art.astro';
 import type { Work } from '../data/work';
 
@@ -31,7 +32,7 @@ const compare = Boolean(item.clips && item.image);
     <span class="glyph"><Glyph kind={item.slug}/></span>
     <p class="meta">{item.context} · {item.year}{item.art && <span> · Illustration</span>}</p>
     <h3>
-      <a href={item.href || `/work/${item.slug}/`} target={item.href?'_blank':undefined} rel={item.href?'noopener':undefined}>
+      <a href={item.href || url(`/work/${item.slug}/`)} target={item.href?'_blank':undefined} rel={item.href?'noopener':undefined}>
         {item.title}
         <span class="arrow"><Glyph kind={item.href ? 'external' : 'right'} size={18}/></span>
       </a>

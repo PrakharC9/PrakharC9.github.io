@@ -19,7 +19,11 @@ const {
   image = artwork.preview,
 } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE}` : `${SITE} · Machine learning, robots and agents`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Both builds name the GitHub Pages address as canonical, so search engines treat the
+// U of T copy as a mirror of one site instead of a duplicate.
+const PRIMARY = 'https://prakharc9.github.io';
+const page = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length);
+const canonical = new URL(page, PRIMARY);
 const ogImage = new URL(image, Astro.site);
 ---
 
@@ -32,7 +36,7 @@ const ogImage = new URL(image, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={artwork.mark} type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    {import.meta.env.BASE_URL === '/' && <link rel="sitemap" href="/sitemap-index.xml" />}
     <meta name="theme-color" content="#060a08" />
     <meta name="author" content="Prakhar Choudhary" />
 
