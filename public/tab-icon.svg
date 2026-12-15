@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" fill="#9fd5ac">
+  <!-- Browser tab icon: the drawing in favicon.svg with a transparent margin, so no edge pixel bleeds
+       into the opposite edge when the browser scales it. Keep the paths the same as favicon.svg. -->
+  <path fill-rule="evenodd" d="M0 0H7V1H8V2H9V7H8V8H7V9H2V13H0ZM2 2V7H6V6H7V3H6V2Z"/>
+  <path d="M12 3H18V4H19V5H20V7H18V6H17V5H13V6H12V13H13V14H17V13H18V12H20V14H19V15H18V16H12V15H11V14H10V5H11V4H12Z"/>
+</svg>

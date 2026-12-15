@@ -11,6 +11,7 @@ function versioned(path: string) {
 
 export const artwork = {
   mark: versioned('/favicon.svg'),
+  icon: versioned('/tab-icon.svg'),
   dark: versioned('/media/pine.webp'),
   light: versioned('/media/pine-day.webp'),
   text: versioned('/media/pine.txt'),
