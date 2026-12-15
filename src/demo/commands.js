@@ -175,7 +175,7 @@ function run(text) {
       break;
     }
     case 'whoami':
-      write('Prakhar Choudhary\nMScAC in AI at the University of Toronto.\nWorld models, robot learning and voice agents.');
+      write('Prakhar Choudhary\nMScAC in AI at the University of Toronto.\nWorld models, JEPA and robot learning.\nLately, the Platonic Representation Hypothesis\nand neural decoding.');
       link(write(''),'More about me',base+'#about');
       break;
     case 'contact':
