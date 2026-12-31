@@ -3,6 +3,7 @@
 const buttons = [...document.querySelectorAll('[data-tune]')];
 const status = document.querySelector('[data-now-playing]');
 const titles = {
+  swan: 'Tchaikovsky · Swan Lake',
   mozart: 'Mozart · Eine kleine Nachtmusik',
   grieg: 'Grieg · In the Hall of the Mountain King',
   beethoven: 'Beethoven · Ode to Joy',
@@ -55,11 +56,14 @@ async function toggle(button) {
       try {
         const id = mode==='suite' ? suite[index] : mode;
         const next = mode==='suite' ? ()=>play((index+1)%suite.length) : null;
-        const load = id==='mozart' ? import('./mozart.js') : import('./classics.js');
+        const load = id==='swan' ? import('./swan.js')
+          : id==='mozart' ? import('./mozart.js') : import('./classics.js');
         const [score] = await Promise.all([load,resume]);
         if (active !== session) return;
         session.id = id;
-        if (id==='mozart') {
+        if (id==='swan') {
+          session.cancel = score.playSwan(ctx,gain);
+        } else if (id==='mozart') {
           session.cancel = score.playMozart(ctx,gain,next);
         } else {
           const source = ctx.createBufferSource();

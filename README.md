@@ -27,11 +27,13 @@ The site takes inspiration from the 1990s Amiga and DOS demoscene and [Omarchy](
 - `poems` opens a small collection of [executable poems](src/demo/poems.js). The terrain recurses, the lake remembers a falling stone through Rule 90, and one poem erases itself. In reduced motion, each stays on a single readable frame.
 - [Passage](src/demo/passage.js) is a self-contained 4K intro. Run `node scripts/passage.mjs` to rebuild the [offline edition](public/media/passage.html). The 4,096-byte budget includes the HTML, CSS, scene and synthesizer. In the gallery, use `4k` to watch, or `save` to keep the file.
 - [Night Crossing](src/demo/music.js) is an original 48-second chiptune. The terminal’s `music` command plays it in a tracker. Closing the scene or hiding the tab stops playback.
-- The header’s pixel notes start with Beethoven’s *Ode to Joy*, then Grieg’s *In the Hall of the Mountain King* and Mozart’s *Eine kleine Nachtmusik*. The research tree plays Beethoven, the plain-text pine plays Grieg, and the mountain lake plays Mozart. Music is opt-in and synthesised locally. No recordings or playback preferences are stored.
+- The header’s pixel notes start with Beethoven’s *Ode to Joy*, then Grieg’s *In the Hall of the Mountain King* and Mozart’s *Eine kleine Nachtmusik*. The research tree plays Beethoven, the plain-text pine plays Grieg, and the island plays Tchaikovsky’s *Swan Lake*. Music is opt-in and synthesised locally. No recordings or playback preferences are stored.
 
 For background, see [Pilvari Pirtola’s introduction to the scene](https://mustekala.info/teemanumerot/demoscene-paris-art-scene-6-08/introduction-to-the-demoscene/), [Sanity’s *Arte* at Demozoo](https://demozoo.org/productions/5784/) and [Fabien Sanglard’s walkthrough of the effects in Future Crew’s *Second Reality*](https://fabiensanglard.net/second_reality/second_reality_parts.php).
 
 ### Music by the lake
+
+In `landscape` and `still`, the small pair of notes plays [Scène](src/demo/swan-score.js), the opening movement of Tchaikovsky’s *Swan Lake* suite, Op. 20a. This chiptune uses Eduard Langer’s public-domain [four-hand piano score](https://imslp.org/wiki/Swan_Lake_(suite),_Op.20a_(Tchaikovsky,_Pyotr)#IMSLP105426), Moscow, P. Jurgenson, 1900, plate 25805a, pp. 2–7. The [player](src/demo/swan.js) gives the two players different pulse waves, reduces octave doublings and schedules one measure at a time. The original `lake` view stays quiet.
 
 The [Mozart player](src/demo/mozart.js) plays the first movement of K. 525 once through all 137 measures, without repeating sections. Two violins and a viola use pulse waves, with a triangle wave for the cello. It schedules a bar at a time. The [shorter Grieg and Beethoven arrangements](src/demo/classics.js) use the [tracker](src/demo/chip.js).
 
